@@ -1,0 +1,578 @@
+---
+import { steps as allFlowSteps } from '../data/miiz-flow';
+import { miizPreviewActions, miizPreviewLoading, miizPreviewVariants } from '../data/miiz-preview';
+
+const scene = (image: string, title: string, description: string) => ({
+  id: image,
+  image,
+  title,
+  description,
+});
+
+const stages = [
+  {
+    id: 'references',
+    role: 'Visual merchandiser · Miranda',
+    title: 'Add reference photos',
+    handoff: {
+      status: 'Waiting for Anne’s photos',
+      label: 'Switch to Anne',
+      screens: ['references-saved', 'vm-waiting'],
+    },
+    steps: [
+      scene('no-reference', 'Store list', 'Seminyak Store is ready for reference photos.'),
+      scene('reference-empty', 'Open the store card', 'Display Photos opens before any references have been added.'),
+      scene('reference-camera', 'Tap Add Photos', 'Miranda opens the camera to capture the reference photos.'),
+      scene('reference-batch', 'Capture the reference photos', 'All nine reference photos are ready to save.'),
+      scene('references-saved', 'Save the reference photos', 'Nine reference photos saved.'),
+    ],
+  },
+  {
+    id: 'submission',
+    role: 'Retail staff · Anne',
+    title: 'Submit display photos',
+    handoff: {
+      status: 'Waiting for Miranda’s review',
+      label: 'Switch to Miranda',
+      screens: ['photos-submitted', 'rs-ai-comments'],
+    },
+    steps: [
+      scene('rs-stores', 'Store list', 'Anne sees that Seminyak Store needs nine display photos.'),
+      scene('rs-photos', 'Open the store card', 'Display Photos shows the nine displays Anne needs to photograph.'),
+      scene('capture', 'Tap Take Photos', 'The camera uses the reference photo to guide Anne’s position and angle.'),
+      scene('photos-ready', 'Finish capturing the photos', 'The nine photos are ready to submit.'),
+      scene('photos-submitted', 'Submit 9 Photos', 'Anne and Miranda can see AI suggestions while the photos wait for review.'),
+    ],
+  },
+  {
+    id: 'review',
+    role: 'Visual merchandiser · Miranda',
+    title: 'Review and give feedback',
+    handoff: {
+      status: 'Waiting for Anne’s updates',
+      label: 'Switch to Anne',
+      screens: ['review-sent', 'vm-awaiting-updates'],
+    },
+    steps: [
+      scene('vm-review-stores', 'Store list', 'Miranda sees nine photos waiting for review.'),
+      scene('vm-review-list', 'Open the store card', 'Display Photos groups all nine submissions under Pending Review.'),
+      scene('review-photo', 'Tap Review All', 'Miranda opens the first display photo for review.'),
+      scene('feedback', 'Tap Give Feedback', 'Miranda can refer to the AI suggestion while writing her own feedback.'),
+      scene('vm-markup', 'Add markup', 'Miranda marks the area that needs adjusting.'),
+      { ...scene('feedback', 'Save markup', 'The markup is saved. Miranda can now add a comment.'), id: 'markup-saved', markup: true },
+      scene('vm-comment', 'Add a comment', 'Miranda taps the comment icon to write instructions for Anne.'),
+      scene('feedback-edited', 'Save the comment', 'The checkmark saves the comment in the feedback editor.'),
+      scene('feedback-saved', 'Save the feedback draft', 'Front Display Left has feedback saved in the review draft.'),
+      scene('review-ready', 'Finish reviewing the photos', 'Six approvals and three change requests are ready to send.'),
+      scene('review-sent', 'Submit 9 Reviews', 'Six approved, three changes requested.'),
+    ],
+  },
+  {
+    id: 'updates',
+    role: 'Retail staff · Anne',
+    title: 'Fix and resubmit',
+    steps: [
+      scene('rs-change-stores', 'Store list', 'Seminyak Store has three displays that need changes.'),
+      scene('rs-changes', 'Open the store card', 'Display Photos shows the three displays Anne needs to update.'),
+      scene('change-detail', 'View Comments', 'Anne taps View Comments to read Miranda’s feedback on Front Display Left.'),
+      scene('retake-camera', 'Take updated photos', 'Anne opens the camera to take replacement photos.'),
+      scene('retakes-ready', 'Finish capturing the updates', 'The three replacement photos are ready to submit.'),
+      scene('retakes-submitted', 'Submit 3 Photos', 'The updated photos go back to Miranda for review.'),
+    ],
+  },
+];
+const screens = import.meta.glob('/public/images/miiz-flow/*.png');
+const catalog = allFlowSteps.filter(({ id }) => `/public/images/miiz-flow/${id}.png` in screens);
+const previews = {
+  ...Object.fromEntries(catalog.map(({ id, description }) => [id, { image: id, description }])),
+  ...Object.fromEntries(stages.flatMap(({ steps }) => steps.map(step => [step.id, step]))),
+  ...miizPreviewVariants,
+};
+const payload = JSON.stringify({ previews, actions: miizPreviewActions, loading: miizPreviewLoading }).replace(/</g, '\\u003c');
+---
+<section id="miiz-user-flow" class="miiz-flow" aria-labelledby="miiz-flow-title" data-miiz-diagram>
+  <div data-scroll-tabs>
+    <div data-scroll-tabs-stage>
+      <div class="mf-intro diagram-heading">
+        <h3 id="miiz-flow-title">Interactive walkthrough</h3>
+      </div>
+      <div class="mf-stages diagram-tabs" role="tablist" aria-label="Display review stages">
+        {stages.map((stage, index) => (
+          <button
+            id={`miiz-tab-${stage.id}`}
+            type="button"
+            role="tab"
+            aria-selected={index === 0 ? 'true' : 'false'}
+            aria-controls={`miiz-stage-${stage.id}`}
+            tabindex={index === 0 ? 0 : -1}
+          >
+            <span class="mf-stage-number" aria-hidden="true">{index + 1}</span>
+            <span><small>{stage.role}</small><strong>{stage.title}</strong></span>
+          </button>
+        ))}
+      </div>
+
+      {stages.map((stage, index) => (
+        <div
+          id={`miiz-stage-${stage.id}`}
+          class="diagram"
+          role="tabpanel"
+          aria-labelledby={`miiz-tab-${stage.id}`}
+          hidden={index !== 0}
+        >
+          <div class="diagram-track">
+            <ol class="diagram-steps" aria-label={`Steps to ${stage.title.toLowerCase()}`}>
+              {stage.steps.map((step, stepIndex) => (
+                <li>
+                  <button
+                    class="diagram-step"
+                    type="button"
+                    aria-current={stepIndex === 0 ? 'step' : undefined}
+                    aria-controls={`miiz-preview-${stage.id}`}
+                    data-preview-id={step.id}
+                  >
+                    <span class="step-number" aria-hidden="true">{stepIndex + 1}</span>
+                    <span class="step-copy">{step.title}</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <figure id={`miiz-preview-${stage.id}`} class="diagram-preview">
+            <div class="diagram-phone">
+              <div class="mf-device-screen" data-diagram-display role="group" tabindex="-1" aria-label={stage.steps[0].description}>
+                <img data-diagram-screen src={`/images/miiz-flow/${stage.steps[0].image}.png`} alt={stage.steps[0].description} width="402" height="874" loading="lazy" />
+                <div class="diagram-markup" data-diagram-markup aria-hidden="true" hidden></div>
+                <p class="diagram-capture-status" data-diagram-capture-status hidden></p>
+                <div class="diagram-phone-comment" data-diagram-comment hidden>
+                  <strong>Miranda’s feedback</strong>
+                  <p></p>
+                </div>
+                <div class="diagram-hotspots" data-diagram-hotspots></div>
+              </div>
+              <img class="mf-device-frame" src="/images/miiz-device/iphone-17.png" width="450" height="920" alt="" loading="lazy" />
+            </div>
+            {stage.handoff && (
+              <div class="diagram-handoff" data-handoff={stage.handoff.screens.join(' ')} hidden>
+                <span>{stage.handoff.status}</span>
+                <button type="button" data-next-stage>
+                  {stage.handoff.label}
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+                </button>
+              </div>
+            )}
+          </figure>
+        </div>
+      ))}
+    </div>
+  </div>
+  <script type="application/json" data-diagram-previews set:html={payload} />
+</section>
+
+<script>
+  import type { MiizPreviewAction } from '../data/miiz-preview';
+  import { pinTabs } from '../scripts/pin-tabs';
+
+  type Preview = { image: string; description: string; markup?: boolean; status?: string; comment?: string };
+
+  const diagram = document.querySelector('[data-miiz-diagram]');
+  if (diagram) {
+    const data = JSON.parse(diagram.querySelector('[data-diagram-previews]')!.textContent!) as {
+      previews: Record<string, Preview>;
+      actions: Record<string, MiizPreviewAction[]>;
+      loading: Record<string, string>;
+    };
+    const tabs = [...diagram.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...diagram.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    const firstScreens = panels.map(panel => panel.querySelector<HTMLElement>('[data-preview-id]')!.dataset.previewId!);
+    const showScreens: Array<(id: string, focusScreen?: boolean, directSelection?: boolean) => void> = [];
+    let selectedIndex = 0;
+
+    function selectStage(index: number) {
+      if (index === selectedIndex) return;
+
+      tabs[selectedIndex].setAttribute('aria-selected', 'false');
+      tabs[selectedIndex].tabIndex = -1;
+      panels[selectedIndex].hidden = true;
+
+      selectedIndex = index;
+      tabs[index].setAttribute('aria-selected', 'true');
+      tabs[index].tabIndex = 0;
+      panels[index].hidden = false;
+    }
+
+    for (const [index, tab] of tabs.entries()) {
+      tab.addEventListener('click', () => selectStage(index));
+      tab.addEventListener('keydown', (event) => {
+        let next = index;
+        switch (event.key) {
+          case 'ArrowLeft': next = (index + tabs.length - 1) % tabs.length; break;
+          case 'ArrowRight': next = (index + 1) % tabs.length; break;
+          case 'Home': next = 0; break;
+          case 'End': next = tabs.length - 1; break;
+          default: return;
+        }
+        event.preventDefault();
+        selectStage(next);
+        tabs[next].focus({ preventScroll: true });
+      });
+    }
+
+    for (const [index, panel] of panels.entries()) {
+      const display = panel.querySelector<HTMLElement>('[data-diagram-display]')!;
+      const screen = panel.querySelector<HTMLImageElement>('[data-diagram-screen]')!;
+      const hotspotLayer = panel.querySelector<HTMLElement>('[data-diagram-hotspots]')!;
+      const markup = panel.querySelector<HTMLElement>('[data-diagram-markup]')!;
+      const captureStatus = panel.querySelector<HTMLElement>('[data-diagram-capture-status]')!;
+      const comment = panel.querySelector<HTMLElement>('[data-diagram-comment]')!;
+      const steps = [...panel.querySelectorAll<HTMLButtonElement>('[data-preview-id]')];
+      const handoff = panel.querySelector<HTMLElement>('[data-handoff]');
+      const handoffScreens = handoff?.dataset.handoff?.split(' ') ?? [];
+      const origins = new Map<string, string>();
+      let loadingTimer: number | undefined;
+
+      function showPreview(id: string, focusScreen = false, directSelection = false) {
+        window.clearTimeout(loadingTimer);
+        if (directSelection) origins.clear();
+        const preview = data.previews[id];
+        const selectedStep = steps.find(step => step.dataset.previewId === id);
+        if (selectedStep || directSelection) {
+          panel.querySelector('[aria-current="step"]')?.removeAttribute('aria-current');
+          selectedStep?.setAttribute('aria-current', 'step');
+        }
+        if (handoff) handoff.hidden = !handoffScreens.includes(id);
+        const src = `/images/miiz-flow/${preview.image}.png`;
+        if (screen.getAttribute('src') !== src) screen.src = src;
+        screen.alt = preview.description;
+        display.setAttribute('aria-label', preview.description);
+        display.dataset.preview = id;
+        markup.hidden = !preview.markup;
+        captureStatus.textContent = preview.status ?? '';
+        captureStatus.hidden = !preview.status;
+        comment.querySelector('p')!.textContent = preview.comment ?? '';
+        comment.hidden = !preview.comment;
+
+        hotspotLayer.replaceChildren(...(data.actions[id] ?? []).map(({ label, target, bounds, returnToSource }) => {
+          const button = document.createElement('button');
+          const [x, y, width, height] = bounds;
+          button.type = 'button';
+          button.className = 'diagram-hotspot';
+          button.dataset.previewAction = target;
+          button.setAttribute('aria-label', label);
+          button.style.cssText = `left:${x / 402 * 100}%;top:${y / 874 * 100}%;width:${width / 402 * 100}%;height:${height / 874 * 100}%`;
+          button.addEventListener('click', () => {
+            if (returnToSource) {
+              const origin = origins.get(id) ?? target;
+              origins.delete(id);
+              showPreview(origin, true);
+            } else {
+              if (origins.get(id) === target) origins.delete(id);
+              else origins.set(target, id);
+              showPreview(target, true);
+            }
+          });
+          return button;
+        }));
+        if (focusScreen) display.focus({ preventScroll: true });
+        const nextScreen = data.loading[id];
+        if (nextScreen) loadingTimer = window.setTimeout(() => showPreview(nextScreen), 1800);
+      }
+
+      handoff?.querySelector('[data-next-stage]')?.addEventListener('click', () => {
+        const next = index + 1;
+        selectStage(next);
+        showScreens[next](firstScreens[next], false, true);
+        tabs[next].focus({ preventScroll: true });
+      });
+      for (const step of steps) {
+        step.addEventListener('click', () => showPreview(step.dataset.previewId!, false, true));
+      }
+      showScreens.push(showPreview);
+      showPreview(steps[0].dataset.previewId!);
+    }
+
+    const track = diagram.querySelector<HTMLElement>('[data-scroll-tabs]')!;
+    pinTabs(track, tabs.length, selectStage);
+  }
+</script>
+
+<style>
+  .mf-intro.diagram-heading {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  :root .diagram-heading h3 {
+    margin: 0;
+    font-size: var(--type-subheading);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .mf-intro.diagram-heading {
+    margin-block-end: 28px;
+  }
+
+  .mf-stages.diagram-tabs {
+    margin-block-start: 0;
+  }
+
+  .diagram-tabs button {
+    align-items: center;
+    border-top: 3px solid transparent;
+  }
+
+  .diagram-tabs button[aria-selected="true"] {
+    border-bottom-color: var(--mf-accent);
+    background: var(--mf-tint);
+    color: var(--mf-accent);
+  }
+
+  .diagram-tabs button:focus-visible {
+    position: relative;
+    z-index: 1;
+  }
+
+  .diagram {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(250px, .8fr);
+    align-items: start;
+    gap: clamp(24px, 5vw, 72px);
+    margin-top: 22px;
+  }
+
+  .diagram-steps {
+    display: grid;
+    gap: 8px;
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .diagram-track {
+    min-width: 0;
+  }
+
+  .diagram-handoff {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    margin-top: 8px;
+    font-size: var(--type-support);
+    line-height: var(--leading-control);
+  }
+
+  .diagram-handoff span { color: var(--mf-muted); }
+
+  .diagram-handoff button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--mf-accent);
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-weight: 600;
+  }
+
+  .diagram-steps::before {
+    position: absolute;
+    inset: 30px auto 36px 30px;
+    width: 1px;
+    background: var(--mf-line);
+    content: '';
+  }
+
+  .diagram-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) 20px;
+    gap: 14px;
+    width: 100%;
+    padding: 12px 15px;
+    min-height: 60px;
+    align-items: center;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--mf-ink);
+    text-align: left;
+  }
+
+  .diagram-step:hover {
+    background: #faf5f8;
+  }
+
+  .diagram-step[aria-current] {
+    border-color: #cfb6c2;
+    background: var(--mf-tint);
+  }
+
+  .step-number {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid #b7a5b0;
+    border-radius: 50%;
+    background: white;
+    color: var(--mf-accent);
+    font-size: var(--type-support);
+    font-weight: 600;
+  }
+
+  .diagram-step[aria-current] .step-number {
+    border-color: var(--mf-accent);
+    background: var(--mf-accent);
+    color: white;
+  }
+
+  .step-copy {
+    font-size: var(--type-card);
+    font-weight: 600;
+    line-height: var(--leading-heading);
+  }
+
+  .diagram-step svg {
+    align-self: center;
+    color: var(--mf-accent);
+  }
+
+  .diagram-preview {
+    display: grid;
+    justify-items: center;
+    min-width: 0;
+    margin: 0;
+    padding: 20px 16px;
+    border: 1px solid var(--mf-line);
+    border-radius: 10px;
+    background: #faf7f9;
+  }
+
+  .diagram-phone {
+    /* Leave room for the site header and stage tabs. */
+    --preview-offset: 276px;
+    position: relative;
+    width: min(100%, 336px, max(145px, calc((100dvh - var(--preview-offset)) * 450 / 920)));
+    aspect-ratio: 450 / 920;
+    container-type: inline-size;
+  }
+
+  .diagram-phone [data-diagram-screen] {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .diagram-hotspots {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .diagram-hotspots :global(.diagram-hotspot) {
+    position: absolute;
+    padding: 0;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    pointer-events: auto;
+  }
+
+  .diagram-hotspots :global(.diagram-hotspot:hover),
+  .diagram-hotspots :global(.diagram-hotspot:focus-visible) {
+    outline: 2px solid var(--mf-accent);
+    outline-offset: -2px;
+    background: color-mix(in srgb, var(--mf-accent) 12%, transparent);
+  }
+
+  .diagram-markup {
+    position: absolute;
+    top: 49.6%;
+    left: 51.2%;
+    width: 23%;
+    height: 12%;
+    border: max(1px, .55cqw) solid #151515;
+    border-radius: 50%;
+    rotate: 28deg;
+    pointer-events: none;
+  }
+
+  .diagram-capture-status {
+    position: absolute;
+    bottom: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    padding: 2% 4%;
+    border-radius: 999px;
+    background: white;
+    color: var(--mf-accent);
+    font-size: 4cqw;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .diagram-phone-comment {
+    position: absolute;
+    inset: auto 0 0;
+    min-height: 28%;
+    padding: 8% 6%;
+    border-radius: 9% 9% 0 0 / 12% 12% 0 0;
+    background: white;
+    color: var(--mf-ink);
+    font-size: 4cqw;
+    line-height: 1.4;
+  }
+
+  .diagram-phone-comment p { margin: .5em 0 0; }
+
+  @media (701px <= width <= 900px) {
+    .diagram-phone {
+      --preview-offset: 356px;
+    }
+  }
+
+  @media (min-width: 761px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+    .diagram {
+      min-block-size: min(782px, calc(100dvh - 310px));
+    }
+
+    .diagram-phone {
+      --preview-offset: 408px;
+    }
+
+    .diagram-track {
+      max-block-size: calc(100dvh - 338px);
+      overflow-y: auto;
+      padding: 4px;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .diagram {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 20px;
+    }
+
+    .diagram-steps {
+      gap: 6px;
+    }
+
+    .diagram-phone {
+      width: min(100%, 254px, calc((100dvh - 120px) * 450 / 920));
+    }
+  }
+</style>

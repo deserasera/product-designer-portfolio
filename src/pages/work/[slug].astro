@@ -1,0 +1,343 @@
+---
+import Base from '../../layouts/Base.astro';
+import DesignComparison from '../../components/DesignComparison.astro';
+import CaseDetails from '../../components/CaseDetails.astro';
+import CaseNavigation from '../../components/CaseNavigation.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import PortfolioFooter from '../../components/PortfolioFooter.astro';
+import ProjectHeading from '../../components/ProjectHeading.astro';
+import EasyCartCase from '../../components/EasyCartCase.astro';
+import GlacieFeatures from '../../components/GlacieFeatures.astro';
+import GlacieVisualGallery from '../../components/GlacieVisualGallery.astro';
+import '../../styles/global.css';
+import '../../styles/glacie-flow-preview.css';
+import '../../styles/glacie-visuals.css';
+export function getStaticPaths() {
+  return ['glacie', 'easy-cart', 'ux-lab', 'kilapin'].map(slug => ({ params: { slug } }));
+}
+const { slug } = Astro.params;
+const isGlacie = slug === 'glacie';
+const isEasyCart = slug === 'easy-cart';
+const placeholderTitles = { 'ux-lab': 'UX Lab', kilapin: 'Kilapin' };
+const title = isGlacie ? 'Glacié' : isEasyCart ? 'Easy Cart' : placeholderTitles[slug as keyof typeof placeholderTitles];
+---
+<Base title={`${title} — Eldia Desera`}>
+  <SiteHeader />
+  <main class:list={['case wrap', { 'case-with-index': isGlacie || isEasyCart }]} id="main">
+    {isEasyCart ? <EasyCartCase /> : isGlacie ? <>
+      <ProjectHeading title={title} />
+      <p class="case-subtitle">A skincare inventory app for organising products, tracking opened dates, and checking expiration at a glance.</p>
+      <div class="case-heading case-hero-layout glacie-hero-layout">
+        <img class="case-heading-image" src="/images/glacie-detail-hero.png" alt="Glacié skincare inventory app" width="1000" height="400" />
+        <CaseDetails role="Product Designer & Developer" status="Coded prototype" platform="iOS app" year="2026" />
+      </div>
+      <CaseNavigation tone="glacie" links={[
+        ['Background', 'glacie-structure'],
+        ['My contribution', 'glacie-contribution'],
+        ['Visual direction', 'glacie-interface'],
+        ['Key features', 'glacie-features'],
+        ['User flow', 'glacie-flows'],
+        ['Prototype', 'glacie-prototype'],
+        ['UI iteration', 'glacie-decisions'],
+        ['Reflection', 'glacie-reflection'],
+      ]} />
+      <div class="glacie-intro" id="glacie-intro">
+        <div class="glacie-intro-copy">
+          <section class="case-section glacie-context" id="glacie-structure" data-case-section aria-label="Project context">
+            <div class="glacie-context-row">
+              <h2>Background</h2>
+              <p>A skincare routine can include several products opened at different times. The packaging may tell you how long an item lasts after opening, while the date you started using it is something you have to keep track of separately.</p>
+            </div>
+            <div class="glacie-context-row">
+              <h2>Problem</h2>
+              <p>Once you forget when you opened a product, it’s hard to tell how much time it has left. That gets harder across a whole collection when you’re deciding what to use first.</p>
+            </div>
+            <div class="glacie-context-row">
+              <h2>Solution</h2>
+              <p>Glacié brings the collection into one inventory. Product photos help you recognise each item, a badge flags what’s nearing its use-by date, and the details screen shows when you opened it and how much time is left.</p>
+            </div>
+          </section>
+          <section class="case-section" id="glacie-contribution" data-case-section>
+            <h2>My contribution</h2>
+            <p>My main focus was the <strong>iOS interface</strong>. I explored different inventory layouts, worked out how to group product photos and names, and designed the cards and status cues. I also mapped the core user flows and built a SwiftUI prototype.</p>
+          </section>
+        </div>
+      </div>
+      <section class="case-section" id="glacie-interface" data-case-section>
+        <GlacieVisualGallery>
+          <Fragment slot="intro">
+            <h2>Visual direction</h2>
+            <p>I wanted the inventory to feel like opening a skincare fridge, with an icy palette and translucent surfaces. I used that reference to shape the atmosphere and gave product names and expiry cues a clear place within it.</p>
+          </Fragment>
+        </GlacieVisualGallery>
+      </section>
+      <GlacieFeatures />
+      <section class="case-section" id="glacie-flows" data-case-section><h2>User flow</h2><p>Tap the phone or select a step in the diagram to explore Glacié’s main flows.</p><div class="flow-explorer" data-flow-explorer><div class="flow-map" aria-label="Glacié user flow"><button class="flow-node flow-root is-active" type="button" data-flow-step="inventory">Inventory</button><div class="flow-branches"><div class="flow-branch flow-add"><button class="flow-node" type="button" data-flow-step="add">Add product</button><span class="flow-connector"></span><button class="flow-node" type="button" data-flow-step="photo">Add photo</button><span class="flow-connector"></span><button class="flow-node flow-wide" type="button" data-flow-step="details">Add product details</button><span class="flow-connector"></span><button class="flow-node" type="button" data-flow-step="save">Save product</button><span class="flow-loop-label">Return to Inventory</span></div><div class="flow-branch flow-find"><button class="flow-node" type="button" data-flow-step="find">Find a product</button><div class="flow-split"><button class="flow-node" type="button" data-flow-step="filter">Filter product</button><button class="flow-node" type="button" data-flow-step="search">Search by name</button></div><span class="flow-connector"></span><button class="flow-node" type="button" data-flow-step="details">Product details</button><div class="flow-split"><button class="flow-node" type="button" data-flow-step="edit">Edit product</button><button class="flow-node" type="button" data-flow-step="reminder">Set reminder</button></div><div class="flow-split flow-substeps"><button class="flow-node flow-wide" type="button" data-flow-step="edit-details">Edit product details</button><button class="flow-node flow-wide" type="button" data-flow-step="reminder-time">Choose reminder time</button></div><div class="flow-split flow-save"><button class="flow-node" type="button" data-flow-step="save-changes">Save changes</button></div></div><div class="flow-branch flow-play"><button class="flow-node" type="button" data-flow-step="playground">Playground</button><span class="flow-connector"></span><button class="flow-node flow-wide" type="button" data-flow-step="close">Close playground</button><span class="flow-connector"></span><button class="flow-node flow-wide" type="button" data-flow-step="return-inventory">Return to inventory</button></div></div></div><div class="flow-preview" data-flow-preview><div class="flow-preview-copy"><span class="story-index" data-flow-index>01 / 08</span><h3 data-flow-title>Inventory</h3><p data-flow-description>The starting point for browsing, searching, filtering, and managing the skincare collection.</p></div><div class="phone-preview glacie-preview" role="region" aria-label="Glacié Inventory" tabindex="-1"><img data-flow-image src="/images/glacie-flow/main-page.png" alt="" width="450" height="920" /><div class="glacie-controls" data-glacie-controls></div></div></div></div></section>
+      <section class="case-section" id="glacie-prototype" data-case-section><h2>Try the prototype</h2><p>Explore the original Figma prototype, from adding a product to checking its use-by status and setting a reminder.</p><div class="prototype-embed"><iframe title="Glacié interactive prototype" src="https://embed.figma.com/proto/0BrPxFxAgsokbBU6qSUnPF/CH6-Inventory?node-id=51-3122&amp;viewport=-3945%2C-2615%2C0.43&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=51%3A3122&amp;page-id=0%3A1&amp;embed-host=share" loading="lazy" allowfullscreen></iframe></div><div class="prototype-links"><a href="https://github.com/deserasera/CH6-Inventory/tree/feature/inventory-revision" target="_blank" rel="noreferrer">View SwiftUI code on GitHub <span aria-hidden="true">↗</span></a></div></section>
+      <DesignComparison
+        id="glacie-decisions"
+        tone="glacie"
+        scrollSteps
+        title="How Glacié’s inventory screen evolved"
+        before={{
+          label: 'First iteration',
+          src: '/images/glacie-iterations/fridge-door-exploration.png',
+          alt: 'Early Glacié inventory with blue kitchen tiles, products arranged on fridge-door shelves, and names in strips beneath the photos.',
+          width: 402,
+          height: 874,
+          needsIphoneFrame: true,
+          notes: [
+            {
+              title: 'Fridge-door shelves inspired the first layout',
+              body: [
+                'I drew the shelves from fridge-door photos and put kitchen tiles behind them. I chose vivid blue to catch the eye and used neumorphic shading to give the shelves depth.',
+              ],
+            },
+            {
+              title: 'Shelf edges obscured the product photos',
+              body: [
+                'The shelf edges covered part of the packaging, and the names felt separate from the photos. The tiles and shelves also felt disconnected, making the fridge shape hard to recognise.',
+              ],
+            },
+            {
+              title: 'Fixed shelves made scrolling unclear',
+              body: [
+                'The arrangement looked like a static product display. It was hard to tell there were more products below.',
+              ],
+            },
+          ],
+        }}
+        after={{
+          label: 'Final screen',
+          src: '/images/glacie-flow/main-page.png',
+          alt: 'Refined Glacié inventory with filters and translucent cards that group product photos, names, and expiry badges.',
+          width: 450,
+          height: 920,
+          notes: [
+            {
+              title: 'Ice cubes inspired the palette and cards',
+              body: [
+                'I narrowed the fridge reference to the ice cubes inside it. Their cool blue tones and translucency shaped the palette and the card surfaces.',
+              ],
+            },
+            {
+              title: 'Each card groups a product’s key details',
+              body: [
+                'I gave the photo more room and grouped the brand, name, and expiry badge with it so each product reads as a whole.',
+              ],
+            },
+            {
+              title: 'A scrollable grid leaves room to grow',
+              body: [
+                'I used repeating rows of product cards that continue down the screen as more products are added.',
+              ],
+            },
+          ],
+        }}
+      />
+      <section class="case-section" id="glacie-reflection" data-case-section>
+        <h2>What I’d test in the inventory flow</h2>
+        <p>I’d watch first-time users <strong>add a product, find its use-by date, and set a reminder</strong>. I’d look for places where they hesitate or misread when the reminder will appear.</p>
+      </section>
+    </> : <>
+      <ProjectHeading title={title} />
+      <p>Case study coming soon.</p>
+    </>}
+  </main>
+  <PortfolioFooter />
+</Base>
+
+<style>
+  .glacie-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-block-start: clamp(28px, 5vw, 64px);
+    scroll-margin-block-start: 120px;
+  }
+
+  .glacie-intro-copy .glacie-context {
+    max-width: 1100px;
+    margin-block: 0;
+    border-block-start: 1px solid var(--line);
+  }
+
+  .glacie-intro-copy > :last-child {
+    margin-block-end: 0;
+  }
+
+  .glacie-context-row {
+    display: grid;
+    grid-template-columns: minmax(140px, .45fr) minmax(0, 1fr);
+    align-items: baseline;
+    gap: 8px 32px;
+    padding-block: clamp(18px, 2.7vw, 32px);
+    border-block-end: 1px solid var(--line);
+  }
+
+  :root .glacie-context-row h2 {
+    margin: 0;
+    font-size: var(--type-subheading);
+  }
+
+  .glacie-context-row p {
+    margin: 0;
+    max-width: 68ch;
+  }
+
+  @media (max-width: 700px) {
+    .glacie-context-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+<script>
+  import { createGlacieFlowPreview } from '../../scripts/glacie-flow-preview';
+
+  const flow = document.querySelector('[data-flow-explorer]');
+  if (flow) {
+    flow.querySelector('.flow-loop-label')?.replaceChildren('Inventory page');
+    flow.querySelector('[data-flow-step="return-inventory"]')?.replaceChildren('Inventory page');
+    flow.querySelector('.flow-root')?.replaceChildren('Inventory page');
+    flow.querySelector('.flow-add .flow-wide')?.setAttribute('data-flow-step', 'add-details');
+    const map = flow.querySelector('.flow-map');
+    const connectorLayer = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    connectorLayer.classList.add('flow-connectors');
+    connectorLayer.setAttribute('aria-hidden', 'true');
+    connectorLayer.style.position = 'absolute';
+    connectorLayer.style.left = '0';
+    connectorLayer.style.top = '0';
+    map.prepend(connectorLayer);
+    const node = (selector) => map.querySelector(selector);
+    const edges = [
+      ['.flow-add .flow-node[data-flow-step="add"]', '.flow-add .flow-node[data-flow-step="photo"]'],
+      ['.flow-add .flow-node[data-flow-step="photo"]', '.flow-add .flow-wide'],
+      ['.flow-add .flow-wide', '.flow-add .flow-node[data-flow-step="save"]'],
+      ['.flow-find > .flow-node[data-flow-step="find"]', '.flow-find .flow-split:first-of-type .flow-node:first-child'],
+      ['.flow-find > .flow-node[data-flow-step="find"]', '.flow-find .flow-split:first-of-type .flow-node:last-child'],
+      ['.flow-find .flow-split:first-of-type .flow-node:first-child', '.flow-find > .flow-node[data-flow-step="details"]'],
+      ['.flow-find .flow-split:first-of-type .flow-node:last-child', '.flow-find > .flow-node[data-flow-step="details"]'],
+      ['.flow-find > .flow-node[data-flow-step="details"]', '.flow-find .flow-split:nth-of-type(2) .flow-node:first-child'],
+      ['.flow-find > .flow-node[data-flow-step="details"]', '.flow-find .flow-split:nth-of-type(2) .flow-node:last-child'],
+      ['.flow-find .flow-split:nth-of-type(2) .flow-node:first-child', '.flow-find .flow-substeps .flow-node:first-child'],
+      ['.flow-find .flow-split:nth-of-type(2) .flow-node:last-child', '.flow-find .flow-substeps .flow-node:last-child'],
+      ['.flow-find .flow-substeps .flow-node:first-child', '.flow-find .flow-save .flow-node'],
+      ['.flow-play .flow-node[data-flow-step="playground"]', '.flow-play .flow-node[data-flow-step="close"]']
+    ];
+    const point = (selector, bounds, side = 'bottom') => {
+      const el = node(selector);
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return { x: r.left + r.width / 2 - bounds.left + map.scrollLeft, y: (side === 'top' ? r.top : r.bottom) - bounds.top };
+    };
+    const addPath = (d, kind = '') => {
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', d);
+      path.setAttribute('class', `flow-connector-line${kind ? ` is-${kind}` : ''}`);
+      connectorLayer.appendChild(path);
+    };
+    const drawConnectors = () => {
+      const bounds = map.getBoundingClientRect();
+      connectorLayer.setAttribute('viewBox', `0 0 ${bounds.width} ${bounds.height}`);
+      connectorLayer.setAttribute('width', bounds.width);
+      connectorLayer.setAttribute('height', bounds.height);
+      connectorLayer.innerHTML = '';
+      const root = point('.flow-root', bounds);
+      const topNodes = ['.flow-add .flow-node[data-flow-step="add"]', '.flow-find > .flow-node[data-flow-step="find"]', '.flow-play .flow-node[data-flow-step="playground"]'].map((selector) => point(selector, bounds, 'top')).filter(Boolean);
+      if (root && topNodes.length) {
+        const firstNodeY = Math.min(...topNodes.map((item) => item.y));
+        const busY = root.y + (firstNodeY - root.y) / 2;
+        addPath(`M ${root.x} ${root.y} V ${busY} M ${topNodes[0].x} ${busY} H ${topNodes[topNodes.length - 1].x}`);
+        topNodes.forEach((item) => addPath(`M ${item.x} ${busY} V ${item.y}`));
+      }
+      edges.forEach(([fromSelector, toSelector, kind]) => {
+        const from = node(fromSelector);
+        const to = node(toSelector);
+        if (!from || !to) return;
+        const a = from.getBoundingClientRect();
+        const b = to.getBoundingClientRect();
+        const x1 = a.left + a.width / 2 - bounds.left + map.scrollLeft;
+        const y1 = a.bottom - bounds.top;
+        const x2 = b.left + b.width / 2 - bounds.left + map.scrollLeft;
+        const y2 = b.top - bounds.top;
+        if (Math.abs(x1 - x2) < 2) {
+          addPath(`M ${x1} ${y1} V ${y2}`, kind);
+          return;
+        }
+        const midpoint = y1 + (y2 - y1) / 2;
+        addPath(`M ${x1} ${y1} V ${midpoint} H ${x2} V ${y2}`, kind);
+      });
+    };
+    let redrawFrame = 0;
+    const scheduleDraw = () => {
+      cancelAnimationFrame(redrawFrame);
+      redrawFrame = requestAnimationFrame(drawConnectors);
+    };
+    const flowResizeObserver = new ResizeObserver(scheduleDraw);
+    flowResizeObserver.observe(map);
+    flowResizeObserver.observe(flow);
+    scheduleDraw();
+    window.addEventListener('resize', scheduleDraw);
+    const content = {
+      inventory: ['Inventory', 'Browse, search, and filter the skincare collection.'],
+      add: ['Add product', 'Starts the flow for adding a new product to the inventory.'],
+      photo: ['Add photo', 'Add a photo from your device or use the sample photo.'],
+      'add-details': ['Add product details', 'Users enter the product information needed to save it in the inventory.'],
+      save: ['Save product', 'The completed product information is saved and added to the inventory.'],
+      find: ['Find a product', 'Users search or filter the collection to find a specific product.'],
+      filter: ['Filter product', 'Users narrow the collection by usage status or use-by date.'],
+      search: ['Search by name', 'Users search for a specific product by its name.'],
+      details: ['Product details', 'Users review the product’s usage status, use-by date, and remaining days.'],
+      edit: ['Edit product', 'Users update the product information and save the changes.'],
+      reminder: ['Set reminder', 'Open this product’s reminder options.'],
+      'edit-details': ['Edit product details', 'Users update the saved product information before saving the changes.'],
+      'reminder-time': ['Choose reminder time', 'Choose when to receive the reminder.'],
+      'save-changes': ['Save changes', 'The updated information is saved and the user returns to the product details.'],
+      'return-details': ['Return to product details', 'The user returns to the product details after choosing a reminder.'],
+      playground: ['Playground', 'Explore a playful view of your skincare collection.'],
+      close: ['Close playground', 'The user exits the Playground.'],
+      'return-inventory': ['Return to inventory', 'Closing the Playground returns the user to the main inventory.']
+    };
+    const update = (key: string) => {
+      const item = content[key];
+      if (!item) return;
+      const activeStep = key === 'return-inventory' ? 'close' : key;
+      flow.querySelectorAll<HTMLButtonElement>('.flow-node').forEach(node => {
+        const active = node.dataset.flowStep === activeStep;
+        node.classList.toggle('is-active', active);
+        if (active) node.setAttribute('aria-current', 'step');
+        else node.removeAttribute('aria-current');
+      });
+      const category = key === 'playground' || key === 'close' || key === 'return-inventory'
+        ? 'Playground'
+        : ['find', 'filter', 'search', 'details', 'edit', 'reminder', 'edit-details', 'reminder-time', 'save-changes', 'return-details'].includes(key)
+          ? 'Find a product'
+          : key === 'inventory' ? 'Inventory page' : 'Add product';
+      flow.querySelector('[data-flow-index]').textContent = category;
+      flow.querySelector('[data-flow-title]').textContent = item[0];
+      flow.querySelector('[data-flow-description]').textContent = item[1];
+      scheduleDraw();
+    };
+    const phone = flow.querySelector<HTMLElement>('.glacie-preview')!;
+    const preview = createGlacieFlowPreview(phone, update);
+    flow.querySelectorAll<HTMLButtonElement>('[data-flow-step]').forEach(node => {
+      node.addEventListener('click', () => {
+        const step = node.dataset.flowStep!;
+        update(step);
+        preview.show(step);
+        if (matchMedia('(max-width: 980px)').matches) {
+          const bounds = phone.getBoundingClientRect();
+          const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0;
+          if (bounds.bottom <= headerBottom || bounds.top >= window.innerHeight) {
+            phone.scrollIntoView({ block: 'center' });
+          }
+        }
+      });
+    });
+    update('inventory');
+    preview.show('inventory');
+  }
+  if (location.hash) {
+    requestAnimationFrame(() => document.querySelector(location.hash)?.scrollIntoView({ block: 'start' }));
+  }
+</script>

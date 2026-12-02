@@ -1,0 +1,232 @@
+---
+import '../styles/case-layout.css';
+
+interface Props {
+  links: Array<[label: string, id: string]>;
+  tone?: 'glacie';
+}
+
+const { links, tone } = Astro.props;
+const firstLabel = links[0]?.[0];
+---
+<details class:list={['case-index', { 'case-index-glacie': tone === 'glacie' }]} data-case-index open>
+  <summary>
+    <strong data-case-index-current>{firstLabel}</strong>
+  </summary>
+  <nav class="case-navigation" aria-label="On this page">
+    {links.map(([label, id], index) => (
+      <a href={`#${id}`} aria-current={index === 0 ? 'location' : undefined}>{label}</a>
+    ))}
+  </nav>
+</details>
+
+<style>
+  .case-index {
+    margin-block: 20px 0;
+    color: var(--ink);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-block-size: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: #686f78;
+    font-size: 0.8125rem;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+
+  summary::after {
+    content: '';
+    inline-size: 7px;
+    block-size: 7px;
+    margin-inline-end: 2px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+
+  .case-index[open] summary::after {
+    transform: translateY(2px) rotate(225deg);
+  }
+
+  summary strong {
+    display: block;
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .case-navigation {
+    display: grid;
+    gap: 0;
+    padding: 6px 12px;
+  }
+
+  .case-navigation a {
+    display: flex;
+    align-items: center;
+    min-block-size: 44px;
+    color: #686f78;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+
+  .case-navigation a:hover { color: var(--ink); }
+
+  .case-navigation a[aria-current="location"] {
+    color: var(--ink);
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  :is(summary, .case-navigation a):focus-visible {
+    outline: 2px solid #174871;
+    outline-offset: 2px;
+  }
+
+  :global(.case-with-index [data-case-section]) {
+    scroll-margin-block-start: var(--case-anchor-offset, 120px);
+  }
+
+  @media (min-width: 1200px) and (min-height: 620px) {
+    :global(.case.wrap.case-with-index) {
+      --case-index-width: 192px;
+      --case-index-gap: 40px;
+      --case-outer-gutter: max(40px, calc((100% - 1280px) / 2));
+      width: calc(100% - 2 * var(--case-outer-gutter) - var(--case-index-width) - var(--case-index-gap));
+      margin-inline: var(--case-outer-gutter) auto;
+    }
+
+    .case-index {
+      --case-index-extra: 32px;
+      position: fixed;
+      z-index: 5;
+      inset-block-start: 50%;
+      inset-inline-end: calc(var(--case-outer-gutter) - var(--case-index-extra));
+      inline-size: calc(var(--case-index-width) + var(--case-index-extra));
+      margin: 0;
+      transform: translateY(-50%);
+    }
+
+    .case-index[data-at-footer] { visibility: hidden; }
+    .case-index[open] summary { display: none; }
+
+    .case-navigation { padding: 0; }
+
+    .case-navigation a { block-size: 44px; }
+    .case-navigation a[aria-current="location"] { font-size: 1.25rem; }
+
+    .case-index-glacie {
+      --case-index-extra: 0px;
+      inset-inline-end: max(24px, calc(var(--case-outer-gutter) - 32px));
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .case-index-glacie summary::after {
+      transition: transform 200ms cubic-bezier(0.2, 0.75, 0.25, 1);
+    }
+
+    .case-index-glacie .case-navigation a {
+      transition: color 160ms ease;
+    }
+
+    @media (width < 1200px) or (height < 620px) {
+      .case-index-glacie[open] .case-navigation {
+        animation: case-index-reveal 220ms cubic-bezier(0.2, 0.75, 0.25, 1);
+      }
+    }
+  }
+
+  @keyframes case-index-reveal {
+    from { transform: translateY(-5px); opacity: 0.5; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+</style>
+
+<script>
+  const index = document.querySelector<HTMLDetailsElement>('[data-case-index]');
+  const main = index?.closest('main');
+  if (index && main) {
+    const desktop = matchMedia('(min-width: 1200px) and (min-height: 620px)');
+    const header = document.querySelector('.site-header');
+    const footer = document.querySelector('.portfolio-footer');
+    const summary = index.querySelector('summary');
+    const label = index.querySelector('[data-case-index-current]');
+    const destinations = [...index.querySelectorAll<HTMLAnchorElement>('a')].flatMap((link) => {
+      const target = document.getElementById(link.hash.slice(1));
+      return target ? [{ link, target }] : [];
+    });
+    let activeLink = destinations[0]?.link;
+    let readingOffset = 120;
+    let frame = 0;
+
+    const updateIndex = () => {
+      frame = 0;
+      index.toggleAttribute('data-at-footer', desktop.matches && !!footer &&
+        footer.getBoundingClientRect().top <= index.getBoundingClientRect().bottom + 16);
+
+      const readingLine = readingOffset + 24;
+      let nextLink = destinations[0]?.link;
+      for (const { link, target } of destinations) {
+        if (target.getBoundingClientRect().top > readingLine) break;
+        nextLink = link;
+      }
+      if (nextLink === activeLink) return;
+      activeLink?.removeAttribute('aria-current');
+      activeLink = nextLink;
+      activeLink?.setAttribute('aria-current', 'location');
+      if (label) label.textContent = activeLink?.textContent?.trim() ?? '';
+    };
+
+    function scheduleUpdate() {
+      if (!frame) frame = requestAnimationFrame(updateIndex);
+    }
+
+    const measure = () => {
+      readingOffset = Math.max(120, Math.ceil(header?.getBoundingClientRect().height ?? 0) + 16);
+      main.style.setProperty('--case-anchor-offset', `${readingOffset}px`);
+      scheduleUpdate();
+    };
+
+    const syncMode = () => {
+      index.open = desktop.matches;
+      measure();
+    };
+
+    index.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const anchor = (event.target as Element).closest('a');
+      const destination = destinations.find(({ link }) => link === anchor);
+      if (!destination) return;
+      if (!desktop.matches) index.open = false;
+      destination.target.tabIndex = -1;
+      destination.target.focus({ preventScroll: true });
+    });
+
+    index.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || desktop.matches || !index.open) return;
+      event.preventDefault();
+      index.open = false;
+      summary?.focus();
+    });
+
+    syncMode();
+    desktop.addEventListener('change', syncMode);
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', measure);
+    const observer = new ResizeObserver(measure);
+    observer.observe(main);
+    if (header) observer.observe(header);
+  }
+</script>

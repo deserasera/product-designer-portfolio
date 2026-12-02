@@ -1,0 +1,72 @@
+---
+interface Props {
+  role: string;
+  status: string;
+  platform: string;
+  year: string;
+}
+
+const { role, status, platform, year } = Astro.props;
+---
+<dl class="case-details" aria-label="Project details">
+  <div><dt>Role</dt><dd>{role}</dd></div>
+  <div><dt>Project type</dt><dd>{status}</dd></div>
+  <div><dt>Platform</dt><dd>{platform}</dd></div>
+  <div><dt>Year</dt><dd>{year}</dd></div>
+</dl>
+
+<style>
+  :global(.case-with-index .case-hero-layout) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(16px, 2vw, 24px);
+    max-inline-size: none;
+  }
+
+  :global(.case-with-index .case-hero-layout > img) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    margin: 0;
+  }
+
+  .case-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px clamp(40px, 5vw, 64px);
+    margin: 0;
+  }
+
+  :global(.healder-hero-layout) .case-details {
+    gap: 26px clamp(56px, 6.25vw, 80px);
+  }
+
+  :global(.glacie-hero-layout) .case-details {
+    gap: 26px clamp(44px, 8vw - 12px, 84px);
+  }
+
+  :global(.case-with-index) .case-details dt {
+    margin: 0 0 6px;
+    color: var(--muted);
+    font-size: var(--type-support);
+  }
+
+  :global(.case-with-index) .case-details dd {
+    margin: 0;
+    font-size: var(--type-control);
+    font-weight: 700;
+    line-height: var(--leading-heading);
+  }
+
+  @media (max-width: 700px) {
+    .case-details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 22px;
+    }
+
+    :global(:is(.healder-hero-layout, .glacie-hero-layout)) .case-details {
+      column-gap: 30px;
+    }
+  }
+</style>

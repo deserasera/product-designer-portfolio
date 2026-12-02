@@ -1,0 +1,55 @@
+:root .portfolio-footer {
+  --contact-ink: #fff;
+  --contact-surface: #000;
+  --contact-align: center;
+  --contact-muted: #c4c4c4;
+  --contact-rule: #3b3b3b;
+
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: clamp(2rem, 6svh, 3.75rem);
+  min-height: max(0px, calc(100svh - var(--contact-header-height, 100px)));
+  padding: clamp(2.5rem, 7svh, 4.5rem) max(40px, calc((100vw - 1280px) / 2)) 1.75rem;
+  background: #000;
+  color: #fff;
+  scroll-margin-top: var(--contact-header-height, 100px);
+}
+
+.portfolio-footer .footer-main {
+  display: grid;
+  justify-items: center;
+  align-self: center;
+  gap: clamp(1.5rem, 3.5vw, 2.25rem);
+  text-align: center;
+}
+
+:root #contact.portfolio-footer h2 {
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 4.75rem);
+  font-weight: 650;
+  line-height: 1.04;
+  letter-spacing: -.04em;
+  transform: none;
+  text-wrap: balance;
+}
+
+.portfolio-footer .footer-message p {
+  margin: .875rem 0 0;
+  color: var(--contact-muted);
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+  text-wrap: balance;
+}
+
+:root .portfolio-footer > small {
+  position: static;
+  padding-top: 1.125rem;
+  border-top: 1px solid var(--contact-rule);
+  color: var(--contact-muted);
+}
+
+@media (max-width: 700px) {
+  :root .portfolio-footer {
+    padding-inline: 20px;
+  }
+}

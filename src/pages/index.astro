@@ -1,0 +1,222 @@
+---
+import Base from '../layouts/Base.astro';
+import PortfolioFooter from '../components/PortfolioFooter.astro';
+import ContactActions from '../components/ContactActions.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SelectedWork from '../components/SelectedWork.astro';
+import '../styles/global.css';
+import '../styles/home-memoji.css';
+const projects = [
+  {
+    title: 'Glacié',
+    role: 'Product Designer & Developer',
+    category: 'Skincare inventory',
+    summary: 'A skincare inventory app for tracking what you’ve opened, what’s in use, and when products expire.',
+    image: '/images/glacie-detail-hero.png',
+    imageAlt: 'Glacié’s skincare inventory, expiry badges, and reminder controls',
+    width: 1000,
+    height: 400,
+    surface: '#eef5fb',
+    href: '/work/glacie/',
+  },
+  {
+    title: 'MiiZ',
+    role: 'Product Designer',
+    category: 'Store display reviews',
+    summary: 'Retail staff share display photos so visual merchandisers can review updates and request changes remotely.',
+    image: '/images/miiz-hero.png',
+    imageAlt: 'The MiiZ exhibition booth with clothing displays and app demos',
+    width: 1000,
+    height: 400,
+    surface: '#f8f0f3',
+    href: '/work/miiz/',
+  },
+  {
+    title: 'Healder',
+    role: 'Product Designer',
+    category: 'Family care reminders',
+    summary: 'A reminder app where older adults mark daily tasks complete and family caregivers can see what’s done.',
+    image: '/images/healder-cover.png',
+    imageAlt: 'Healder cover illustration with family members and medication reminders',
+    width: 402,
+    height: 402,
+    surface: '#eef8fa',
+    contain: true,
+    href: '/work/healder/',
+  },
+  {
+    title: 'Easy Cart',
+    role: 'Lead Designer',
+    category: 'Smart shopping cart',
+    summary: 'A smart cart that helps shoppers scan items, find aisles, and track spending and discounts before checkout.',
+    image: '/images/easycart-detail-hero.png',
+    imageAlt: 'Easy Cart’s pairing, product scanner, and basket screens',
+    width: 1000,
+    height: 400,
+    surface: '#edf5ef',
+    href: '/work/easy-cart/',
+  },
+];
+---
+<Base>
+  <SiteHeader />
+  <main id="main">
+    <section class="home-hero wrap">
+      <img class="memoji" src="/images/memoji-new.png" width="237" height="255" alt="Eldia smiling and making a finger-heart gesture" />
+      <p class="home-kicker">HELLO, I’M</p>
+      <h1 aria-label="Eldia Desera" data-hero-title>
+        <span class="hero-title-measure" aria-hidden="true">product designer.</span>
+        <span class="hero-title-line" aria-hidden="true"><span data-hero-typing>eldia desera!</span></span>
+      </h1>
+      <p class="home-lede">From retail to family care, I turn research into interfaces and working prototypes.</p>
+      <div class="home-actions"><ContactActions /></div>
+    </section>
+    <SelectedWork projects={projects} />
+    <section class="about wrap" id="about" aria-labelledby="about-heading">
+      <div class="about-layout">
+        <div class="about-bio">
+          <h2 class="home-section-heading" id="about-heading">Curious about<br /><em>how things work.</em></h2>
+          <p>My background in visual communication and marketing taught me to pay attention to what people notice first. As a product designer, I think about what they need to understand at each step and how to make the next action clear.</p>
+        </div>
+        <img
+          class="about-portrait"
+          src="/images/eldia-academy-portrait.jpg"
+          width="1035"
+          height="1380"
+          alt="Eldia beside the Apple Developer Academy sign"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="tool-row"><span>Product thinking</span><span>UX research</span><span>Feature definition</span><span>User flows</span><span>Wireframing</span><span>UI/UX design</span></div>
+      </div>
+    </section>
+    <PortfolioFooter />
+  </main>
+</Base>
+
+<script>
+  const title = document.querySelector<HTMLElement>('[data-hero-title]');
+  const typing = title?.querySelector<HTMLElement>('[data-hero-typing]');
+
+  if (title && typing) {
+    const phrases = ['eldia desera!', 'product designer.'];
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let timer: number;
+
+    function startTyping(heading: HTMLElement, text: HTMLElement) {
+      window.clearTimeout(timer);
+      heading.removeAttribute('data-highlighted');
+      heading.toggleAttribute('data-animated', !reducedMotion.matches);
+      if (reducedMotion.matches) {
+        text.textContent = phrases[0];
+        return;
+      }
+
+      let phraseIndex = 0;
+
+      function typeCharacter(characterCount = 0) {
+        const phrase = phrases[phraseIndex];
+        text.textContent = phrase.slice(0, characterCount);
+
+        if (characterCount < phrase.length) {
+          timer = window.setTimeout(() => typeCharacter(characterCount + 1), 90 + Math.random() * 55);
+        } else {
+          timer = window.setTimeout(highlightPhrase, 1250);
+        }
+      }
+
+      function highlightPhrase() {
+        heading.setAttribute('data-highlighted', '');
+        timer = window.setTimeout(() => {
+          heading.removeAttribute('data-highlighted');
+          text.textContent = '';
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+          timer = window.setTimeout(typeCharacter, 380);
+        }, 480);
+      }
+
+      typeCharacter();
+    }
+
+    startTyping(title, typing);
+    reducedMotion.addEventListener('change', () => startTyping(title, typing));
+  }
+</script>
+
+<style>
+  .hero-title-measure {
+    display: none;
+  }
+
+  [data-hero-title][data-animated] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-animated] .hero-title-measure,
+  [data-animated] .hero-title-line {
+    grid-area: 1 / 1;
+  }
+
+  [data-animated] .hero-title-measure {
+    display: block;
+    visibility: hidden;
+  }
+
+  [data-highlighted] [data-hero-typing] {
+    background: #b3d6f8;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .about-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    grid-template-areas: "bio portrait" "skills portrait";
+    align-items: center;
+    gap: 22px clamp(28px, 5vw, 72px);
+  }
+
+  .about-bio {
+    grid-area: bio;
+    display: grid;
+    justify-items: start;
+    gap: 16px;
+  }
+
+  .about-bio h2 {
+    margin-block-end: 5px;
+  }
+
+  .about-bio p {
+    margin: 0;
+  }
+
+  .about-layout .tool-row {
+    grid-area: skills;
+    margin: 0;
+  }
+
+  .about-portrait {
+    grid-area: portrait;
+    display: block;
+    justify-self: end;
+    width: 100%;
+    max-width: 490px;
+    height: auto;
+    aspect-ratio: 11 / 10;
+    object-fit: cover;
+    object-position: 50% 27%;
+    border-radius: 14px;
+  }
+
+  @media (max-width: 740px) {
+    .about-layout {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "bio" "portrait" "skills";
+    }
+
+    .about-portrait {
+      justify-self: start;
+    }
+  }
+</style>

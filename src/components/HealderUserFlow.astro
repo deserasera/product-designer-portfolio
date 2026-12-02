@@ -1,0 +1,135 @@
+---
+const steps = [
+  { title: 'Open Reminders', role: 'Caregiver', screen: 'Reminder Setup', image: 'reminder-setup.png', description: 'The caregiver opens the Reminder tab and taps the plus button to add a reminder for the selected elder.' },
+  { title: 'Add reminder details', role: 'Caregiver', screen: 'Reminder Details', image: 'reminder-details-vitamin-d.png', description: 'Enter the name, instructions, dates, and time. In this example, Vitamin D is scheduled for 11:00.' },
+  { title: 'Reminder saved', role: 'Caregiver', screen: 'Reminder Setup · Saved', image: 'reminder-saved.png', description: 'Vitamin D is now in the caregiver’s reminder list. Select Receive and complete the reminder to see it on the elder’s phone.' },
+  { title: 'See the saved reminder', role: 'Elder', screen: 'Daily Reminder', image: 'daily-reminder.png', description: 'Vitamin D is on the elder’s daily list. Select Get a reminder to see the notification arrive.' },
+  { title: 'Get a reminder', role: 'Elder', screen: 'Reminder Notification', image: 'vitamin-d-notification.png', description: 'When the scheduled time arrives, the elder receives a notification. Tapping it opens the full reminder.' },
+  { title: 'Open the reminder', role: 'Elder', screen: 'Vitamin D · Reminder', image: 'vitamin-d-popup-mark-complete.png', description: 'The full-screen reminder shows the medicine photo, instructions, and time. After taking the medicine, the elder taps Mark as Complete.' },
+  { title: 'Mark as complete', role: 'Elder', screen: 'Daily Reminder · Completed', image: 'daily-reminder-after-done.png', description: 'Vitamin D is gone from the elder’s upcoming reminders. Select Check completion to see the update on the caregiver’s Dashboard.' },
+  { title: 'Check completion', role: 'Caregiver', screen: 'Dashboard · Daily Check-In', image: 'daily-check-in-complete.png', description: 'Back on the caregiver’s Dashboard, Vitamin D now has a checkmark. The caregiver can see that the elder has marked the reminder as complete.' },
+].map((step, order) => ({...step, order, image: `2026-12-01/${step.image}`}));
+const phases = [
+  {title: 'Create a reminder', role: 'Caregiver', person: 'Bowo', start: 0, end: 3},
+  {title: 'Receive and complete the reminder', role: 'Elder', person: 'Sukarni', start: 3, end: 7},
+  {title: 'Check completion', role: 'Caregiver', person: 'Bowo', start: 7, end: 8},
+];
+// Hitbox coordinates are measured against the 402 × 874 screen exports.
+const phoneControls = [
+  { step: 0, next: 1, label: 'Add reminder', box: [342, 70, 44, 44] },
+  { step: 1, next: 2, label: 'Save reminder', box: [343, 78, 44, 44] },
+  { step: 1, next: 0, label: 'Cancel reminder details', box: [16, 78, 44, 44] },
+  { step: 4, next: 5, label: 'Open reminder notification', box: [16, 262, 372, 94], notification: true },
+  { step: 5, next: 6, label: 'Mark as Complete', box: [31, 790, 340, 52] },
+  { step: 5, next: 3, label: 'Close reminder', box: [342, 62, 44, 44] },
+];
+const initial = steps[0];
+---
+<section class="healder-flow" id="healder-user-flow" data-case-section data-healder-flow aria-labelledby="healder-flow-title">
+  <div data-scroll-tabs>
+    <div data-scroll-tabs-stage>
+      <div class="healder-flow-intro">
+        <h2 id="healder-flow-title">User flow</h2>
+        <p>Tap the highlighted controls on the phone, or select a step to follow the reminder from setup to completion.</p>
+      </div>
+      <nav class="healder-phase-nav" aria-label="Reminder journey">
+        {phases.map((phase, index) => <button type="button" data-phase={index} aria-controls="healder-flow-panel" aria-current={index === 0 ? 'step' : undefined}>
+          <span class="healder-phase-number">{index + 1}</span>
+          <span><small>{phase.role} · {phase.person}</small><strong>{phase.title}</strong></span>
+        </button>)}
+      </nav>
+      <section class="healder-flow-panel" id="healder-flow-panel" aria-label="Reminder journey screen">
+        <div class="healder-flow-stage">
+          <div class="healder-flow-workflow">
+            <div class="healder-flow-copy" aria-live="polite" aria-atomic="true">
+              <h3 data-flow-title>{initial.title}</h3>
+              <p data-flow-intro>{initial.description}</p>
+            </div>
+            {phases.map((phase, phaseIndex) => <ol class="healder-flow-steps" data-phase-screens={phaseIndex} aria-label={`${phase.title} screens`} hidden={phaseIndex !== 0}>
+              {steps.slice(phase.start, phase.end).map((step, index) => <li><button type="button" class="healder-flow-step" data-screen-index={step.order} aria-current={step.order === 0 ? 'step' : undefined}><span class="healder-flow-number">{String(index + 1).padStart(2, '0')}</span><strong>{step.title}</strong></button></li>)}
+            </ol>)}
+          </div>
+          <figure class="healder-flow-screen">
+            <div class="healder-flow-device">
+              <img class="healder-flow-display" data-flow-screen src={`/images/healder-flow/${initial.image}`} alt={`${initial.screen} screen in the Healder app for the ${initial.role.toLowerCase()}`} width="402" height="874" loading="lazy" decoding="async" />
+              <img class="healder-flow-frame" src="/images/healder-flow/iphone-17-frame.png" alt="" aria-hidden="true" width="450" height="920" loading="lazy" decoding="async" />
+              <div class="healder-flow-hit-area">
+                {phoneControls.map(({step, next, label, box: [x, y, width, height], notification}) => (
+                  <button
+                    type="button"
+                    class:list={['healder-flow-hotspot', { 'healder-flow-hotspot-notification': notification }]}
+                    data-phone-step={step}
+                    data-phone-next={next}
+                    aria-label={label}
+                    style={`left:${x / 402 * 100}%;top:${y / 874 * 100}%;width:${width / 402 * 100}%;height:${height / 874 * 100}%`}
+                    hidden={step !== 0}
+                  ></button>
+                ))}
+              </div>
+            </div>
+          </figure>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script type="application/json" data-healder-flow-data set:html={JSON.stringify({steps, phases}).replace(/</g, '\u003c')} />
+</section>
+<script>
+  import { pinTabs } from '../scripts/pin-tabs';
+
+  type Screen = { title: string; role: string; screen: string; image: string; description: string; order: number };
+  type Phase = {title: string; role: string; person: string; start: number; end: number};
+  const flow = document.querySelector<HTMLElement>('[data-healder-flow]');
+  if (flow) {
+    const {steps, phases}: {steps: Screen[]; phases: Phase[]} = JSON.parse(flow.querySelector('[data-healder-flow-data]')!.textContent!);
+    const phaseButtons = [...flow.querySelectorAll<HTMLButtonElement>('[data-phase]')];
+    const screenButtons = [...flow.querySelectorAll<HTMLButtonElement>('[data-screen-index]')];
+    const screenLists = [...flow.querySelectorAll<HTMLOListElement>('[data-phase-screens]')];
+    const phoneButtons = [...flow.querySelectorAll<HTMLButtonElement>('[data-phone-step]')];
+    const image = flow.querySelector<HTMLImageElement>('[data-flow-screen]')!;
+    let screenIndex = 0;
+    const setText = (selector: string, value: string) => {flow.querySelector(selector)!.textContent = value;};
+    const markCurrent = (button: HTMLButtonElement, active: boolean) => {
+      if (active) button.setAttribute('aria-current', 'step');
+      else button.removeAttribute('aria-current');
+    };
+    const render = () => {
+      const current = steps[screenIndex];
+      const phaseIndex = phases.findIndex(phase => screenIndex >= phase.start && screenIndex < phase.end);
+      phaseButtons.forEach((button, index) => markCurrent(button, index === phaseIndex));
+      screenLists.forEach((list, index) => {list.hidden = index !== phaseIndex;});
+      screenButtons.forEach(button => markCurrent(button, Number(button.dataset.screenIndex) === screenIndex));
+      phoneButtons.forEach(button => {button.hidden = Number(button.dataset.phoneStep) !== screenIndex;});
+      setText('[data-flow-title]', current.title);
+      setText('[data-flow-intro]', current.description);
+      image.src = `/images/healder-flow/${current.image}`;
+      image.alt = `${current.screen} screen in the Healder app for the ${current.role.toLowerCase()}`;
+    };
+    const navigate = (index: number) => {screenIndex = index; render();};
+    phaseButtons.forEach((button, index) => {
+      button.addEventListener('click', () => navigate(phases[index].start));
+      button.addEventListener('keydown', event => {
+        let next = index;
+        if (event.key === 'ArrowRight') next = (index + 1) % phases.length;
+        else if (event.key === 'ArrowLeft') next = (index - 1 + phases.length) % phases.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = phases.length - 1;
+        else return;
+        event.preventDefault(); navigate(phases[next].start); phaseButtons[next].focus();
+      });
+    });
+    screenButtons.forEach(button => button.addEventListener('click', () => navigate(Number(button.dataset.screenIndex))));
+    phoneButtons.forEach(button => button.addEventListener('click', event => {
+      navigate(Number(button.dataset.phoneNext));
+      if (event.detail === 0) {
+        const nextFocus = phoneButtons.find(control => !control.hidden) ?? screenButtons[screenIndex];
+        nextFocus.focus({ preventScroll: true });
+      }
+    }));
+    render();
+    const track = flow.querySelector<HTMLElement>('[data-scroll-tabs]')!;
+    pinTabs(track, phases.length, index => {
+      if (!phaseButtons[index].hasAttribute('aria-current')) navigate(phases[index].start);
+    });
+  }
+</script>

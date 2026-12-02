@@ -1,0 +1,100 @@
+/* Portfolio typography: shared role-based scale. See docs/typography.md. */
+:root {
+  --type-page: 4rem;
+  --type-section: 2.5rem;
+  --type-subheading: 1.75rem;
+  --type-card: 1.25rem;
+  --type-intro: 1.25rem;
+  --type-body: 1.125rem;
+  --type-control: 1rem;
+  --type-support: .875rem;
+  --type-label: .75rem;
+  --leading-heading: 1.15;
+  --leading-body: 1.5;
+  --leading-control: 1.4;
+  --tracking-heading: -.02em;
+}
+@media (max-width: 700px) {
+  :root {
+    --type-page: 2.5rem;
+    --type-section: 1.75rem;
+    --type-subheading: 1.375rem;
+    --type-card: 1.125rem;
+    --type-intro: 1.125rem;
+    --type-body: 1rem;
+  }
+}
+:root body {font-family:var(--sans);font-size:var(--type-body);line-height:var(--leading-body);letter-spacing:normal}
+:root :is(.case-title,.case-heading h1,.coming-title) {
+  font-size:var(--type-page);font-weight:700;line-height:var(--leading-heading);letter-spacing:var(--tracking-heading);
+}
+:root :is(.simple-section h2,.case-section h2,.miiz-case .mf-intro h2,.projects-intro h2,.projects-word,.contact h2,.portfolio-footer h2) {
+  font-family:var(--sans);font-size:var(--type-section);font-weight:700;line-height:var(--leading-heading);letter-spacing:var(--tracking-heading);
+}
+.home-section-heading {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: clamp(2.125rem, 5.2vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.home-section-heading em {
+  font-style: italic;
+  font-weight: 500;
+}
+:root :is(.flow-preview-copy h3,.story-copy h3,.mf-story-copy h3) {
+  font-size:var(--type-subheading);font-weight:600;line-height:var(--leading-heading);letter-spacing:var(--tracking-heading);
+}
+:root :is(.project-tile h3,.feature-list h3,.work-breakdown h3,.work-breakdown .work-link h3,.flow-cards h3,.simple-preview strong) {
+  font-size:var(--type-card);font-weight:600;line-height:var(--leading-heading);letter-spacing:var(--tracking-heading);
+}
+:root :is(.case-subtitle,.home-lede) {
+  font-size:var(--type-intro);font-weight:400;line-height:var(--leading-body);letter-spacing:normal;
+}
+:root :is(.simple-section>p:not(.case-kicker),.case-section p,.miiz-case .mf-intro p,.about-layout p,.feature-list p,.flow-preview-copy p,.story-copy p,.flow-cards p,.mf-context) {
+  font-size:var(--type-body);font-weight:400;line-height:var(--leading-body);letter-spacing:normal;
+}
+/* These two legacy components previously pinned their paragraph sizes. */
+:root .work-breakdown p {
+  font-size:var(--type-body)!important;line-height:var(--leading-body)!important;font-weight:400;letter-spacing:normal;
+}
+:root :is(.case p,.about p) :is(strong,b) {font-weight:600;font-size:inherit}
+:root :is(.site-header nav,.back,.prototype-links a,.footer-links a,.mf-start,.mf-history button,.mf-actions button,.mf-screen-picker>summary,.mf-screen-options button,.mf-other-screens>summary,.mf-stages strong,.mf-editor button,.mf-import,.mf-upload,.simple-preview button) {
+  font-size:var(--type-control);font-weight:500;line-height:var(--leading-control);letter-spacing:normal;
+}
+:root .case-section:has(.flow-explorer) .flow-node {
+  font-size:var(--type-control);font-weight:500;line-height:var(--leading-control);letter-spacing:normal;
+}
+:root :is(.wordmark small,.project-tile p,.miiz-exhibition-gallery figcaption,.prototype-links>span,.tool-row span,.hero-roles,.hero-roles strong:last-child,.footer,.portfolio-footer small,.footer-links>span:not(.footer-arrow),.flow-loop-label,.mf-stages small,.mf-stage-number,.mf-explore,.mf-action-guide,.mf-visual figcaption,.mf-placeholder small,.mf-placeholder>span,.mf-slot-controls,.mf-editor,.mf-planned,.simple-preview small) {
+  font-size:var(--type-support);font-weight:400;line-height:var(--leading-control);letter-spacing:normal;
+}
+:root :is(.case-kicker,.eyebrow,.story-index,.flow-cards article>span,.work-breakdown article>span) {
+  font-family:'DM Mono',monospace;font-size:var(--type-label);font-weight:500;line-height:var(--leading-control);letter-spacing:.08em;
+}
+:root .wordmark>span {font-size:var(--type-control);font-weight:700;line-height:var(--leading-control)}
+/* Portfolio intro inherits the site font; the interactive MiiZ journey keeps Fustat. */
+:root .miiz-flow>.case-kicker {font-family:'DM Mono',monospace}
+:root .mf-intro {font-family:var(--sans)}
+/* Let navigation wrap at the approved sizes rather than shrinking its labels. */
+:root .mf-stages {height:auto;min-height:80px}
+:root .mf-stages button {min-height:80px}
+:root .mf-journey {height:min(640px,calc(100dvh - 212px))}
+:root .mf-screen-picker {width:310px}
+:root .mf-screen-menu {width:360px}
+:root .mf-screen-options button {min-height:40px}
+:root .mf-visual {grid-template-rows:minmax(0,1fr) 20px}
+@media (max-width:900px) {
+  :root .mf-journey {height:auto}
+}
+@media (max-width:700px) {
+  :root .site-header {height:auto;min-height:100px;flex-wrap:wrap;gap:12px;padding-block:12px}
+  :root .site-header nav {flex-wrap:wrap;gap:16px}
+  :root .mf-stages button {padding:10px 8px;gap:6px}
+  :root .mf-screen-picker {width:100%}
+  :root .mf-explore {flex-wrap:wrap;gap:6px}
+  :root .mf-screen-menu {width:100%;max-width:calc(100vw - 48px)}
+}
+/* Keep the horizontally scrollable gallery inside the portfolio content width. */
+:root .project-gallery {width:100%;max-width:100%;min-width:0}

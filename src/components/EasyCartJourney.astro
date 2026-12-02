@@ -1,0 +1,440 @@
+---
+import '../styles/easycart-journey.css';
+
+const stages = [
+  {
+    title: 'Cart setup',
+    steps: [
+      ['pairing', 'Pair or continue as guest'],
+      ['empty', 'Cart ready to scan'],
+    ],
+  },
+  {
+    title: 'Scan & shop',
+    optionalFeatures: true,
+    steps: [
+      ['offer', 'Scan products'],
+      ['discount', 'Add 4 more Indomie'],
+      ['recommendation', 'Scan another product'],
+      ['map', 'Store map'],
+      ['list', 'Shopping list'],
+    ],
+  },
+  {
+    title: 'Checkout',
+    steps: [
+      ['review', 'Finish shopping'],
+      ['cashier', 'Proceed to cashier'],
+    ],
+  },
+];
+---
+<section class="ec-journey case-story-section" id="easycart-flow-section" data-case-section data-ec-journey data-scroll-tabs aria-labelledby="easycart-flow-title">
+  <div data-scroll-tabs-stage>
+    <div class="ec-flow-intro">
+      <h2 id="easycart-flow-title">User flow</h2>
+      <p>Follow a shopping trip from the pairing screen to the assigned cashier.</p>
+    </div>
+    <div class="ec-stages" role="tablist" aria-label="Shopping journey stages">
+      {stages.map((stage, index) => (
+        <button id={`easycart-tab-${index}`} type="button" role="tab" aria-selected={String(index === 0)} tabindex={index === 0 ? 0 : -1} aria-controls="easycart-stage">
+          <span aria-hidden="true">{index + 1}</span>{stage.title}
+        </button>
+      ))}
+    </div>
+    <div id="easycart-stage" class="ec-body" role="tabpanel" aria-labelledby="easycart-tab-0">
+      <div class="ec-track">
+        {stages.map((stage, index) => {
+          const List = stage.optionalFeatures ? 'ul' : 'ol';
+          return (
+            <List class:list={['ec-steps', { 'ec-steps--optional': stage.optionalFeatures }]} data-ec-stage-steps hidden={index !== 0} aria-label={stage.title}>
+              {stage.steps.map(([id, label], stepIndex) => (
+                <li>
+                  {stage.optionalFeatures && stepIndex === 1 && <p class="ec-option-label">Optional while shopping</p>}
+                  <button type="button" data-ec-step={id} aria-controls="easycart-screen" aria-current={id === 'pairing' ? 'step' : undefined}>
+                    {!stage.optionalFeatures && <span class="ec-step-number" aria-hidden="true"></span>}
+                    <span class="ec-step-label">{label}</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                  </button>
+                </li>
+              ))}
+            </List>
+          );
+        })}
+        <div class="ec-story" aria-live="polite" aria-atomic="true">
+          <h3 class="ec-visually-hidden" data-ec-title tabindex="-1">Start at the pairing screen.</h3>
+          <p data-ec-note hidden></p>
+        </div>
+      </div>
+      <div class="ec-preview">
+        <div class="ec-device">
+          <div id="easycart-screen" class="ec-screen" data-ec-screen>
+            <div class="ec-render" data-ec-render role="img" aria-label="Easy Cart pairing screen" style="background-image:url('/images/easycart-flow/pairing.png')"></div>
+            <div class="ec-map-overlay" data-ec-map-overlay aria-hidden="true" hidden>
+              <div class="ec-map-neutral-pill"></div>
+              <div class="ec-map-neutral-aisles"></div>
+              <div class="ec-map-selection" data-ec-map-selection></div>
+            </div>
+            <div class="ec-guest-mask" data-ec-guest-mask hidden></div>
+            <div class="ec-hotspots" data-ec-hotspots></div>
+            <div class="ec-loading" data-ec-loading hidden>Preparing your cart…</div>
+            <div class="ec-remove" data-ec-remove hidden><img src="/images/easycart-flow/remove.png" alt="Scan the product again to confirm its removal, or cancel" width="520" height="650" /></div>
+            <div class="ec-review" data-ec-review role="region" aria-label="Cart review" tabindex="0" hidden><h4>Review Your Cart</h4><div class="ec-review-body"><ul data-ec-items></ul><div class="ec-summary"><strong>Order Summary · Cart #67</strong><dl data-ec-totals></dl><button type="button" data-ec-cashier>Proceed to Cashier</button></div></div></div>
+          </div>
+          <img class="ec-device-frame" src="/images/easycart-flow/ipad-pro-m4-frame.png" alt="" width="1320" height="940" loading="lazy" />
+        </div>
+        <p class="ec-preview-note" data-ec-map-note hidden>Select a category, aisle, or number to highlight its location.</p>
+        <div class="ec-actions" data-ec-actions aria-label="Actions in this screen"></div>
+      </div>
+    </div>
+  </div>
+  <noscript><p>Enable JavaScript to explore the walkthrough, or use the Figma prototype below.</p></noscript>
+</section>
+<script>
+  import { easyCartMapCategories, type MapRect } from '../data/easycart-map';
+  import { pinTabs } from '../scripts/pin-tabs';
+
+  type Cart = 'empty' | 'offer' | 'discount' | 'recommendation' | 'recommendation-without-promo';
+  type CartStep = 'empty' | 'offer' | 'discount' | 'recommendation';
+  type Mode = 'paired' | 'guest' | null;
+  type View = 'pairing' | 'loading' | 'cart' | 'map' | 'list' | 'remove' | 'review' | 'cashier';
+  type State = {view: View; mode: Mode; cart: Cart; cartStep: CartStep; category: string; filter: string; removed: boolean; mapReturnView: 'cart' | 'list'};
+  type Action = {label: string; id: string};
+  const root = document.querySelector<HTMLElement>('[data-ec-journey]');
+  if (root) {
+    const initial = (): State => ({view:'pairing',mode:null,cart:'empty',cartStep:'empty',category:'produce',filter:'all',removed:false,mapReturnView:'cart'});
+    let state = initial();
+    let loadingTimer: number | undefined;
+    const get = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
+    const renderImage = get('[data-ec-render]');
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const stepLists = [...root.querySelectorAll<HTMLElement>('[data-ec-stage-steps]')];
+    const stepButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-ec-step]')];
+    const shoppingListRow = get('[data-ec-step="list"]').closest('li')!;
+    const promotionStepLabel = get('[data-ec-step="discount"] .ec-step-label');
+    const promotionAction = promotionStepLabel.textContent;
+    const mapOverlay = get('[data-ec-map-overlay]');
+    const mapSelection = get('[data-ec-map-selection]');
+    const currency = (value: number) => `Rp ${new Intl.NumberFormat('id-ID').format(value)}`;
+    const hasPromotion = (cart: Cart) => cart === 'discount' || cart === 'recommendation';
+    const hasSpaghetti = (cart: Cart) => cart === 'recommendation' || cart === 'recommendation-without-promo';
+    const source = (path: string) => {renderImage.style.backgroundImage=`url('${path}')`;renderImage.style.backgroundSize='100% 100%';renderImage.style.backgroundPosition='center';};
+    // Display existing frames directly from the exported overview without modifying source pixels.
+    const overview = (x: number,y: number,w=935,h=654) => {
+      source('/images/easy-cart-ipad-overview.png');
+      renderImage.style.backgroundSize=`${4035/w*100}% ${4096/h*100}%`;
+      renderImage.style.backgroundPosition=`${x/(4035-w)*100}% ${y/(4096-h)*100}%`;
+    };
+    const cartImage = () => {
+      if(state.cart==='empty')source('/images/easycart-flow/empty.png');
+      else if(state.cart==='offer')source('/images/easy-cart-main-screen.png');
+      else if(state.cart==='discount')source('/images/easycart-flow/promotion-applied.png');
+      else if(state.cart==='recommendation-without-promo')source('/images/easycart-flow/recommendation-without-promo.png');
+      else overview(3010,978);
+    };
+    const go = (patch: Partial<State>, moveFocus = true) => {
+      const activeId = (document.activeElement as HTMLElement)?.dataset.ecAction;
+      window.clearTimeout(loadingTimer);
+      state={...state,...patch};render();
+      if (!moveFocus) return;
+      const sameControl = activeId && root!.querySelector<HTMLButtonElement>(`[data-ec-action="${activeId}"]`);
+      if ((patch.category || patch.filter) && sameControl) sameControl.focus({preventScroll:true});
+      else get('[data-ec-title]').focus({preventScroll:true});
+    };
+    const run = (id: string, moveFocus = true) => {
+      if (id === 'pair' || id === 'guest') {
+        go({ ...initial(), mode: id === 'pair' ? 'paired' : 'guest', view: 'loading' });
+        loadingTimer = window.setTimeout(() => showStep('empty'), 850);
+        return;
+      }
+      if (id === 'offer' || id === 'discount' || id === 'recommendation') { showStep(id, true); return; }
+      if (id === 'map' || id === 'find') {
+        go({
+          view: 'map',
+          category: id === 'find' ? 'grocery' : 'produce',
+          mapReturnView: state.view === 'list' ? 'list' : 'cart',
+        }, moveFocus);
+        return;
+      }
+      if(id==='close-map'){go({view:state.mapReturnView},moveFocus);return;}
+      if(id==='list'&&state.mode==='paired'){go({view:'list',filter:'all'},moveFocus);return;}
+      if(id==='cart'){go({view:'cart'},moveFocus);return;}
+      if(id==='remove'&&hasSpaghetti(state.cart)){go({view:'remove'});return;}
+      if (id === 'confirm-remove') {
+        const cart = hasPromotion(state.cart) ? 'discount' : 'offer';
+        go({ view: 'cart', cart, cartStep: cart, removed: true });
+        return;
+      }
+      if(id==='review'&&state.cart!=='empty'){go({view:'review'});return;}
+      if(id==='cashier'){go({view:'cashier'});return;}
+      if(id.startsWith('category:')){go({category:id.split(':')[1]});return;}
+      if(id.startsWith('filter:')){go({filter:id.split(':')[1]});return;}
+    };
+
+    function showStep(id: string, moveFocus = false) {
+      // Jumping ahead before choosing a pairing mode opens the connected example.
+      const mode = state.mode ?? 'paired';
+      const cart = state.cart === 'empty' ? 'offer' : state.cart;
+      const showCart = (cart: Cart, cartStep: CartStep) =>
+        go({ view: 'cart', mode, cart, cartStep, removed: false }, moveFocus);
+      switch (id) {
+        case 'pairing': go({ view: 'pairing' }, moveFocus); break;
+        case 'empty': showCart('empty', 'empty'); break;
+        case 'offer': showCart(cart, 'offer'); break;
+        case 'discount':
+          showCart(hasSpaghetti(cart) ? 'recommendation' : 'discount', 'discount');
+          break;
+        case 'recommendation':
+          showCart(hasPromotion(cart) ? 'recommendation' : 'recommendation-without-promo', 'recommendation');
+          break;
+        case 'map':
+          run(state.view === 'map' ? 'close-map' : 'map', moveFocus);
+          break;
+        case 'list':
+          run(state.view === id ? 'cart' : id, moveFocus);
+          break;
+        case 'review':
+        case 'cashier':
+          go({ view: id, mode, cart, cartStep: state.cart === 'empty' ? 'offer' : state.cartStep }, moveFocus);
+          break;
+      }
+    }
+
+    function showStage(index: number) {
+      if (tabs[index].getAttribute('aria-selected') === 'true') return;
+      if (index === 1 && state.cart !== 'empty') {
+        go({ view: 'cart', mode: state.mode ?? 'paired' }, false);
+        return;
+      }
+      showStep(['pairing', 'offer', 'review'][index]);
+    }
+    const actionButton = ({ label, id }: Action) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.dataset.ecAction = id;
+      button.addEventListener('click', () => run(id));
+      return button;
+    };
+    const hotspot = (label: string, id: string, x: number, y: number, w: number, h: number, pressed?: boolean) => {
+      const button = actionButton({ label, id });
+      button.className = 'ec-hotspot';
+      button.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
+      if (pressed !== undefined) button.setAttribute('aria-pressed', String(pressed));
+      get('[data-ec-hotspots]').append(button);
+      return button;
+    };
+    const mapPercent = ([x, y, w, h]: MapRect): MapRect => [x / 1194 * 100, y / 834 * 100, w / 1194 * 100, h / 834 * 100];
+    const placeMapOverlay = (className: string, bounds: MapRect) => {
+      const element = document.createElement('div');
+      const [x, y, w, h] = mapPercent(bounds);
+      element.className = className;
+      element.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
+      mapSelection.append(element);
+      return element;
+    };
+    const mapLabel = (number: string, name: string) => {
+      const badge = document.createElement('span');
+      badge.className = 'ec-map-label-number';
+      badge.textContent = number;
+      return [badge, document.createTextNode(name)];
+    };
+
+    function renderStoreMap() {
+      const category = easyCartMapCategories.find(({ id }) => id === state.category)!;
+      const snapshot = category.snapshot;
+      if (snapshot && 'image' in snapshot) source(snapshot.image);
+      else if (snapshot && 'crop' in snapshot) overview(...snapshot.crop);
+      else source('/images/easy-cart-store-map.png');
+
+      mapOverlay.hidden = Boolean(snapshot);
+      mapSelection.replaceChildren();
+      hotspot('Close map', 'close-map', 92, 4, 5, 8);
+
+      easyCartMapCategories.forEach(({ id, name, shelves, marker, tooltipTop }, index) => {
+        const active = category.id === id;
+        const number = String(index + 1).padStart(2, '0');
+        const pill: MapRect = [index % 2 ? 237 : 38, 218 + Math.floor(index / 2) * 72, 191, 52];
+        const left = Math.min(...shelves.map(([x]) => x));
+        const top = Math.min(...shelves.map(([, y]) => y));
+        const right = Math.max(...shelves.map(([x, , width]) => x + width));
+        const bottom = Math.max(...shelves.map(([, y, , height]) => y + height));
+        const aisle: MapRect = [left, top, right - left, (active && tooltipTop ? tooltipTop : bottom) - top];
+        const markerBounds: MapRect = [marker[0] - 10, marker[1] - 10, 20, 20];
+        const action = `category:${id}`;
+        hotspot(name, action, ...mapPercent(pill), active).classList.add('ec-map-pill-hitbox');
+        for (const bounds of [aisle, markerBounds]) {
+          const button = hotspot(`Aisle ${number} · ${name}`, action, ...mapPercent(bounds), active);
+          button.tabIndex = -1;
+        }
+
+        if (active && !snapshot) {
+          for (const shelf of shelves) placeMapOverlay('ec-map-highlight', shelf);
+          placeMapOverlay('ec-map-active-pill', pill).append(...mapLabel(number, name));
+          const tipLeft = Math.min(974, Math.max(0, (left + right) / 2 - 100));
+          const tip = placeMapOverlay('ec-map-tooltip', [tipLeft, bottom - 4, 200, 0]);
+          tip.style.removeProperty('height');
+          const heading = document.createElement('strong');
+          heading.append(...mapLabel(number, name));
+          const text = document.createElement('span');
+          text.textContent = category.examples;
+          tip.append(heading, text);
+        }
+      });
+      return category;
+    }
+    const renderReview = () => {
+      const discounted = hasPromotion(state.cart);
+      const items=[{name:'Indomilk UHT Full Cream 850ml',qty:1,price:20000,old:20000},{name:'Indomie Goreng Ori',qty:discounted?5:1,price:discounted?15000:3600,old:discounted?18000:3600},{name:'Royal Canin Cat Food Hair & Skin 400gr',qty:1,price:110000,old:110000}];
+      if(hasSpaghetti(state.cart))items.push({name:'La Fonte Spaghetti 100gr',qty:1,price:20000,old:20000});
+      get('[data-ec-items]').replaceChildren(...items.map(item=>{const li=document.createElement('li'),text=document.createElement('span'),price=document.createElement('strong');text.textContent=`${item.name} × ${item.qty}`;price.textContent=currency(item.price);if(item.old>item.price){const old=document.createElement('del');old.textContent=currency(item.old);price.prepend(old);}li.append(text,price);return li;}));
+      const total=items.reduce((v,i)=>v+i.price,0),subtotal=items.reduce((v,i)=>v+i.old,0);
+      const dl=get('[data-ec-totals]');dl.replaceChildren();
+      for(const [label,value] of [['Items',String(items.reduce((v,i)=>v+i.qty,0))],['Subtotal',currency(subtotal)],['Saved',currency(subtotal-total)],['Total',currency(total)]]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;dl.append(dt,dd);}
+    };
+    function render() {
+      root!.dataset.view=state.view;root!.dataset.cart=state.cart;root!.dataset.mode=state.mode||'none';
+      get('[data-ec-hotspots]').replaceChildren();
+      for(const key of ['loading','remove','review'])get(`[data-ec-${key}]`).hidden=state.view!==key;
+      get('[data-ec-guest-mask]').hidden=!(state.mode==='guest'&&(state.view==='cart'||state.view==='remove'));
+      renderImage.hidden=state.view==='review';
+      mapOverlay.hidden = true;
+      promotionStepLabel.textContent = hasPromotion(state.cart) ? 'Indomie discount applied' : promotionAction;
+      shoppingListRow.hidden = state.mode !== 'paired';
+      const currentStep = {
+        pairing: 'pairing', loading: 'pairing', cart: state.cartStep,
+        map: state.cartStep === 'empty' ? 'empty' : 'map',
+        list: state.cartStep === 'empty' ? 'empty' : 'list',
+        remove: state.cartStep,
+        review: 'review', cashier: 'cashier',
+      }[state.view];
+      const phase = stepLists.findIndex(list => list.querySelector(`[data-ec-step="${currentStep}"]`));
+      get('[role="tabpanel"]').setAttribute('aria-labelledby', tabs[phase].id);
+      tabs.forEach((tab, index) => {
+        tab.setAttribute('aria-selected', String(index === phase));
+        tab.tabIndex = index === phase ? 0 : -1;
+        stepLists[index].hidden = index !== phase;
+      });
+      for (const step of stepButtons) {
+        const id = step.dataset.ecStep;
+        if (id === currentStep) step.setAttribute('aria-current', phase === 1 ? 'true' : 'step');
+        else step.removeAttribute('aria-current');
+      }
+      get('[data-ec-map-note]').hidden = state.view !== 'map';
+      let title = '';
+      let caption = '';
+      let note = '';
+      let actions: Action[] = [];
+
+      if (state.view === 'pairing') {
+        source('/images/easycart-flow/pairing.png');
+        title = 'Pair your cart';
+        caption = 'Pairing · Cart #67';
+        hotspot('Scan QR with the app', 'pair', 48, 25, 35, 52);
+        hotspot('Continue without App', 'guest', 15, 83, 70, 7);
+      } else if (state.view === 'loading') {
+        overview(1086, 191, 935, 653);
+        title = state.mode === 'paired' ? 'Connecting to the app' : 'Preparing your cart';
+        caption = 'Cart loading';
+        get('[data-ec-loading]').textContent = `${title}…`;
+      } else if (state.view === 'cart') {
+        cartImage();
+        caption = 'Scan Items · My Cart';
+
+        if (state.cart === 'empty') {
+          title = 'Cart ready to scan';
+          note = 'Tap the scanner to add products.';
+          hotspot('Scan products', 'offer', 4.5, 25.3, 31, 44);
+        } else if (!hasSpaghetti(state.cart)) {
+          hotspot('Scan another product', 'recommendation', 4.5, 25.3, 31, 44);
+        }
+        if (hasPromotion(state.cart)) {
+          title = 'The Indomie discount is applied';
+          note = 'Keep scanning or select Finish Shopping.';
+        } else if (state.cart !== 'empty') {
+          title = 'An Indomie offer is available';
+          note = 'The cart applies 17% off once it has 5 packs of Indomie.';
+          hotspot('Add 4 more Indomie', 'discount', 55, 37, 4, 8);
+        }
+        if (hasSpaghetti(state.cart)) {
+          if (state.cartStep === 'recommendation') {
+            title = 'Spaghetti added. A related product is suggested.';
+            note = 'Scanning spaghetti suggests a related product.';
+          }
+          if (hasPromotion(state.cart)) {
+            hotspot('Find Product · Grocery', 'find', 89, 75, 8, 5);
+            hotspot('Remove spaghetti', 'remove', 51, 65, 3, 4);
+          } else {
+            hotspot('Find Product · Grocery', 'find', 84, 80.5, 11, 4.5);
+            hotspot('Remove spaghetti', 'remove', 51.5, 71.5, 3, 5);
+          }
+        }
+        if (state.removed) {
+          title = 'Spaghetti removed';
+          note = 'Rescanning the spaghetti removes it and updates the total.';
+        }
+
+        hotspot('Open Store Map', 'map', 3, 89, 4.5, 6.5);
+        if (state.mode === 'paired') hotspot('Open Shopping List', 'list', 8.5, 89, 4.5, 6.5);
+        if (state.cart !== 'empty') hotspot('Finish Shopping', 'review', 82, 89, 15, 7);
+      } else if (state.view === 'map') {
+        const category = renderStoreMap();
+        title = `${category.name}. ${category.examples}`;
+        caption = `Store Map · ${category.name}`;
+      } else if (state.view === 'list') {
+        source(state.filter === 'all' ? '/images/easy-cart-shopping-list.png' : `/images/easycart-flow/list-${state.filter}.png`);
+        title = 'Check your shopping list';
+        caption = 'My Shopping List';
+        hotspot('Close shopping list', 'cart', 92, 4, 5, 8);
+        hotspot('Open Store Map', 'map', 3, 89, 4.5, 6.5);
+        const filters = [['all', 'All Items'], ['remaining', 'Remaining Items'], ['collected', 'Collected Items']];
+        filters.forEach(([id, label], i) => hotspot(label, 'filter:' + id, 3, 14 + i * 8.5, 18, 8, state.filter === id));
+      } else if (state.view === 'remove') {
+        cartImage();
+        title = 'Rescan to confirm removal';
+        caption = 'Remove product · confirmation';
+        actions = [
+          { label: 'Rescan to remove', id: 'confirm-remove' },
+          { label: 'Cancel', id: 'cart' },
+        ];
+      } else if (state.view === 'review') {
+        renderReview();
+        title = 'Review your cart';
+        caption = 'Review Your Cart';
+      } else {
+        source('/images/easy-cart-payment.png');
+        title = 'Go to Cashier 3';
+        caption = 'Cashier 3 · Cart #67';
+      }
+
+      get('[data-ec-title]').textContent = title;
+      const noteElement = get('[data-ec-note]');
+      noteElement.textContent = note;
+      noteElement.hidden = !note;
+      renderImage.setAttribute('aria-label', caption);
+      const actionGroup = get('[data-ec-actions]');
+      actionGroup.replaceChildren(...actions.map(actionButton));
+      actionGroup.hidden = actions.length === 0;
+    }
+    stepButtons.forEach(button => button.addEventListener('click', () => showStep(button.dataset.ecStep!)));
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => showStage(index));
+      tab.addEventListener('keydown', event => {
+        let next = index;
+        switch (event.key) {
+          case 'ArrowLeft': next = (index + tabs.length - 1) % tabs.length; break;
+          case 'ArrowRight': next = (index + 1) % tabs.length; break;
+          case 'Home': next = 0; break;
+          case 'End': next = tabs.length - 1; break;
+          default: return;
+        }
+        event.preventDefault();
+        showStage(next);
+        tabs[next].focus();
+      });
+    });
+    get('[data-ec-cashier]').addEventListener('click',()=>run('cashier'));
+    render();
+    pinTabs(root, tabs.length, showStage);
+  }
+</script>

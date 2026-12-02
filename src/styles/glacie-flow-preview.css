@@ -1,0 +1,665 @@
+#glacie-flows {
+  container-type: inline-size;
+  width: 100%;
+  max-inline-size: 100%;
+  margin-block-start: clamp(52px, 6vw, 76px);
+}
+
+#glacie-flows .flow-explorer {
+  grid-template-columns: minmax(0, 1fr) 250px;
+  margin-block-start: 24px;
+}
+
+#glacie-flows .flow-map {
+  gap: 18px;
+  padding: 20px 16px 24px;
+}
+
+#glacie-flows .flow-root {
+  margin-block-end: 0;
+}
+
+#glacie-flows .flow-branches {
+  grid-template-columns: minmax(125px, 1fr) minmax(344px, 360px) minmax(125px, 1fr);
+  padding-block-start: 0;
+}
+
+#glacie-flows .flow-branch {
+  gap: 22px;
+}
+
+#glacie-flows .flow-node {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  padding: 8px 10px;
+  font-size: .8125rem;
+  line-height: 1.2;
+}
+
+#glacie-flows .flow-node.is-active {
+  color: #fff;
+  background: #174b78;
+  border-color: #174b78;
+}
+
+#glacie-flows .flow-preview {
+  /* Reserve room for the current longest copy at each layout width. */
+  --copy-space: 9rem;
+  grid-template-rows: var(--copy-space) auto;
+  gap: 10px;
+  padding: 18px 16px;
+}
+
+#glacie-flows .flow-preview-copy {
+  overflow-y: auto;
+}
+
+#glacie-flows .flow-preview-copy .story-index {
+  display: block;
+}
+
+#glacie-flows .flow-preview-copy h3 {
+  margin-block: .35rem;
+  font-size: 1.375rem;
+}
+
+#glacie-flows .flow-preview-copy p {
+  font-size: .875rem;
+  line-height: 1.45;
+}
+
+.phone-preview.glacie-preview {
+  position: relative;
+  width: min(100%, 218px);
+  aspect-ratio: 450 / 920;
+  container-type: inline-size;
+  color: #17476b;
+  isolation: isolate;
+}
+
+.glacie-preview > [data-flow-image] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glacie-controls {
+  position: absolute;
+  inset: 0;
+  font: 3.7cqw / 1.22 -apple-system, BlinkMacSystemFont, sans-serif;
+  color: inherit;
+}
+
+.glacie-controls button,
+.glacie-controls input,
+.glacie-controls select {
+  font: inherit;
+  color: inherit;
+}
+
+.glacie-controls button {
+  cursor: pointer;
+}
+
+.glacie-controls :focus-visible {
+  outline: 2px solid #12649e;
+  outline-offset: 1px;
+}
+
+.glacie-hotspot {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 3cqw;
+  background: transparent;
+}
+
+.glacie-hotspot:focus-visible {
+  box-shadow: inset 0 0 0 1px #12649e;
+  background-color: rgb(75 151 211 / 14%);
+}
+
+.glacie-inventory {
+  --results-top: 21.739%;
+  --footer-height: 11.087%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.glacie-inventory[data-filter="Expiring soon"] {
+  --results-top: 23.478%;
+}
+
+.glacie-count {
+  position: absolute;
+  top: 10.9%;
+  right: 8.75%;
+  min-width: 13cqw;
+  padding: .4cqw 0;
+  background: linear-gradient(#74a9d1, #77acd3);
+  color: #fff;
+  text-align: right;
+  font-size: 2.95cqw;
+}
+
+.glacie-inventory[data-export] .glacie-count {
+  opacity: 0;
+}
+
+.glacie-filters {
+  position: absolute;
+  inset: 15.87% 8.89% auto;
+  height: 4.13%;
+  display: flex;
+  gap: 2.9cqw;
+  pointer-events: auto;
+}
+
+.glacie-filters button {
+  flex: 1 1 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: transparent;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.glacie-filters button:nth-child(1) { flex-basis: 13.78cqw; }
+.glacie-filters button:nth-child(2) { flex-basis: 28cqw; }
+.glacie-filters button:nth-child(3) { flex-basis: 34.67cqw; }
+
+.glacie-inventory[data-filter="Expiring soon"] .glacie-filters {
+  right: 11.11%;
+  height: 5.87%;
+  gap: 1.78cqw;
+}
+
+.glacie-inventory[data-filter="Expiring soon"] .glacie-filters button:nth-child(3) {
+  flex-basis: 34.22cqw;
+}
+
+.glacie-inventory[data-filter="Not in use"] .glacie-filters {
+  background: linear-gradient(#7aaed5, #7fb1d8);
+}
+
+.glacie-inventory[data-filter="Not in use"] .glacie-filters button {
+  color: #fff;
+  border: 1px solid #e0edf7;
+}
+
+.glacie-inventory[data-filter="Not in use"] .glacie-filters button[aria-pressed="true"] {
+  background: #2e678f;
+  border-color: #2e678f;
+}
+
+.glacie-results {
+  position: absolute;
+  inset: var(--results-top) 5.34% var(--footer-height);
+  background: linear-gradient(#7fb0d8, #a0c5e3 42%, #cde0ef);
+}
+
+.glacie-inventory[data-filter="Expiring soon"] .glacie-results {
+  background: linear-gradient(#80b2d9, #a0c5e3 40%, #cde0ef);
+}
+
+.glacie-inventory[data-export] .glacie-results {
+  background: none;
+}
+
+/* The filtered export already has a clear footer without product cards behind it. */
+.glacie-inventory:not([data-export])::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--footer-height);
+  background: url('/images/glacie-flow/expiring.png') center bottom / 100cqw auto no-repeat;
+}
+
+.glacie-products {
+  height: 100%;
+  margin-inline: 4cqw;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 1.78cqw 2.22cqw;
+  padding-bottom: 3.3cqw;
+  overflow: auto;
+  scrollbar-width: none;
+  pointer-events: auto;
+  color: #163e5b;
+}
+
+.glacie-products:focus-visible {
+  outline-offset: -2px;
+}
+
+.glacie-product {
+  position: relative;
+  min-width: 0;
+  height: 40cqw;
+  padding: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 25.5cqw 1fr;
+  text-align: left;
+  border: 1px solid #d8e7f1;
+  border-radius: 3.55cqw;
+  background: linear-gradient(145deg, #78a6cb, #abc8df);
+}
+
+.glacie-product:focus-visible {
+  outline-offset: -2px;
+}
+
+.glacie-inventory[data-export] .glacie-product {
+  background: transparent;
+  border-color: transparent;
+}
+
+.glacie-inventory[data-export] .glacie-product > * {
+  opacity: 0;
+}
+
+.glacie-controls .glacie-product > img {
+  width: 100%;
+  height: 100%;
+  padding: 2.5cqw 6cqw 0;
+  object-fit: contain;
+}
+
+.glacie-product span {
+  padding: 2.7cqw 3.55cqw;
+  background: linear-gradient(#bed4e6, #dae7f2);
+  font-size: 2.6cqw;
+  overflow-wrap: anywhere;
+}
+
+.glacie-product strong {
+  display: block;
+  font-size: 3.2cqw;
+}
+
+.glacie-product small {
+  position: absolute;
+  top: 2.25cqw;
+  right: 2.5cqw;
+  padding: .65cqw 1.75cqw;
+  border-radius: 999px;
+  background: #bb4050;
+  color: white;
+  font-size: 2.8cqw;
+}
+
+.glacie-search {
+  position: absolute;
+  left: 22.2%;
+  top: 90.54%;
+  width: 54.7%;
+  height: 5.1%;
+  min-width: 0;
+  padding: 0 7.5cqw 0 8.9cqw;
+  border: 0;
+  border-radius: 999px;
+  appearance: none;
+  background: transparent;
+  color: #0b426f;
+}
+
+.glacie-search::placeholder {
+  color: transparent;
+}
+
+.glacie-search:not(:placeholder-shown) {
+  background: linear-gradient(#d2e2f0, #d2e2f0) 7.8cqw center / 40.7cqw 72% no-repeat;
+}
+
+.glacie-search::-webkit-search-decoration {
+  appearance: none;
+}
+
+.glacie-search::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+.glacie-detail {
+  position: absolute;
+  inset: 15% 5.35% 2.6%;
+  display: grid;
+  align-content: start;
+  grid-template-rows: minmax(27cqw, auto) 53cqw 13cqw 31cqw auto;
+  gap: 2.2cqw;
+  padding: 5cqw 3.55cqw 0;
+  overflow: auto;
+  scrollbar-width: none;
+  border-radius: 0 0 15cqw 15cqw;
+  background: linear-gradient(#77add7, transparent 50%, #dcebf5 98%),
+    url('/images/glacie-flow/snow-background.png') center / cover no-repeat #9cc3df;
+}
+
+.glacie-detail-name {
+  display: grid;
+  align-content: start;
+  gap: .55cqw;
+  overflow-wrap: anywhere;
+}
+
+.glacie-detail-name strong {
+  font-size: 5.2cqw;
+  line-height: 1.05;
+}
+
+.glacie-detail-name small {
+  justify-self: start;
+  margin-top: 2cqw;
+  padding: 1.6cqw 3.7cqw;
+  border-radius: 999px;
+  background: #ccdfed;
+  font-weight: 600;
+}
+
+.glacie-controls .glacie-detail-photo {
+  width: 72%;
+  height: 100%;
+  justify-self: center;
+  object-fit: contain;
+}
+
+.glacie-expiry div {
+  display: flex;
+  justify-content: space-between;
+  gap: 2cqw;
+}
+
+.glacie-expiry progress {
+  display: block;
+  width: 100%;
+  height: 4cqw;
+  margin-top: 1cqw;
+  accent-color: #17476b;
+}
+
+.glacie-detail dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2cqw;
+  margin: 0;
+  font-size: 3.2cqw;
+}
+
+.glacie-detail dl > div {
+  display: grid;
+  place-content: center;
+  gap: 3.5cqw;
+  padding: 1.6cqw;
+  border: 1px solid white;
+  border-radius: 3.5cqw;
+  background: rgb(213 228 239 / 92%);
+  text-align: center;
+}
+
+.glacie-detail dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.glacie-reminder {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding: 2.5cqw 3.4cqw;
+  border: 1px solid white;
+  border-radius: 3.5cqw;
+  background: #dce9f3;
+  font-weight: 600;
+}
+
+.glacie-reminder select {
+  max-width: 59%;
+  min-height: 6cqw;
+  border: 0;
+  background: transparent;
+}
+
+.glacie-detail[data-export] {
+  inset: 0;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 0;
+  background: none;
+  pointer-events: none;
+}
+
+.glacie-detail[data-export] > :not(.glacie-reminder) {
+  position: absolute;
+  opacity: 0;
+}
+
+.glacie-detail[data-export] .glacie-reminder {
+  position: absolute;
+  inset: 78.48% 8.89% auto;
+  height: 6.09%;
+  justify-content: flex-end;
+  padding: 0;
+  border: 0;
+  border-radius: 3.5cqw;
+  background: transparent;
+  color: transparent;
+  pointer-events: auto;
+}
+
+.glacie-detail[data-export] .glacie-reminder select {
+  width: 52%;
+  height: 100%;
+  padding-inline: 2cqw 6cqw;
+  border-radius: inherit;
+  background: #d4e1ed;
+  color: #17476b;
+  text-align: right;
+}
+
+.glacie-detail[data-export] .glacie-reminder select[data-default] {
+  opacity: 0;
+}
+
+.glacie-detail[data-export] .glacie-reminder:has(select:focus-visible) {
+  outline: 2px solid #12649e;
+  outline-offset: 1px;
+}
+
+.glacie-form {
+  position: absolute;
+  inset: 16.9% 5.35% 2.6%;
+  padding: 3.45cqw 3.55cqw 11cqw;
+  overflow: auto;
+  scrollbar-width: none;
+  border-radius: 0 0 15cqw 15cqw;
+  background: #fff;
+}
+
+.glacie-photo-choice {
+  display: grid;
+  justify-items: center;
+  gap: 3.3cqw;
+  margin-bottom: 3.35cqw;
+}
+
+.glacie-photo-choice > div:first-child {
+  display: grid;
+  place-items: center;
+  width: 33.33cqw;
+  aspect-ratio: 1;
+  background: #d4e3ef;
+  border-radius: 6cqw;
+}
+
+.glacie-controls .glacie-photo-choice img {
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+}
+
+.glacie-controls .glacie-photo-choice img[hidden] {
+  display: none;
+}
+
+.glacie-photo-choice button,
+.glacie-photo-menu label {
+  padding: 2.5cqw 4.6cqw;
+  border: 1px solid #e4e4e4;
+  border-radius: 999px;
+  background: linear-gradient(#ececec, #fff);
+  color: #357caf;
+  font-weight: 500;
+}
+
+.glacie-controls .glacie-photo-choice > button {
+  color: #357caf;
+}
+
+.glacie-photo-menu:not([hidden]) {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1cqw;
+}
+
+.glacie-photo-menu label {
+  position: relative;
+  cursor: pointer;
+}
+
+.glacie-photo-menu label:focus-within {
+  outline: 2px solid #12649e;
+}
+
+.glacie-photo-menu input {
+  position: absolute;
+  inset: 0;
+  max-width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.glacie-form fieldset {
+  min-width: 0;
+  margin: 0 0 4cqw;
+  padding: 0 3.6cqw;
+  border: 0;
+  border-radius: 6cqw;
+  background: #f3f7fb;
+}
+
+.glacie-form legend {
+  margin: 0 0 1.5cqw;
+  padding: 0;
+  font-weight: 600;
+}
+
+.glacie-form fieldset > :not(legend) {
+  width: 100%;
+  min-height: 11.1cqw;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+}
+
+.glacie-form fieldset > :not(legend) + * {
+  border-top: 1px solid #d5e4ef;
+}
+
+.glacie-form fieldset label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2cqw;
+  font-size: 3.33cqw;
+}
+
+.glacie-form fieldset > input {
+  padding: 0;
+  font-size: 3.33cqw;
+}
+
+.glacie-form fieldset label :is(input[type="date"], select) {
+  max-width: 51%;
+  min-width: 0;
+  padding: 1.4cqw;
+  border: 0;
+  border-radius: 999px;
+  background: #e3e8ec;
+}
+
+.glacie-form fieldset label select {
+  background: transparent;
+  font-weight: 600;
+}
+
+.glacie-form fieldset input[type="checkbox"] {
+  appearance: none;
+  flex: 0 0 14.22cqw;
+  width: 14.22cqw;
+  height: 6.22cqw;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  background: radial-gradient(circle at 3.1cqw, #fff 2.48cqw, transparent 2.6cqw) #a0a5aa;
+  cursor: pointer;
+}
+
+.glacie-form fieldset input[type="checkbox"]:checked {
+  background: radial-gradient(circle at calc(100% - 3.1cqw), #fff 2.48cqw, transparent 2.6cqw) #28854b;
+}
+
+.glacie-form fieldset input::placeholder {
+  color: #3b6585;
+}
+
+.glacie-form-message {
+  display: block;
+  font-weight: 600;
+  color: #8b2539;
+}
+
+@container (max-width: 920px) {
+  #glacie-flows .flow-explorer {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  #glacie-flows .flow-preview {
+    border-left: 0;
+    border-bottom: 1px solid #d6e1eb;
+  }
+
+  #glacie-flows .flow-map {
+    display: grid;
+    grid-template-columns: minmax(625px, 1fr);
+    justify-items: center;
+    overflow-x: auto;
+  }
+
+  #glacie-flows .flow-preview {
+    --copy-space: 6rem;
+  }
+}
+
+@container (620px <= width <= 920px) {
+  #glacie-flows .flow-preview {
+    grid-template-columns: minmax(0, 1fr) 218px;
+    grid-template-rows: auto;
+    align-items: center;
+    gap: 24px;
+  }
+}
+
+@container (max-width: 420px) {
+  #glacie-flows .flow-preview {
+    --copy-space: 7rem;
+  }
+}

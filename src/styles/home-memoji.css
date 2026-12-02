@@ -1,0 +1,8 @@
+.home-hero .home-kicker {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -.045em;
+}
+
+.home-hero .memoji { position: absolute; width: 200px; height: auto; object-fit: contain; right: 6%; top: 0; }
+@media (max-width: 700px) { .home-hero { padding-top: 145px; } .home-hero .memoji { width: 100px; right: 0; top: 16px; } }

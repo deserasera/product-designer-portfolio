@@ -1,0 +1,64 @@
+---
+import { phases, steps as definedSteps } from '../data/miiz-flow';
+import { stories, actionLabels, screenNames } from '../data/miiz-journey';
+import '../styles/miiz-flow.css';
+const assets = import.meta.glob('/public/images/miiz-flow/*.{png,jpg,jpeg,webp}', { eager: true, query: '?url', import: 'default' });
+const screens = Object.fromEntries(Object.keys(assets).map(path => [path.split('/').pop()!.replace(/\.[^.]+$/, ''), path.replace('/public', '')]));
+const steps = definedSteps.map(s => ({ ...s, planned: Boolean(s.planned && !screens[s.id]) }));
+const payload = JSON.stringify({ phases, steps, screens, stories, actionLabels, screenNames }).replace(/</g, '\\u003c');
+---
+<template data-miiz-editor-template>
+<section class="miiz-flow" id="miiz-flow-editor" aria-labelledby="miiz-editor-title" data-miiz-flow>
+  <div class="mf-intro">
+    <div><h2 id="miiz-editor-title">User flow from store setup to photo review</h2><p>Explore the flow I worked on for visual merchandisers and store staff. Choose an action to move through the screens.</p></div>
+    <a class="mf-start" href="#miiz-flow-map" data-start-flow>Explore the flow <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
+  </div>
+  <nav class="mf-stages" aria-label="Journey stages">
+    {phases.map((phase, i) => <button type="button" data-phase={i} aria-controls="miiz-flow-map" aria-current={i === 0 ? 'step' : undefined}><span class="mf-stage-number">{i + 1}</span><span><small>{phase.role === 'VM' ? 'Visual merchandiser' : 'Retail staff'} · {phase.person}</small><strong>{phase.title}</strong></span></button>)}
+  </nav>
+  <div id="miiz-flow-map" class="mf-journey" data-flow-preview>
+    <div class="mf-journey-toolbar">
+      <div class="mf-history" role="group" aria-label="Journey history">
+        <button type="button" data-history-back disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 5-7 7 7 7M6 12h15" /></svg>Back</button>
+        <button type="button" data-history-forward disabled>Forward<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></button>
+      </div>
+      <div class="mf-explore">
+        <span id="mf-jump-label">Jump to screen</span>
+        <details class="mf-screen-picker" data-screen-picker>
+          <summary aria-labelledby="mf-jump-label mf-current-screen"><span id="mf-current-screen" data-current-screen></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+          <div class="mf-screen-menu" data-screen-menu>
+            <div class="mf-screen-options" data-main-screens></div>
+            <details class="mf-other-screens" data-other-screens><summary>Other screens</summary><div class="mf-screen-options" data-other-options></div></details>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="mf-journey-body">
+      <article class="mf-narrative" aria-labelledby="mf-preview-title">
+        <div class="mf-story-copy">
+          <h3 id="mf-preview-title" tabindex="-1" aria-live="polite"></h3>
+          <p class="mf-context" data-story-subheadline></p>
+        </div>
+        <div class="mf-action-area"><p class="mf-action-guide" id="mf-action-guide">Choose an action to continue</p><div class="mf-actions" data-dialog-actions role="group" aria-labelledby="mf-action-guide"></div></div>
+      </article>
+      <figure class="mf-visual" aria-label="Current app screen">
+        <div class="mf-screen-column"><div class="mf-screen-slot"><div class="mf-device-screen"><img data-screen-image alt="" hidden /><div class="mf-placeholder" data-screen-placeholder><svg viewBox="0 0 52 76" aria-hidden="true"><rect x="8" y="3" width="36" height="70" rx="7"/><path d="M21 9h10M21 66h10M26 29v16m-8-8h16"/></svg><span>Screen not added yet</span><small>You can still explore this step’s actions.</small></div></div><img class="mf-device-frame" src="/images/miiz-device/iphone-17.png" width="450" height="920" alt="" aria-hidden="true" draggable="false" /></div></div>
+        <figcaption data-planned hidden>Proposed screen</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="mf-editor" data-editor hidden><strong>Screen slots</strong><p>Use Jump to screen to select a step, then add or replace its screen here. Export your screen pack to keep a backup or apply it to the website.</p><div class="mf-slot-controls" data-slot-controls hidden><strong data-slot-title></strong><small data-slot-filename></small><label>Add / replace screen<input type="file" accept="image/png,image/jpeg,image/webp" data-upload-screen /></label><button type="button" data-remove-screen>Remove local preview</button><p role="status" data-slot-status></p><a class="mf-figma-link" data-figma-link target="_blank" rel="noopener noreferrer">View source screen in Figma <span aria-hidden="true">↗</span></a></div><button type="button" data-export-screens>Export screen pack</button><label class="mf-import">Import screen pack<input type="file" accept="application/json,.json" data-import-screens /></label><p role="status" data-editor-status></p></div>
+  <noscript><p>Enable JavaScript to explore the interactive journey.</p></noscript>
+  <script type="application/json" data-miiz-data set:html={payload} />
+</section>
+</template>
+<script>
+  const template = document.querySelector<HTMLTemplateElement>('[data-miiz-editor-template]');
+  if (template && new URLSearchParams(window.location.search).get('editFlow') === '1') {
+    const { initMiizFlow } = await import('../scripts/miiz-flow');
+    const diagram = document.getElementById('miiz-user-flow');
+    if (diagram) diagram.hidden = true;
+    template.replaceWith(template.content.cloneNode(true));
+    initMiizFlow();
+  }
+</script>

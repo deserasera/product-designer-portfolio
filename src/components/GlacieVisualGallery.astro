@@ -1,0 +1,318 @@
+---
+const assets = '/images/glacie-design';
+const topics = {
+  moodboard: 'Moodboard',
+  colors: 'Color palette',
+  typography: 'Typography',
+  spacing: 'Spacing',
+  icons: 'Iconography',
+  components: 'Components',
+};
+
+// Use the painted fill of the Secondary swatch in colors.svg.
+const colors = [
+  { label: 'Text on light', hex: '#174871' },
+  { label: 'Text on dark', hex: '#FEFEFE' },
+  { label: 'Primary', hex: '#68A4D3' },
+  { label: 'Secondary', hex: '#D8E6F2' },
+  { label: 'Tertiary', hex: '#316C9B' },
+  { label: 'Accent', hex: '#CC4A53' },
+];
+
+const typeSamples = [
+  [
+    { label: 'Display Title', size: 34, weight: 700, style: 'Bold' },
+    { label: 'Product Title', size: 24, weight: 700, style: 'Bold' },
+    { label: 'Heading', size: 17, weight: 600, style: 'Semibold' },
+  ],
+  [
+    { label: 'Subheading', size: 15, weight: 400, style: 'Regular' },
+    { label: 'Small Body', size: 13, weight: 600, style: 'Semibold' },
+    { label: 'Small Body', size: 13, weight: 400, style: 'Regular' },
+    { label: 'Caption', size: 11, weight: 500, style: 'Medium' },
+    { label: 'Caption', size: 11, weight: 400, style: 'Regular' },
+  ],
+];
+
+const spacing = [8, 12, 16, 24, 32, 40];
+
+const icons = [
+  { label: 'Search', x: 221 },
+  { label: 'Voice input', x: 285 },
+  { label: 'Add', x: 346 },
+  { label: 'Back', x: 401 },
+  { label: 'Playground', x: null },
+];
+
+// Crop the specimen artwork from the approved white Components board.
+const componentGroups = [
+  [
+    { area: 'buttons', label: 'Native buttons', alt: 'Active Glass and Active Prominent buttons', box: [50, 160, 192, 104] },
+    { area: 'filters', label: 'Filters', alt: 'All, Not in use, and Expiring soon chips', box: [50, 329, 367, 60] },
+    { area: 'badges', label: 'Status badges', alt: 'In use and Not in use badges', box: [266, 456, 180, 36] },
+  ],
+  [
+    { area: 'card', label: 'Product card' },
+  ],
+  [
+    { area: 'progress', label: 'Progress bar' },
+    { area: 'dates', label: 'Product dates' },
+    { area: 'reminder', label: 'Reminder row' },
+  ],
+];
+---
+
+<div class="glacie-guide" data-glacie-guide>
+  <div class="guide-stage">
+    <div class="guide-intro">
+      <slot name="intro" />
+    </div>
+    <div class="guide-tabs" role="tablist" aria-label="Visual direction topics" aria-orientation="horizontal" hidden>
+      {Object.entries(topics).map(([id, label], index) => (
+        <button
+          type="button"
+          role="tab"
+          id={`glacie-tab-${id}`}
+          aria-controls={`glacie-panel-${id}`}
+          aria-selected={String(index === 0)}
+          tabindex={index === 0 ? 0 : -1}
+        >{label}</button>
+      ))}
+    </div>
+
+    <div class="guide-panels">
+      <section class="guide-panel" id="glacie-panel-moodboard">
+        <h3>{topics.moodboard}</h3>
+        <p class="guide-rationale">I looked at skincare fridges, ice cubes, and products photographed through ice. Those references showed how I could make the inventory feel cool and translucent while keeping each product recognisable.</p>
+        <img
+          class="moodboard"
+          src={`${assets}/moodboard-horizontal.webp`}
+          width="3338"
+          height="744"
+          alt="Six moodboard references featuring an icy skincare fridge, ice cubes, and skincare packaging encased in ice."
+          loading="lazy"
+          decoding="async"
+        />
+      </section>
+
+      <section class="guide-panel" id="glacie-panel-colors">
+        <h3>{topics.colors}</h3>
+        <p class="guide-rationale">Icy blues carry the fridge reference into the interface. Dark blue text stands out on pale surfaces, and red expiry badges draw attention to products nearing their use-by date.</p>
+        <ul class="swatch-grid" role="list">
+          {colors.map(({ label, hex }) => (
+            <li>
+              <span class="swatch" style={`background-color: ${hex}`} aria-hidden="true"></span>
+              <strong>{label}</strong>
+              <span class="spec-label">{hex}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="guide-panel" id="glacie-panel-typography">
+        <h3>{topics.typography}</h3>
+        <p class="guide-rationale">I used SF Pro to keep the interface familiar on iOS. Product names are larger and heavier so they read first, with smaller styles for supporting details like brands and date labels.</p>
+        <div class="type-columns">
+          {typeSamples.map(group => (
+            <dl class="type-scale">
+              {group.map(({ label, size, weight, style }) => (
+                <div>
+                  <dt style={`font-size: ${size / 16}rem; font-weight: ${weight}`}>{label}</dt>
+                  <dd class="spec-label">{size}px · {style}</dd>
+                </div>
+              ))}
+            </dl>
+          ))}
+        </div>
+      </section>
+
+      <section class="guide-panel" id="glacie-panel-spacing">
+        <h3>{topics.spacing}</h3>
+        <p class="guide-rationale">I kept the gaps within a product card small so the photo, name, and status read together. More space separates the filters, product grid, and detail sections.</p>
+        <ul class="spacing-scale" role="list">
+          {spacing.map(size => (
+            <li>
+              <span class="spacing-bar" style={`width: ${size}px`} aria-hidden="true"></span>
+              <span class="spec-label">{size} px</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="guide-panel" id="glacie-panel-icons">
+        <h3>{topics.icons}</h3>
+        <p class="guide-rationale">I used SF Symbols for familiar actions like search, add, and back. Using the same symbol family makes those controls easier to recognise across screens.</p>
+        <ul class="icon-samples" role="list">
+          {icons.map(({ label, x }) => (
+            <li>
+              <svg viewBox={x === null ? '0 0 44 44' : `${x} 135 44 44`} width="44" height="44" aria-hidden="true" focusable="false">
+                {x === null ? <>
+                  <rect width="44" height="44" fill="#fafafa" />
+                  <path fill="#2c6893" fill-rule="evenodd" d="M15 12h14c4 0 7 2.6 8.3 6.5l2.8 8.5c1.6 4.7-2.4 7.8-6 4.9l-4.3-3.5H14.2l-4.3 3.5c-3.6 2.9-7.6-.2-6-4.9l2.8-8.5C8 14.6 11 12 15 12Zm-.3 4.5H13v3h-3v1.7h3v3h1.7v-3h3v-1.7h-3v-3Zm14 2.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0Zm3.8 3.2a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0Z" />
+                </> : <image href={`${assets}/icons.svg`} width="660" height="366" />}
+              </svg>
+              <span class="spec-label">{label}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="guide-panel" id="glacie-panel-components">
+        <h3>{topics.components}</h3>
+        <p class="guide-rationale">The product card groups the photo, name, and status in one place. I used filters to narrow the grid and put dates, progress, and reminders on the detail screen, where there’s room to explain them.</p>
+        <div class="component-specimens">
+          {componentGroups.map(group => (
+            <div class="component-group">
+              {group.map(({ area, label, alt, box }) => (
+                <figure class="component-sample" style={`--specimen-area: ${area}`}>
+                  <figcaption>{label}</figcaption>
+                  {box && (
+                    <svg viewBox={box.join(' ')} width={box[2]} height={box[3]} role="img" aria-label={alt} focusable="false">
+                      <image href={`${assets}/components.svg`} width="937" height="658" />
+                    </svg>
+                  )}
+                  {area === 'card' && (
+                    <div class="specimen-product">
+                      <img src="/images/glacie-flow/laneige-mask.png" alt="Laneige Lip Sleeping Mask" width="480" height="480" loading="lazy" />
+                      <span class="specimen-badge">Exp Badge</span>
+                      <div class="specimen-product-label"><span>Brand</span><strong>Product Name</strong></div>
+                    </div>
+                  )}
+                  {area === 'progress' && (
+                    <div class="specimen-progress">
+                      <div><span>Status Summary</span><span>Days remaining</span></div>
+                      <span class="specimen-track" aria-hidden="true"></span>
+                    </div>
+                  )}
+                  {area === 'dates' && (
+                    <dl class="specimen-dates">
+                      <div><dt>Opened date</dt><dd><time datetime="2026-01-01">1 Jan<br/>2026</time></dd></div>
+                      <div><dt>PAO</dt><dd>12<br/>months</dd></div>
+                      <div><dt>Expiration date</dt><dd><time datetime="2027-01-01">1 Jan<br/>2027</time></dd></div>
+                    </dl>
+                  )}
+                  {area === 'reminder' && (
+                    <div class="specimen-reminder">
+                      <span>Set Reminder</span>
+                      <span>None
+                        <svg viewBox="0 0 12 16" width="12" height="16" fill="none" aria-hidden="true" focusable="false">
+                          <path d="m2 6 4-4 4 4m-8 4 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </span>
+                    </div>
+                  )}
+                </figure>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+  const guide = document.querySelector<HTMLElement>('[data-glacie-guide]');
+  const stage = guide?.querySelector<HTMLElement>('.guide-stage');
+  const tabList = stage?.querySelector<HTMLElement>('.guide-tabs');
+
+  if (guide && stage && tabList) {
+    const tabs = [...tabList.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...stage.querySelectorAll<HTMLElement>('.guide-panel')];
+    const header = document.querySelector('.site-header');
+    const canPin = matchMedia('(min-width: 761px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)');
+    let selected = 0;
+    let step = 0;
+    let topInset = 0;
+    let scrollFrame = 0;
+    let measureFrame = 0;
+
+    const selectTopic = (index: number) => {
+      selected = index;
+      tabs.forEach((tab, position) => {
+        const current = position === index;
+        tab.setAttribute('aria-selected', String(current));
+        tab.tabIndex = current ? 0 : -1;
+        panels[position].inert = !current;
+      });
+    };
+
+    const updateTopic = () => {
+      scrollFrame = 0;
+      if (!step) return;
+      const distance = topInset - guide.getBoundingClientRect().top;
+      const index = Math.max(0, Math.min(tabs.length - 1, Math.floor(distance / step)));
+      if (index !== selected) selectTopic(index);
+    };
+
+    const setTabs = (enabled: boolean) => {
+      guide.classList.toggle('has-tabs', enabled);
+      tabList.hidden = !enabled;
+      panels.forEach((panel, index) => {
+        panel.inert = enabled && index !== selected;
+        if (enabled) {
+          panel.setAttribute('role', 'tabpanel');
+          panel.setAttribute('aria-labelledby', tabs[index].id);
+          panel.tabIndex = 0;
+        } else {
+          panel.removeAttribute('role');
+          panel.removeAttribute('aria-labelledby');
+          panel.removeAttribute('tabindex');
+        }
+      });
+    };
+
+    const measure = () => {
+      measureFrame = 0;
+      topInset = Math.ceil(header?.getBoundingClientRect().height ?? 0) + 12;
+      guide.style.setProperty('--guide-sticky-top', `${topInset}px`);
+      setTabs(canPin.matches);
+
+      const fits = canPin.matches &&
+        stage.getBoundingClientRect().height <= window.innerHeight - topInset - 20;
+      if (!fits) setTabs(false);
+
+      step = fits ? Math.round(Math.min(400, Math.max(220, window.innerHeight * .38))) : 0;
+      guide.style.setProperty('--guide-scroll-length', `${step * tabs.length}px`);
+      updateTopic();
+    };
+
+    const scheduleMeasure = () => {
+      if (!measureFrame) measureFrame = requestAnimationFrame(measure);
+    };
+
+    const jumpToTopic = (index: number) => {
+      if (!step) return;
+      const start = window.scrollY + guide.getBoundingClientRect().top - topInset;
+      window.scrollTo({ top: start + index * step + 1, behavior: 'instant' });
+      selectTopic(index);
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => jumpToTopic(index));
+      tab.addEventListener('keydown', (event) => {
+        let next: number;
+        switch (event.key) {
+          case 'ArrowLeft': next = (index + tabs.length - 1) % tabs.length; break;
+          case 'ArrowRight': next = (index + 1) % tabs.length; break;
+          case 'Home': next = 0; break;
+          case 'End': next = tabs.length - 1; break;
+          default: return;
+        }
+        event.preventDefault();
+        jumpToTopic(next);
+        tabs[next].focus({ preventScroll: true });
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      if (step && !scrollFrame) scrollFrame = requestAnimationFrame(updateTopic);
+    }, { passive: true });
+    window.addEventListener('resize', scheduleMeasure);
+    canPin.addEventListener('change', scheduleMeasure);
+    const observer = new ResizeObserver(scheduleMeasure);
+    observer.observe(stage);
+    if (header) observer.observe(header);
+    measure();
+  }
+</script>

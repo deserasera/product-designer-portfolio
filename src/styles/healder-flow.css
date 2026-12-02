@@ -1,0 +1,138 @@
+.healder-flow {
+  --healder-accent: #166296;
+  --healder-muted: #4a6678;
+  padding-top: 88px;
+  scroll-margin-top: 120px;
+}
+.healder-flow button { font-family: inherit; cursor: pointer; }
+.healder-flow button:focus-visible { outline: 2px solid var(--healder-accent); outline-offset: 4px; }
+.healder-flow ::selection { background: #cce9ff; color: #080808; }
+.healder-flow-intro { max-width: 780px; margin-block-end: 28px; }
+.healder-flow-intro h2 {
+  font-size: var(--type-section);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  margin: 0 0 16px;
+}
+.healder-flow-intro > p { font-size: var(--type-body); line-height: var(--leading-body); margin: 0; }
+.healder-flow [hidden] { display: none !important; }
+/* Three connected stages, matching the MiiZ journey navigation. */
+.healder-phase-nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-bottom:1px solid #c4d3df; }
+.healder-phase-nav button { display:flex; align-items:flex-start; gap:12px; min-width:0; padding:18px 14px 22px; border:0; border-bottom:3px solid transparent; background:transparent; color:var(--healder-muted); text-align:left; }
+.healder-phase-nav button:hover { background:#e8f1f6; }
+.healder-phase-nav button[aria-current="step"] { color:#174871; background:#dcefff; border-bottom-color:var(--healder-accent); }
+.healder-phase-number { display:grid; place-items:center; width:30px; height:30px; flex:none; border:1px solid currentColor; border-radius:50%; font-size:18px; line-height:1; font-variant-numeric:tabular-nums; }
+.healder-phase-nav small { display:block; font-size:var(--type-support); line-height:1.4; margin-bottom:8px; }
+.healder-phase-nav strong { display:block; font-size:var(--type-control); font-weight:600; line-height:1.35; }
+.healder-flow-panel { margin-top: 0; border: 1px solid #d8e5ed; border-top:0; border-radius:0 0 24px 24px; background: #f4f9fc; padding: 24px; }
+.healder-flow-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .85fr); gap: clamp(28px, 5vw, 64px); align-items: start; margin-top: 28px; }
+.healder-flow-workflow { min-width: 0; }
+.healder-flow-copy { min-height: 176px; }
+.healder-flow-copy h3 { font-size: var(--type-subheading); line-height: var(--leading-heading); letter-spacing: var(--tracking-heading); margin: 0 0 12px; font-weight: 600; }
+.healder-flow-panel .healder-flow-step { grid-template-columns: 28px minmax(0, 1fr); }
+.healder-flow-copy p { font-size: var(--type-body); line-height: var(--leading-body); margin: 0; }
+.healder-flow-steps { list-style: none; display: grid; gap: 8px; padding: 0; margin: 24px 0 0; }
+.healder-flow-step { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 56px; border: 1px solid transparent; border-radius: 10px; background: transparent; padding: 12px; text-align: left; color: var(--ink); }
+.healder-flow-step:hover { background: #e8f1f6; }
+.healder-flow-step[aria-current="step"] { background: #fff; border-color: var(--healder-accent); }
+.healder-flow-number { font-size: var(--type-support); font-variant-numeric: tabular-nums; color: var(--healder-muted); }
+.healder-flow-step strong { font-size: var(--type-control); font-weight: 500; line-height: var(--leading-control); }
+.healder-flow-step[aria-current="step"] strong { font-weight: 600; }
+.healder-flow-step small { color: var(--healder-muted); font-size: var(--type-support); }
+.healder-flow-screen { margin: 0; display: grid; justify-items: center; align-items: start; min-width: 0; }
+.healder-flow-device { position: relative; isolation: isolate; width: min(100%, 320px); aspect-ratio: 450 / 920; }
+/* Match the supplied frame's 450 × 920 canvas and 402 × 874 screen at (24, 24). */
+.healder-flow-device::before { content: ''; position: absolute; inset: 1.9565% 5.3333%; border-radius: 16% / 7.3%; background: #f2fbfb; }
+.healder-flow-device .healder-flow-display,
+.healder-flow-hit-area { position: absolute; left: 5.3333%; top: 2.6087%; width: 89.3333%; aspect-ratio: 402 / 874; }
+.healder-flow-device .healder-flow-display { display: block; height: auto; object-fit: contain; }
+.healder-flow-device .healder-flow-frame { position: relative; z-index: 1; display: block; width: 100%; height: auto; pointer-events: none; user-select: none; }
+.healder-flow-hit-area { z-index: 2; pointer-events: none; }
+.healder-flow-hotspot { position: absolute; padding: 0; border: 0; border-radius: 999px; background: transparent; box-shadow: 0 0 0 1px #fff, 0 0 0 2px var(--healder-accent); pointer-events: auto; }
+.healder-flow-hotspot-notification { border-radius: 8px; }
+.healder-flow-hotspot:hover { background: rgb(255 255 255 / .18); }
+.healder-flow-hotspot::before { content: ''; position: absolute; top: 50%; left: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+.healder-hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 60px; align-items: start; margin-top: 48px; }
+.healder-hero-screens { grid-template-columns: repeat(2, minmax(0, 9.5rem)); }
+.healder-context p {
+  max-inline-size: 68ch;
+  margin: 12px 0 0;
+}
+.healder-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px clamp(24px, 5vw, 60px);
+  margin-block-start: clamp(24px, 4vw, 44px);
+}
+.healder-summary h2 {
+  margin: 0;
+  font-size: var(--type-subheading);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+}
+.healder-summary p { margin: 8px 0 0; }
+@media (max-width: 700px) {
+  .healder-summary { grid-template-columns: minmax(0, 1fr); }
+}
+.healder-decision-detail {
+  width: min(100%, 440px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.healder-decision-detail img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+.healder-decision-schedule img {
+  aspect-ratio: 1.6;
+  object-position: center 79%;
+}
+.healder-decision-action img {
+  aspect-ratio: 2.65;
+  object-position: center 97%;
+}
+.healder-decision-dashboard img {
+  aspect-ratio: 1.8;
+  object-position: center 10%;
+}
+@media (min-width:721px) {
+  .healder-flow-panel { height:min(640px,calc(100dvh - 410px)); min-height:360px; display:flex; flex-direction:column; }
+  .healder-flow-stage { flex:1; min-height:0; margin-top:0; grid-template-rows:minmax(0,1fr); }
+  .healder-flow-workflow { overflow-y:auto; padding:4px 8px 4px 4px; scrollbar-width:thin; scrollbar-color:#a5bdce transparent; }
+  .healder-flow-copy { min-height:0; }
+  .healder-flow-steps { margin-top:20px; gap:4px; }
+  .healder-flow-step { min-height:48px; padding:8px 12px; }
+  .healder-flow-screen { height:100%; min-height:0; container-type:size; }
+  .healder-flow-device { width:min(100%, calc(100cqh * 450 / 920)); }
+}
+@media (max-width: 1000px) and (min-width: 721px) {
+  .healder-flow-panel { padding: 24px; }
+  .healder-flow-stage { grid-template-columns: minmax(0, 1fr) clamp(230px, 31vw, 280px); gap: 24px; }
+  .healder-flow-step { grid-template-columns: 24px minmax(0, 1fr); gap: 2px 8px; }
+  .healder-flow-step small { grid-column: 2; }
+  .healder-flow-number { grid-row: span 2; }
+}
+@media (max-width: 720px) {
+  .healder-phase-nav { grid-template-columns:1fr; }
+  .healder-phase-nav button { gap:8px; padding:14px 10px; }
+  .healder-phase-number { width:26px; height:26px; font-size:16px; }
+  .healder-phase-nav small { font-size:13px; margin-bottom:4px; }
+  .healder-phase-nav strong { font-size:15px; }
+  .healder-flow { padding-top: 64px; }
+  .healder-flow-panel { padding: 16px; border-radius:0 0 18px 18px; }
+  .healder-flow-stage { grid-template-columns: 1fr; gap: 28px; margin-top: 0; }
+  .healder-flow-workflow { display: contents; }
+  .healder-flow-copy { grid-row: 1; min-height: 0; }
+  .healder-flow-steps { grid-row: 2; margin: 0; }
+  .healder-flow-screen { grid-row: 3; }
+  .healder-flow-step { gap: 8px; padding: 10px 8px; }
+  .healder-hero-layout { grid-template-columns: 1fr; gap: 0; margin-top: 32px; }
+}
+@media (max-width: 380px) {
+  .healder-flow-step { grid-template-columns: 22px minmax(0, 1fr); }
+  .healder-flow-step small { grid-column: 2; }
+  .healder-flow-number { grid-row: span 2; }
+}

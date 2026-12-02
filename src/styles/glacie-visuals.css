@@ -1,0 +1,477 @@
+.glacie-guide {
+  --guide-sticky-top: 112px;
+  scroll-margin-block-start: var(--guide-sticky-top);
+}
+
+.glacie-guide .guide-intro p {
+  max-inline-size: 100%;
+  margin-block-end: 0;
+}
+
+.glacie-guide:not(.has-tabs) .guide-intro {
+  margin-block-end: 28px;
+}
+
+.glacie-guide.has-tabs::after {
+  content: '';
+  display: block;
+  block-size: var(--guide-scroll-length, 0px);
+}
+
+.glacie-guide.has-tabs .guide-stage {
+  position: sticky;
+  inset-block-start: var(--guide-sticky-top);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  background: var(--paper);
+}
+
+.glacie-guide .guide-tabs:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(18px, 3vw, 36px);
+  border-block-end: 1px solid var(--line);
+}
+
+.glacie-guide [role="tab"] {
+  display: flex;
+  min-block-size: 44px;
+  align-items: center;
+  margin-block-end: -1px;
+  padding: 8px 0;
+  border: 0;
+  border-block-end: 2px solid transparent;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.glacie-guide [role="tab"],
+#glacie-decisions .comparison-segments button {
+  color: #535e67;
+  font-size: var(--type-control);
+  font-weight: 500;
+  line-height: var(--leading-control);
+}
+
+.glacie-guide [role="tab"]:hover,
+#glacie-decisions .comparison-segments button:hover {
+  color: var(--ink);
+}
+
+.glacie-guide [role="tab"][aria-selected="true"],
+#glacie-decisions .comparison-segments button[aria-pressed="true"] {
+  border-block-end-color: #174871;
+  color: #174871;
+}
+
+.glacie-guide :is([role="tab"], [role="tabpanel"]):focus-visible {
+  outline: 2px solid #316c9b;
+  outline-offset: 2px;
+}
+
+.glacie-guide [role="tab"]:focus-visible {
+  outline-offset: -3px;
+}
+
+.glacie-guide.has-tabs .guide-panel > h3 {
+  display: none;
+}
+
+.glacie-guide.has-tabs .guide-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.glacie-guide.has-tabs .guide-panel {
+  grid-area: 1 / 1;
+  min-inline-size: 0;
+}
+
+.glacie-guide.has-tabs .guide-panel[inert] {
+  visibility: hidden;
+}
+
+.glacie-guide:not(.has-tabs) .guide-panel + .guide-panel {
+  margin-block-start: 32px;
+}
+
+.glacie-guide .guide-panel > h3 {
+  grid-column: 1 / -1;
+  margin: 0 0 8px;
+}
+
+.glacie-guide .guide-panel .guide-rationale {
+  max-width: 100%;
+  margin: 0 0 18px;
+}
+
+.glacie-guide .guide-panels {
+  container: glacie-panels / inline-size;
+  min-inline-size: 0;
+}
+
+.glacie-guide .guide-panel :is(ul, dl, dd, figure) {
+  margin: 0;
+}
+
+.glacie-guide .guide-panel ul {
+  padding: 0;
+  list-style: none;
+}
+
+.glacie-guide .swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 84px), 1fr));
+  gap: 16px 12px;
+}
+
+.glacie-guide .swatch-grid li {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+}
+
+.glacie-guide .swatch {
+  block-size: 52px;
+  margin-block-end: 4px;
+  border: 1px solid rgb(23 72 113 / 18%);
+  border-radius: 6px;
+}
+
+.glacie-guide .swatch-grid strong,
+.glacie-guide .component-sample figcaption {
+  font-size: var(--type-control);
+  font-weight: 600;
+  line-height: var(--leading-control);
+}
+
+.glacie-guide .spec-label {
+  color: #174871;
+  font-size: var(--type-support);
+  line-height: var(--leading-control);
+}
+
+.glacie-guide .type-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 256px), 1fr));
+  gap: 24px;
+  margin-block-start: 8px;
+}
+
+.glacie-guide .type-scale > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 12px;
+  padding-block: 8px;
+}
+
+.glacie-guide .type-scale dt {
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  line-height: var(--leading-heading);
+}
+
+.glacie-guide .spacing-scale {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(4px, 1vw, 16px);
+  max-inline-size: 34rem;
+}
+
+.glacie-guide .icon-samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+}
+
+.glacie-guide .spacing-scale li,
+.glacie-guide .icon-samples li {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.glacie-guide .spacing-bar {
+  display: block;
+  max-inline-size: 100%;
+  block-size: clamp(84px, 14vw, 128px);
+  background: #316c9b;
+}
+
+.glacie-guide .component-specimens {
+  display: grid;
+  align-items: start;
+  gap: 16px 24px;
+}
+
+.glacie-guide .component-group {
+  display: grid;
+  gap: 16px;
+  min-inline-size: 0;
+}
+
+.glacie-guide .component-sample {
+  display: grid;
+  min-inline-size: 0;
+  gap: 10px;
+  padding-block-end: 16px;
+}
+
+@container glacie-panels (424px <= width < 700px) {
+  .glacie-guide .component-specimens {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "buttons card"
+      "filters card"
+      "badges progress"
+      "dates reminder";
+  }
+
+  .glacie-guide .component-group {
+    display: contents;
+  }
+
+  .glacie-guide .component-sample {
+    grid-area: var(--specimen-area);
+  }
+}
+
+@container glacie-panels (min-width: 700px) {
+  .glacie-guide .component-specimens {
+    grid-template-columns: minmax(0, 1fr) minmax(160px, .7fr) minmax(0, 1.15fr);
+  }
+}
+
+.glacie-guide .guide-panel :is(img, svg) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+.glacie-guide .guide-panel svg {
+  overflow: hidden;
+}
+
+.glacie-guide .moodboard {
+  inline-size: 100%;
+  border-radius: 8px;
+}
+
+@media (max-height: 820px) and (min-width: 761px) {
+  .glacie-guide.has-tabs .guide-stage { gap: 12px; }
+  .glacie-guide.has-tabs .guide-intro h2 { margin-block-end: 8px; }
+  .glacie-guide.has-tabs .guide-panel .guide-rationale { margin-block-end: 12px; }
+  .glacie-guide.has-tabs .component-group { gap: 8px; }
+  .glacie-guide.has-tabs .component-sample { gap: 4px; padding-block-end: 8px; }
+  .glacie-guide.has-tabs .component-sample svg { max-block-size: 100px; }
+}
+
+@media (max-width: 760px) {
+  .glacie-guide .guide-tabs:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 8px;
+  }
+
+  .glacie-guide [role="tab"] {
+    justify-content: center;
+    margin-block-end: 0;
+    padding-inline: 2px;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .glacie-guide .guide-tabs:not([hidden]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.case-section.glacie-features {
+  max-width: 1100px;
+  container: glacie-features / inline-size;
+  scroll-margin-block-start: 112px;
+}
+
+.glacie-features .feature-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px clamp(48px, 6cqi, 72px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.glacie-features .feature-example {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  gap: 16px clamp(12px, 2cqi, 22px);
+}
+
+.glacie-features :is(.feature-copy, .feature-screen) {
+  grid-column: 2;
+}
+
+.glacie-features .feature-copy {
+  display: grid;
+  gap: 6px;
+}
+
+.glacie-features .feature-copy h3 {
+  margin: 0;
+  font-size: var(--type-card);
+  font-weight: 600;
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+}
+
+.glacie-features .feature-number {
+  grid-row: 1;
+  color: #174871;
+  font-size: clamp(27px, 4cqi, 38px);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.glacie-features .feature-copy p {
+  max-inline-size: 43ch;
+  margin: 0;
+}
+
+.glacie-features .feature-screen {
+  display: block;
+  inline-size: min(100%, 17rem);
+  block-size: auto;
+  border-radius: 6px;
+}
+
+@container glacie-features (min-width: 680px) {
+  .glacie-features .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 56px;
+  }
+
+  .glacie-features .feature-example {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    align-items: start;
+  }
+}
+
+.glacie-guide .component-specimens {
+  --specimen-ink: #174871;
+  --specimen-fill: linear-gradient(145deg, #b3c7da, #dce9f3);
+  --specimen-tint: linear-gradient(150deg, #c3d3e1, #e2eef6);
+}
+
+.glacie-guide .specimen-product {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  inline-size: min(100%, 180px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--specimen-tint);
+  color: var(--specimen-ink);
+}
+
+.glacie-guide .specimen-product img {
+  inline-size: 70%;
+  block-size: 100%;
+  justify-self: center;
+  object-fit: contain;
+}
+
+.glacie-guide .specimen-badge {
+  position: absolute;
+  inset: 10px 9px auto auto;
+  padding: 2px 7px;
+  border-radius: 100px;
+  background: #bd3e4b;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.glacie-guide .specimen-product-label {
+  display: grid;
+  gap: 2px;
+  padding: 9px 12px 11px;
+  background: rgb(236 246 252 / 65%);
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.glacie-guide .specimen-product-label strong { font-size: 14px; }
+
+.glacie-guide .specimen-progress,
+.glacie-guide .specimen-dates,
+.glacie-guide .specimen-reminder {
+  color: var(--specimen-ink);
+  font-size: 14px;
+}
+
+.glacie-guide .specimen-progress > div,
+.glacie-guide .specimen-reminder {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 650;
+}
+
+.glacie-guide .specimen-progress > div span:last-child { text-align: right; }
+
+.glacie-guide .specimen-track {
+  display: block;
+  block-size: 13px;
+  margin-block-start: 4px;
+  border-radius: 100px;
+  background: var(--specimen-fill);
+}
+
+.glacie-guide .specimen-track::before {
+  content: '';
+  display: block;
+  inline-size: 20%;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--specimen-ink);
+}
+
+.glacie-guide .specimen-dates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  text-align: center;
+}
+
+.glacie-guide .specimen-dates > div {
+  display: grid;
+  grid-template-rows: minmax(2.4em, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 96px;
+  padding: 9px 3px;
+  border-radius: 12px;
+  background: var(--specimen-fill);
+}
+
+.glacie-guide .specimen-dates dt { font-size: 12px; line-height: 1.2; }
+.glacie-guide .specimen-dates dd { font-weight: 650; line-height: 1.2; }
+
+.glacie-guide .specimen-reminder {
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--specimen-tint);
+}
+
+.glacie-guide .specimen-reminder > span:last-child { display: flex; align-items: center; gap: 4px; }

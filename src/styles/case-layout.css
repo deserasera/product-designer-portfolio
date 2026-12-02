@@ -1,0 +1,30 @@
+/* Section frames and leading copy use the same column as the case hero. */
+:root .case-with-index :is(
+  .case-section,
+  .simple-section,
+  .case-overview,
+  .case-intro,
+  .easycart-context,
+  .easycart-prototype,
+  .easycart-reflection,
+  .prototype-embed
+) {
+  max-inline-size: 100%;
+}
+
+:root .case-with-index .case-subtitle,
+:root .case-with-index :is(
+  .case-section,
+  .simple-section,
+  .easycart-flow-section,
+  .easycart-prototype,
+  .easycart-reflection
+) > p,
+:root .case-with-index :is(
+  .glacie-context-row,
+  .case-overview,
+  .case-intro-copy,
+  .easycart-context
+) p {
+  max-inline-size: 100%;
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.preview/
+.vercel/
+.env
+.env.*
+.DS_Store

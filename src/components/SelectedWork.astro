@@ -1,0 +1,366 @@
+---
+interface Props {
+  projects: {
+    title: string;
+    role: string;
+    category: string;
+    summary: string;
+    image: string;
+    imageAlt: string;
+    width: number;
+    height: number;
+    surface: string;
+    contain?: boolean;
+    href: string;
+  }[];
+}
+
+const { projects } = Astro.props;
+---
+
+<section class="selected-work wrap" id="work" aria-labelledby="selected-work-heading" data-work>
+  <div class="work-stage" data-work-stage>
+    <div class="work-heading">
+      <h2 class="home-section-heading" id="selected-work-heading">What I’ve <em>designed.</em></h2>
+    </div>
+
+    <div class="work-deck" id="work-deck">
+      {projects.map((project, index) => (
+        <article class="work-project" data-work-project data-active={index === 0} style={`--project-wash: ${project.surface}`}>
+          <a class="work-project-link" href={project.href} aria-labelledby={`work-title-${index}`} aria-describedby={`work-summary-${index} work-role-${index}`}>
+            <div class="work-project-copy">
+              <h3 id={`work-title-${index}`}>{project.title}</h3>
+              <p class="work-project-summary" id={`work-summary-${index}`}>{project.summary}</p>
+              <div class="work-project-details">
+                <dl class="work-project-role" id={`work-role-${index}`}>
+                  <dt>My role</dt>
+                  <dd>{project.role}</dd>
+                </dl>
+                <span class="work-case-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 12h17m-7-7 7 7-7 7" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+            <div class:list={['work-project-image', { 'is-contained': project.contain }]}>
+              <img src={project.image} alt={project.imageAlt} width={project.width} height={project.height} loading="lazy" decoding="async" />
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <div class="work-index" role="group" aria-label="Choose a project">
+      {projects.map((project, index) => (
+        <button type="button" data-work-index={index} aria-pressed={index === 0 ? 'true' : 'false'} aria-controls="work-deck">
+          <span>{project.title}</span>
+          <small>{project.category}</small>
+        </button>
+      ))}
+    </div>
+  </div>
+  <div class="work-track" data-work-track aria-hidden="true" style={`--project-count: ${projects.length}`}></div>
+</section>
+
+<script>
+  const section = document.querySelector<HTMLElement>('[data-work]');
+  if (section) {
+    const stage = section.querySelector<HTMLElement>('[data-work-stage]')!;
+    const track = section.querySelector<HTMLElement>('[data-work-track]')!;
+    const projects = [...section.querySelectorAll<HTMLElement>('[data-work-project]')];
+    const buttons = [...section.querySelectorAll<HTMLButtonElement>('[data-work-index]')];
+    const header = document.querySelector<HTMLElement>('.site-header')!;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let stickyTop = 0;
+    let active = -1;
+    let frame = 0;
+
+    function select(index: number) {
+      if (active === index) return;
+      active = index;
+      projects.forEach((project, position) => {
+        project.dataset.active = String(position === index);
+        project.inert = position !== index;
+        buttons[position].setAttribute('aria-pressed', String(position === index));
+      });
+    }
+
+    function syncScroll() {
+      frame = 0;
+      if (!section.hasAttribute('data-pinned')) return;
+      const distance = stickyTop - section.getBoundingClientRect().top;
+      const step = track.offsetHeight / projects.length;
+      const index = Math.floor(Math.max(0, distance) / step);
+      select(Math.min(projects.length - 1, index));
+    }
+
+    function syncLayout() {
+      stickyTop = Math.ceil(header.getBoundingClientRect().height);
+      section.style.setProperty('--work-top', `${stickyTop}px`);
+      section.toggleAttribute('data-pinned', !reducedMotion.matches);
+      if (stage.offsetHeight + stickyTop > window.innerHeight - 12) {
+        section.removeAttribute('data-pinned');
+      }
+      if (section.hasAttribute('data-pinned')) {
+        active = -1;
+        syncScroll();
+      } else {
+        projects.forEach(project => { project.inert = false; });
+      }
+    }
+
+    buttons.forEach((button, index) => {
+      button.addEventListener('click', () => {
+        const start = window.scrollY + section.getBoundingClientRect().top - stickyTop;
+        const step = track.offsetHeight / projects.length;
+        window.scrollTo({ top: start + step * (index + .15), behavior: 'instant' });
+        syncScroll();
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      if (!frame && section.hasAttribute('data-pinned')) frame = requestAnimationFrame(syncScroll);
+    }, { passive: true });
+    window.addEventListener('resize', syncLayout);
+    reducedMotion.addEventListener('change', syncLayout);
+    new ResizeObserver(syncLayout).observe(header);
+    document.fonts.ready.then(syncLayout);
+    syncLayout();
+  }
+</script>
+
+<style>
+  .selected-work {
+    --work-top: 100px;
+    margin-block: clamp(40px, 7vw, 92px);
+    scroll-margin-top: var(--work-top);
+  }
+
+  .work-stage {
+    display: grid;
+    gap: clamp(16px, 2.4vw, 28px);
+    padding-block: clamp(16px, 2.4vw, 26px);
+  }
+
+  .work-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .work-heading h2 {
+    font-size: clamp(2rem, 4.3vw, 4rem);
+  }
+
+  .work-deck {
+    display: grid;
+    gap: 20px;
+  }
+
+  .work-project {
+    min-width: 0;
+    background: var(--project-wash);
+    border-radius: 16px;
+  }
+
+  .work-project-link {
+    display: grid;
+    grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
+    height: 100%;
+    min-width: 0;
+    color: var(--ink);
+  }
+
+  .work-project-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(20px, 4vw, 56px);
+  }
+
+  .work-project h3 {
+    font-size: clamp(2rem, 4.9vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: -.045em;
+    margin: 0;
+  }
+
+  .work-project-summary {
+    max-width: 34ch;
+    margin: clamp(10px, 1.2vw, 16px) 0 0;
+    font-size: var(--type-control);
+    line-height: var(--leading-control);
+  }
+
+  .work-project-details {
+    display: flex;
+    align-self: stretch;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-block-start: clamp(16px, 2vw, 24px);
+    padding-block-start: 12px;
+    border-block-start: 1px solid var(--line);
+  }
+
+  .work-project-role {
+    margin: 0;
+    font-size: var(--type-support);
+    line-height: var(--leading-control);
+  }
+
+  .work-project-role dt {
+    color: #40464a;
+  }
+
+  .work-project-role dd {
+    margin: 2px 0 0;
+    font-weight: 700;
+  }
+
+  .work-case-arrow {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.25rem;
+    height: 2.125rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+  }
+
+  .work-case-arrow svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .work-project-link:hover .work-case-arrow,
+  .work-project-link:focus-visible .work-case-arrow {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  .work-project-image {
+    display: grid;
+    min-width: 0;
+    inline-size: 100%;
+    min-block-size: 0;
+    align-self: stretch;
+    place-items: center;
+    aspect-ratio: 2.5;
+    overflow: hidden;
+    border-radius: 0 16px 16px 0;
+  }
+
+  .work-project-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .work-project-image.is-contained img {
+    object-fit: contain;
+  }
+
+  .work-index,
+  .work-track {
+    display: none;
+  }
+
+  [data-pinned] .work-stage {
+    position: sticky;
+    top: var(--work-top);
+    z-index: 1;
+    background: var(--paper);
+  }
+
+  [data-pinned] .work-project {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 180ms ease-out;
+  }
+
+  [data-pinned] .work-project[data-active="true"] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  @media (min-width: 701px) {
+    [data-pinned] .work-project-image {
+      max-block-size: 45svh;
+    }
+  }
+
+  [data-pinned] .work-index {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(8px, 1.45vw, 20px);
+  }
+
+  .work-index button {
+    padding: 10px 0 2px;
+    min-height: 48px;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    justify-items: start;
+    align-items: start;
+    gap: 2px;
+    border: 0;
+    border-top: 2px solid #bdbdbd;
+    background: transparent;
+    color: #484848;
+    text-align: left;
+    font: 600 var(--type-control) / 1.2 var(--sans);
+  }
+
+  .work-index button[aria-pressed="true"] {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .work-index small {
+    font-size: var(--type-support);
+    font-weight: 400;
+  }
+
+  [data-pinned] .work-track {
+    display: block;
+    block-size: calc(var(--project-count) * clamp(210px, 52svh, 420px));
+  }
+
+  @media (max-width: 700px) {
+    .work-project-link {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+    }
+
+    .work-project-image {
+      grid-row: 1;
+      aspect-ratio: 2.3;
+      border-radius: 16px 16px 0 0;
+    }
+
+    .work-project-copy {
+      justify-content: start;
+    }
+
+    .work-heading {
+      align-items: start;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .work-index button {
+      font-size: .8125rem;
+    }
+
+    .work-index small {
+      display: none;
+    }
+  }
+</style>

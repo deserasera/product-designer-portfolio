@@ -1,0 +1,106 @@
+---
+import Base from '../../layouts/Base.astro';
+import CaseDetails from '../../components/CaseDetails.astro';
+import CaseNavigation from '../../components/CaseNavigation.astro';
+import PortfolioFooter from '../../components/PortfolioFooter.astro';
+import ProjectHeading from '../../components/ProjectHeading.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import HealderUserFlow from '../../components/HealderUserFlow.astro';
+import '../../styles/global.css';
+import '../../styles/healder-flow.css';
+import '../../styles/case-intro.css';
+import '../../styles/case-story.css';
+---
+
+<Base title="Healder — Eldia Desera">
+  <SiteHeader />
+  <main class="case wrap case-with-index" id="main">
+    <section class="simple-case healder-case">
+      <ProjectHeading title="Healder" />
+      <p class="case-subtitle">An iOS app for daily reminders shared by older adults and family caregivers.</p>
+      <div class="healder-hero-layout case-hero-layout">
+        <div class="case-intro-screens healder-intro healder-hero-screens" id="healder-reminder-screens">
+          <figure>
+            <img src="/images/healder-flow/2026-12-01/reminder-saved.png" width="402" height="874" alt="The caregiver’s Reminder Setup screen with the saved Vitamin D reminder" />
+            <figcaption><strong>Caregiver</strong><span>Sets a reminder</span></figcaption>
+          </figure>
+          <figure>
+            <img src="/images/healder-flow/2026-12-01/daily-reminder.png" width="402" height="874" alt="The older adult’s Daily Reminder screen with the Vitamin D reminder" />
+            <figcaption><strong>Older adult</strong><span>Receives the reminder</span></figcaption>
+          </figure>
+        </div>
+        <CaseDetails role="Product Designer" status="App Store" platform="iOS app" year="2026" />
+      </div>
+
+      <CaseNavigation links={[['Overview', 'healder-overview'], ['My contribution', 'healder-contribution'], ['Visual direction', 'healder-visual-direction'], ['Key features', 'healder-decisions'], ['User flow', 'healder-user-flow'], ['Reflection', 'healder-reflection']]} />
+
+      <section class="case-story-section healder-context" id="healder-overview" data-case-section aria-labelledby="healder-context-title">
+        <h2 id="healder-context-title">The design problem</h2>
+        <p>Older adults may manage medication and appointments between family visits. A reminder tells them what’s due. The design challenge was giving caregivers a way to see what was completed without checking in each time.</p>
+      </section>
+
+      <div class="healder-summary case-story-rule">
+        <section>
+          <h2>How Healder works</h2>
+          <p>The caregiver schedules a reminder and the older adult marks it complete on their phone. The caregiver sees what’s done or pending in <strong>Daily Check-In</strong>.</p>
+        </section>
+        <section id="healder-contribution" data-case-section aria-labelledby="healder-contribution-title">
+          <h2 id="healder-contribution-title">My contribution</h2>
+          <p>As Healder’s <strong>sole designer</strong>, I designed the reminder flow and iOS interface for both roles, and created the app’s visual direction.</p>
+        </section>
+      </div>
+
+      <section class="case-story-section" id="healder-visual-direction" data-case-section aria-labelledby="healder-visual-title">
+        <h2 id="healder-visual-title">Visual direction</h2>
+        <div class="healder-direction-grid">
+          <img src="/images/healder-typography.png" alt="Healder typography guide using SF Pro" loading="lazy" decoding="async" />
+          <img src="/images/healder-color-palette.png" alt="Healder color palette with soft blue tones and a red accent" loading="lazy" decoding="async" />
+        </div>
+      </section>
+
+      <section class="case-story-section" id="healder-decisions" data-case-section aria-labelledby="healder-decisions-title">
+        <h2 id="healder-decisions-title">Key features</h2>
+        <div class="case-story-decisions">
+          <article class="case-story-decision">
+            <div>
+              <h3>Schedule a reminder</h3>
+              <p>The caregiver chooses what the reminder says and when it appears on the older adult’s phone.</p>
+            </div>
+            <div class="healder-decision-detail healder-decision-schedule">
+              <img src="/images/healder-flow/2026-12-01/reminder-details-vitamin-d.png" width="402" height="874" loading="lazy" decoding="async" alt="Reminder scheduling form showing date controls and a reminder set for 11:00 AM." />
+            </div>
+          </article>
+          <article class="case-story-decision">
+            <div>
+              <h3>Mark a reminder complete</h3>
+              <p>Older adults can mark a reminder complete or snooze it from the reminder screen.</p>
+            </div>
+            <div class="healder-decision-detail healder-decision-action">
+              <img src="/images/healder-flow/2026-12-01/vitamin-d-popup-mark-complete.png" width="402" height="874" loading="lazy" decoding="async" alt="The reminder screen shows Snooze and Mark as Complete beneath the reminder time." />
+            </div>
+          </article>
+          <article class="case-story-decision">
+            <div>
+              <h3>Check what’s done or pending</h3>
+              <p>Caregivers use <strong>Daily Check-In</strong> to see which reminders are complete and which are still pending.</p>
+            </div>
+            <div class="healder-decision-detail healder-decision-dashboard">
+              <img src="/images/healder-flow/2026-12-01/daily-check-in-complete.png" width="402" height="874" loading="lazy" decoding="async" alt="The caregiver dashboard shows a checkmark beside Vitamin D and a pending count for the doctor appointment." />
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <HealderUserFlow />
+
+      <section class="case-story-section case-story-split case-story-rule" id="healder-reflection" data-case-section aria-labelledby="healder-reflection-title">
+        <h2 id="healder-reflection-title">Reflection and next steps</h2>
+        <dl class="case-story-points">
+          <div><dt>Reminder clarity</dt><dd>I’d test setup and completion with older adults and caregivers to find where either person needs more guidance.</dd></div>
+          <div><dt>Caregiver alerts</dt><dd>I’d explore when smartwatch alerts could help caregivers respond while respecting the older adult’s privacy.</dd></div>
+        </dl>
+      </section>
+    </section>
+  </main>
+  <PortfolioFooter />
+</Base>

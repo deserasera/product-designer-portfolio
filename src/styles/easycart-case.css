@@ -1,0 +1,45 @@
+.easycart-case {
+  --case-story-accent: #075734;
+  padding-block: clamp(28px, 4vw, 42px) 80px;
+}
+
+.easycart-case .case-title {
+  margin-block-start: 22px;
+}
+
+.easycart-case .case-subtitle {
+  margin-block-end: clamp(30px, 4vw, 44px);
+}
+
+.easycart-hero-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.easycart-case .easycart-prototype > p {
+  margin-block: 12px 0;
+}
+
+.easycart-prototype-embed {
+  aspect-ratio: 16 / 9;
+  margin-block-start: 24px;
+  border-radius: 14px;
+}
+
+.easycart-prototype-embed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.easycart-prototype .prototype-links {
+  margin-block-start: 12px;
+}
+
+.easycart-prototype .prototype-links a {
+  color: var(--case-story-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

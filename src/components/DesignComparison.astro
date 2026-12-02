@@ -1,0 +1,525 @@
+---
+interface Screenshot {
+  label?: string;
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  needsIphoneFrame?: boolean;
+  notes: Array<{ title: string; body: Array<string | { emphasis: string }> }>;
+}
+
+type Props = {
+  id: string;
+  title: string;
+  tone: 'glacie' | 'miiz' | 'healder' | 'easycart';
+  scrollSteps?: boolean;
+  workflowTabs?: boolean;
+  headingLevel?: 2 | 3;
+} & (
+  | { before: Screenshot; after: Screenshot; decision?: never; consideration?: never; workflowLabels?: never }
+  | { before: string[]; after: string[]; decision: string; consideration: string; workflowLabels?: [string, string] }
+);
+
+const { id, title, before, after, decision, consideration, tone, scrollSteps, workflowTabs, workflowLabels, headingLevel = 2 } = Astro.props;
+const Heading = headingLevel === 3 ? 'h3' : 'h2';
+const NotesHeading = headingLevel === 3 ? 'h4' : 'h3';
+const hasScreens = !Array.isArray(before);
+const usesTabs = hasScreens || workflowTabs;
+const [beforeLabel, afterLabel] = workflowLabels ?? ['Before', 'After'];
+const views = [
+  { label: Array.isArray(before) ? beforeLabel : before.label ?? 'Before', workflowCaption: workflowLabels ? undefined : 'Previous workflow', content: before },
+  { label: Array.isArray(after) ? afterLabel : after.label ?? 'After', workflowCaption: workflowLabels ? undefined : 'Designed workflow', content: after },
+];
+---
+<section class:list={['design-comparison', `comparison-${tone}`, { 'comparison-with-screens': hasScreens, 'comparison-workflow-tabs': workflowTabs }]} id={id} data-case-section data-comparison data-comparison-scroll={scrollSteps && usesTabs ? true : undefined} aria-labelledby={`${id}-title`}>
+  <div class="comparison-stage">
+    <Heading class="comparison-title" id={`${id}-title`}>{title}</Heading>
+    {usesTabs && (
+      <div class="comparison-segments" role="group" aria-label={hasScreens ? 'Design version' : 'Workflow version'} data-comparison-control hidden>
+        {views.map(({ label }, index) => (
+          <button
+            type="button"
+            aria-pressed={String(index === 0)}
+            aria-controls={`${id}-frames ${id}-notes`}
+          >{label}</button>
+        ))}
+      </div>
+    )}
+    <div class="comparison-layout">
+      <div class="comparison-viewer">
+        <div class="comparison-frames" id={`${id}-frames`}>
+          {views.map(({ label, workflowCaption, content }, index) => (
+            <figure class="comparison-frame" data-comparison-frame data-comparison-label={label} data-active={index === 0}>
+              {Array.isArray(content) ? (
+                <>
+                  <figcaption class:list={{ 'comparison-fallback-caption': workflowTabs }}><strong>{label}</strong>{workflowCaption && <span>{workflowCaption}</span>}</figcaption>
+                  <ol aria-label={workflowCaption ?? label}>
+                    {content.map((step) => (
+                      <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 5v14m-5-5 5 5 5-5" />
+                        </svg>
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </>
+              ) : (
+                <>
+                  <figcaption class="comparison-fallback-caption">{label}</figcaption>
+                  <div class:list={['comparison-device', { 'comparison-device-framed': content.needsIphoneFrame }]}>
+                    <img class="comparison-screen" src={content.src} alt={content.alt} width={content.width} height={content.height} loading="lazy" decoding="async" />
+                    {content.needsIphoneFrame && (
+                      <img
+                        class="comparison-iphone-frame"
+                        src="/images/healder-flow/iphone-17-frame.png"
+                        width="450"
+                        height="920"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
+                  </div>
+                </>
+              )}
+            </figure>
+          ))}
+        </div>
+        {!usesTabs && (
+          <div class="comparison-control" data-comparison-control hidden>
+            <span aria-hidden="true">{beforeLabel}</span>
+            <input type="range" min="0" max="1" value="0" step="1" aria-label="Compare previous and designed workflows" aria-valuetext={beforeLabel} aria-controls={`${id}-frames`} />
+            <span aria-hidden="true">{afterLabel}</span>
+          </div>
+        )}
+      </div>
+
+      {hasScreens ? (
+        <div class="comparison-state-notes" id={`${id}-notes`}>
+          {views.map(({ label, content }, index) => !Array.isArray(content) && (
+            <div data-comparison-notes data-active={index === 0}>
+              <NotesHeading class="comparison-notes-title">{label}</NotesHeading>
+              <ul role="list">
+                {content.notes.map(({ title, body }) => (
+                  <li>
+                    <strong>{title}</strong>
+                    <p>{body.map((part) => typeof part === 'string' ? part : <strong>{part.emphasis}</strong>)}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <dl class="comparison-notes">
+          <div><dt>What changed</dt><dd>{decision}</dd></div>
+          <div><dt>Why it changed</dt><dd>{consideration}</dd></div>
+        </dl>
+      )}
+    </div>
+  </div>
+</section>
+
+<script>
+  for (const comparison of document.querySelectorAll<HTMLElement>('[data-comparison]')) {
+    const control = comparison.querySelector<HTMLElement>('[data-comparison-control]')!;
+    const range = control.querySelector<HTMLInputElement>('input');
+    const buttons = [...control.querySelectorAll('button')];
+    const frames = [...comparison.querySelectorAll<HTMLElement>('[data-comparison-frame]')];
+    const notes = [...comparison.querySelectorAll<HTMLElement>('[data-comparison-notes]')];
+    let selected: number | undefined;
+
+    function selectFrame(current: number) {
+      if (current === selected) return;
+      selected = current;
+      for (const group of [frames, notes]) {
+        for (const [index, panel] of group.entries()) {
+          const active = index === current;
+          panel.dataset.active = String(active);
+          panel.inert = !active;
+        }
+      }
+      for (const [index, button] of buttons.entries()) {
+        button.setAttribute('aria-pressed', String(index === current));
+      }
+      range?.setAttribute('aria-valuetext', frames[current].dataset.comparisonLabel!);
+    }
+
+    if (range) range.addEventListener('input', () => selectFrame(range.valueAsNumber));
+    comparison.setAttribute('data-comparison-ready', '');
+    selectFrame(range?.valueAsNumber ?? 0);
+    control.hidden = false;
+
+    const stage = comparison.querySelector<HTMLElement>('.comparison-stage');
+    if (!comparison.hasAttribute('data-comparison-scroll') || !stage) {
+      buttons.forEach((button, index) => button.addEventListener('click', () => selectFrame(index)));
+      continue;
+    }
+
+    const canPin = matchMedia('(min-width: 761px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)');
+    const header = document.querySelector('.site-header');
+    let topInset = 0;
+    let step = 0;
+    let scrollFrame = 0;
+    let scrollIndex: number | undefined;
+
+    const updateFrame = () => {
+      scrollFrame = 0;
+      if (!step) return;
+      const distance = topInset - comparison.getBoundingClientRect().top;
+      const index = Math.max(0, Math.min(buttons.length - 1, Math.floor(distance / step)));
+      // Keep a manual selection until the reader scrolls into another step.
+      if (index === scrollIndex) return;
+      scrollIndex = index;
+      selectFrame(index);
+    };
+
+    const measure = () => {
+      topInset = Math.ceil(header?.getBoundingClientRect().height ?? 0) + 12;
+      const fits = canPin.matches && stage.offsetHeight <= window.innerHeight - topInset - 20;
+      step = fits ? Math.round(Math.min(400, Math.max(220, window.innerHeight * .38))) : 0;
+      comparison.style.setProperty('--comparison-sticky-top', `${topInset}px`);
+      comparison.style.setProperty('--comparison-scroll-length', `${step * buttons.length}px`);
+      comparison.toggleAttribute('data-comparison-pinned', fits);
+      if (!scrollFrame) scrollFrame = requestAnimationFrame(updateFrame);
+    };
+
+    buttons.forEach((button, index) => button.addEventListener('click', () => selectFrame(index)));
+
+    window.addEventListener('scroll', () => {
+      if (step && !scrollFrame) scrollFrame = requestAnimationFrame(updateFrame);
+    }, { passive: true });
+    window.addEventListener('resize', measure);
+    canPin.addEventListener('change', measure);
+    const observer = new ResizeObserver(measure);
+    observer.observe(stage);
+    if (header) observer.observe(header);
+    measure();
+  }
+</script>
+
+<style>
+  .design-comparison {
+    --comparison-accent: #174871;
+    --comparison-wash: #edf5fa;
+    margin-block-start: clamp(65px, 8vw, 118px);
+    padding-block-start: clamp(22px, 3vw, 36px);
+    border-top: 1px solid var(--line);
+  }
+
+  .comparison-miiz {
+    --comparison-accent: #660032;
+    --comparison-wash: #f7eff3;
+  }
+
+  .comparison-easycart {
+    --comparison-accent: #075734;
+    --comparison-wash: #e9f3ee;
+  }
+
+  .comparison-title {
+    margin: 0 0 24px;
+    font-size: var(--type-section);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+    text-wrap: balance;
+  }
+
+  h3.comparison-title {
+    font-size: var(--type-subheading);
+  }
+
+  [data-comparison-pinned]::after {
+    content: '';
+    display: block;
+    block-size: var(--comparison-scroll-length);
+  }
+
+  [data-comparison-pinned] .comparison-stage {
+    position: sticky;
+    inset-block-start: var(--comparison-sticky-top);
+    background: var(--paper);
+  }
+
+  @media (min-width: 761px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+    [data-comparison-scroll] .comparison-device {
+      inline-size: min(100%, clamp(164px, calc((100svh - 300px) * 450 / 920), 238px));
+    }
+  }
+
+  .comparison-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
+    align-items: start;
+    gap: clamp(24px, 5vw, 60px);
+  }
+
+  .comparison-viewer {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+
+  .comparison-frames {
+    display: grid;
+  }
+
+  .comparison-frame {
+    margin: 0;
+    padding: clamp(18px, 3.5vw, 38px);
+    background: #f7f7f7;
+    border-radius: 13px 13px 0 0;
+  }
+
+  .comparison-workflow-tabs .comparison-frame {
+    border-radius: 13px;
+  }
+
+  .comparison-frame[data-active="true"]:last-child {
+    background: var(--comparison-wash);
+    color: var(--comparison-accent);
+  }
+
+  [data-comparison-ready] :is(.comparison-frame, [data-comparison-notes]) {
+    grid-area: 1 / 1;
+  }
+
+  [data-comparison-ready] [data-active="false"] {
+    visibility: hidden;
+  }
+
+  .comparison-frame figcaption {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-bottom: 16px;
+    font-size: var(--type-support);
+  }
+
+  .comparison-frame figcaption > strong {
+    font-size: var(--type-card);
+  }
+
+  .comparison-device {
+    position: relative;
+    inline-size: min(100%, clamp(180px, 27vw, 238px));
+    aspect-ratio: 450 / 920;
+    margin-inline: auto;
+  }
+
+  .comparison-screen,
+  .comparison-iphone-frame {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+  }
+
+  /* Align the 402 × 874 capture with the transparent aperture in the 450 × 920 frame. */
+  .comparison-device-framed .comparison-screen {
+    position: absolute;
+    inset-block-start: 2.5%;
+    inset-inline-start: 5.3333%;
+    inline-size: 89.3333%;
+    block-size: 95%;
+    border-radius: 14% / 6.44%;
+  }
+
+  .comparison-iphone-frame {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .comparison-frame ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .comparison-frame li {
+    display: grid;
+    justify-items: start;
+    gap: 5px;
+    font-size: var(--type-control);
+    font-weight: 600;
+    line-height: var(--leading-control);
+  }
+
+  .comparison-frame li + li {
+    margin-block-start: 5px;
+  }
+
+  .comparison-frame li > svg {
+    justify-self: center;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .comparison-frame li:first-child > svg {
+    display: none;
+  }
+
+  .comparison-frame li > span {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    border-radius: 6px;
+    background: #fff;
+  }
+
+  .comparison-control:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 2px clamp(12px, 3vw, 26px);
+    font-size: var(--type-support);
+    font-weight: 600;
+  }
+
+  .comparison-control input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    accent-color: var(--comparison-accent);
+    cursor: pointer;
+  }
+
+  .comparison-with-screens .comparison-layout {
+    grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+    align-items: center;
+    gap: clamp(24px, 5vw, 64px);
+  }
+
+  .comparison-with-screens .comparison-viewer {
+    border: 0;
+  }
+
+  .comparison-with-screens .comparison-frame {
+    padding: 0;
+    background: transparent;
+  }
+
+  .comparison-with-screens .comparison-frame[data-active="true"]:last-child {
+    background: transparent;
+    color: inherit;
+  }
+
+  .comparison-fallback-caption {
+    justify-content: center;
+    font-weight: 600;
+  }
+
+  [data-comparison-ready] .comparison-fallback-caption {
+    display: none;
+  }
+
+  .comparison-segments:not([hidden]) {
+    display: flex;
+    gap: 12px;
+    margin-block-end: clamp(20px, 3vw, 32px);
+    border-block-end: 1px solid var(--line);
+  }
+
+  .comparison-segments button {
+    min-inline-size: 76px;
+    min-block-size: 44px;
+    padding: 8px 12px;
+    margin-block-end: -1px;
+    border: 0;
+    border-block-end: 2px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: var(--type-control);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .comparison-segments button:hover {
+    color: var(--ink);
+  }
+
+  .comparison-segments button[aria-pressed="true"] {
+    border-block-end-color: var(--comparison-accent);
+    color: var(--ink);
+  }
+
+  .comparison-segments button:focus-visible {
+    outline: 2px solid var(--comparison-accent);
+    outline-offset: 2px;
+  }
+
+  .comparison-state-notes {
+    display: grid;
+    gap: 20px;
+  }
+
+  [data-comparison-ready] .comparison-notes-title {
+    display: none;
+  }
+
+  .comparison-state-notes ul {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .comparison-state-notes li + li {
+    padding-block-start: 16px;
+    border-block-start: 1px solid var(--line);
+  }
+
+  .comparison-state-notes li > strong {
+    font-size: var(--type-card);
+    font-weight: 600;
+  }
+
+  .comparison-state-notes p strong {
+    font-weight: 700;
+  }
+
+  .comparison-state-notes p {
+    margin: 4px 0 0;
+    font-size: var(--type-body);
+  }
+
+  .comparison-notes {
+    display: grid;
+    margin: 0;
+    gap: 20px;
+  }
+
+  .comparison-notes > div + div {
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  .comparison-notes dt {
+    margin-bottom: 5px;
+    font-size: var(--type-card);
+    font-weight: 700;
+  }
+
+  .comparison-notes dd {
+    margin: 0;
+    max-width: 50ch;
+    font-size: var(--type-body);
+  }
+
+  @media (max-width: 740px) {
+    .comparison-layout,
+    .comparison-with-screens .comparison-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

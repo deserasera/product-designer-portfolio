@@ -1,0 +1,57 @@
+---
+const features = [
+  {
+    title: 'See everything in one place',
+    description: 'Product photos make it easy to recognise what you have, while the brand and product name are still visible.',
+    image: 'inventory-cards.webp',
+    height: 196,
+    alt: 'Two inventory cards showing Laneige Lip Sleeping Mask and Kiehl’s Dark Spot Serum with photos and names.',
+  },
+  {
+    title: 'Find what needs attention',
+    description: 'Use the filters to see all products, products nearing their use-by date, or products that are not in use.',
+    image: 'expiring-filter.webp',
+    height: 268,
+    alt: 'Expiring soon is selected, with a single product card marked 144 days left.',
+  },
+  {
+    title: 'Know how much time is left',
+    description: 'See when a product was opened, how long it can be used after opening, and its use-by date.',
+    image: 'use-by-details.webp',
+    height: 211,
+    alt: 'A progress bar showing 73 days remaining, above cards for the opened date, period after opening, and expiration date.',
+  },
+  {
+    title: 'Keep your list up to date',
+    description: 'Search, add, edit, or set a reminder as your skincare collection changes.',
+    image: 'edit-usage.webp',
+    height: 211,
+    alt: 'The Usage section of Edit Product with controls for Opened, Date Opened, and Currently in Use.',
+  },
+];
+---
+
+<section class="case-section glacie-features" id="glacie-features" data-case-section aria-labelledby="glacie-features-title">
+  <h2 id="glacie-features-title">Key features</h2>
+
+  <ol class="feature-grid" role="list">
+    {features.map(({ title, description, image, height, alt }, index) => (
+      <li class="feature-example">
+        <span class="feature-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <div class="feature-copy">
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </div>
+        <img
+          class="feature-screen"
+          src={`/images/glacie-features/${image}`}
+          width="386"
+          height={height}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+        />
+      </li>
+    ))}
+  </ol>
+</section>

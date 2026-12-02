@@ -1,0 +1,248 @@
+---
+import Base from '../../layouts/Base.astro';
+import DesignComparison from '../../components/DesignComparison.astro';
+import CaseDetails from '../../components/CaseDetails.astro';
+import CaseNavigation from '../../components/CaseNavigation.astro';
+import PortfolioFooter from '../../components/PortfolioFooter.astro';
+import ProjectHeading from '../../components/ProjectHeading.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import MiizFlowDiagram from '../../components/MiizFlowDiagram.astro';
+import MiizUserFlow from '../../components/MiizUserFlow.astro';
+import '../../styles/global.css';
+import '../../styles/miiz-ui.css';
+import '../../styles/case-intro.css';
+---
+<Base title="MiiZ — Eldia Desera">
+  <SiteHeader />
+  <main class="case wrap case-with-index" id="main">
+    <section class="simple-case miiz-case">
+      <ProjectHeading title="MiiZ" />
+      <p class="case-subtitle">An iOS app for reviewing store displays remotely and guiding staff on what to change.</p>
+      <div class="miiz-hero-layout case-hero-layout">
+        <img class="case-hero miiz-hero" src="/images/miiz-hero.png" alt="MiiZ visual-merchandising workspace inside a retail store" />
+        <CaseDetails role="Product Designer" status="TestFlight Prototype" platform="iOS app" year="2026" />
+      </div>
+      <CaseNavigation links={[
+        ['Overview', 'miiz-overview'],
+        ['My contribution', 'miiz-contribution'],
+        ['Research', 'miiz-research'],
+        ['Design decisions', 'miiz-design-decisions'],
+        ['Visual direction', 'miiz-visual-direction'],
+        ['User flow', 'miiz-journey'],
+        ['In-store trial', 'miiz-trial'],
+        ['Outcome', 'miiz-outcome'],
+        ['Reflection', 'miiz-reflection'],
+      ]} />
+      <section id="miiz-overview" data-case-section aria-labelledby="miiz-context-title">
+        <div class="case-overview miiz-intro">
+          <h2 id="miiz-context-title">Project overview</h2>
+          <div>
+            <p>Visual merchandisers set up displays, and store staff maintain them between visits. Across several businesses, <strong>staff shared photo updates in group chats</strong>. As messages accumulated, it could take more back-and-forth to find the reference or the latest feedback.</p>
+            <p>We built MiiZ to <strong>keep the reference, photo updates, and feedback together for each display</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="miiz-contribution-intro" id="miiz-contribution" data-case-section aria-labelledby="miiz-contribution-title">
+        <h2 id="miiz-contribution-title">My contribution</h2>
+        <dl>
+          <div><dt>Interviews</dt><dd>We did the research as a team. I conducted many of the interviews.</dd></div>
+          <div><dt>Review workflow</dt><dd>I helped define how visual merchandisers and retail staff share photos and feedback.</dd></div>
+          <div><dt>iOS interface</dt><dd>I designed the interface around that workflow and refined the screens with my design partner.</dd></div>
+        </dl>
+      </section>
+
+      <section id="miiz-research" data-case-section aria-labelledby="miiz-research-title">
+        <div class="case-overview miiz-story-row">
+          <div class="case-intro-copy">
+            <h2 id="miiz-research-title">Research</h2>
+            <p>As a team, we did desk research, visited stores, and interviewed visual merchandisers and business owners. We wanted to understand how teams documented displays and shared updates between visits.</p>
+          </div>
+          <video class="miiz-story-video" controls muted playsinline loop preload="metadata" width="1280" height="720" aria-label="Store visits and interviews" src="/videos/miiz/research.mp4"></video>
+        </div>
+        <section class="miiz-findings miiz-intro" id="miiz-findings" aria-labelledby="miiz-findings-title">
+          <h3 id="miiz-findings-title">Research findings</h3>
+          <div class="miiz-finding-list">
+            <article>
+              <h4>Updates were spread across group chats</h4>
+              <p>As threads grew, finding an earlier reference or instruction could take more back-and-forth.</p>
+            </article>
+            <article>
+              <h4>Photo updates were already part of the routine</h4>
+              <p>Staff already took photos after displays were set up. That gave us a familiar action to build around.</p>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section id="miiz-design-decisions" data-case-section aria-labelledby="miiz-design-title">
+        <div class="case-overview miiz-story-row">
+          <div class="case-intro-copy">
+            <h2 id="miiz-design-title">Design decisions</h2>
+            <p>We kept the photo update that staff already knew. We gave each display its own reference and review, so the visual merchandiser could point to a specific change and staff could see what to fix.</p>
+          </div>
+          <video class="miiz-story-video" controls muted playsinline loop preload="metadata" width="1280" height="720" aria-label="Turning research findings into ideas" src="/videos/miiz/design-synthesis.mp4"></video>
+        </div>
+
+        <DesignComparison
+          id="miiz-decisions"
+          tone="miiz"
+          title="Display review workflow"
+          headingLevel={3}
+          workflowTabs
+          scrollSteps
+          workflowLabels={['Existing workflow', 'With MiiZ']}
+          before={["Share display photos in group chats", "Look for the reference and feedback", "Send another update after making changes"]}
+          after={["Open the display’s reference photo", "Review a submission and mark what to change", "Resubmit a photo of the updated display"]}
+          decision="I designed the review around each display so its reference photo, submission, and feedback stay connected."
+          consideration="A visual merchandiser needs to point out what to fix. Retail staff need to know which display to update and what to change before sending a new photo."
+        />
+
+        <DesignComparison
+          id="miiz-review-iteration"
+          tone="miiz"
+          title="How the display list evolved"
+          headingLevel={3}
+          scrollSteps
+          before={{
+            label: 'Mid-fi',
+            src: '/images/miiz-iterations/store-page-mid-fi.png',
+            alt: 'Seminyak Store mid-fi with In Review, Pending, and Approved on individual display rows.',
+            width: 402,
+            height: 874,
+            needsIphoneFrame: true,
+            notes: [
+              {
+                title: 'A list of displays and their statuses',
+                body: ['The store screen listed each display with its current status. Reviewers could scan the list to see what was pending, in review, or approved.'],
+              },
+            ],
+          }}
+          after={{
+            label: 'Hi-fi',
+            src: '/images/miiz-flow/review-ready.png',
+            alt: 'Display Photos shows nine photos reviewed, six approved, three changes requested, and a Submit 9 Reviews button.',
+            width: 1608,
+            height: 3496,
+            needsIphoneFrame: true,
+            notes: [
+              {
+                title: 'Open a display from the list',
+                body: ['Each row in Display Photos opens the corresponding display, so the visual merchandiser can go straight to the photo they need to review.'],
+              },
+              {
+                title: 'Check the summary and send the reviews',
+                body: ['Once the reviews are ready, the list shows the outcome for the full set. In this example, six displays are approved and three need changes. “Submit 9 Reviews” sends those review decisions to store staff.'],
+              },
+            ],
+          }}
+        />
+
+      </section>
+
+      <section class="simple-section miiz-ui" id="miiz-visual-direction" data-case-section aria-labelledby="miiz-ui-title">
+        <h2 id="miiz-ui-title">Visual direction</h2>
+        <div class="miiz-ui-boards">
+          <a href="/images/miiz-ui/typography.svg" target="_blank" rel="noopener" aria-label="View MiiZ typography at full size"><img src="/images/miiz-ui/typography.svg" width="595" height="428" loading="lazy" decoding="async" alt="Typography: Montserrat for display text and Fustat for the rest of the interface, chosen for readability and a neutral look suited to fashion. Display 34px; heading 22px; body 17px; secondary 15px; caption 13px." /></a>
+          <a href="/images/miiz-ui/color-palette.svg" target="_blank" rel="noopener" aria-label="View MiiZ color palette at full size"><img src="/images/miiz-ui/color-palette.svg" width="504" height="428" loading="lazy" decoding="async" alt="Color palette: white #FFFFFF and black #000000 keep the focus on display photos. Burgundy #660032 highlights buttons and key information, adding a touch of fashion to the interface." /></a>
+        </div>
+      </section>
+
+      <section id="miiz-journey" data-case-section aria-labelledby="miiz-review-title">
+        <div class="case-overview miiz-story-row" id="miiz-review-screens">
+          <div class="case-intro-copy">
+            <h2 id="miiz-review-title">User flow</h2>
+            <p>Store staff follow a reference photo and submit an update. The visual merchandiser reviews it and marks the part of the display that needs a change.</p>
+          </div>
+          <video class="miiz-story-video" controls muted playsinline loop preload="metadata" width="1280" height="720" aria-label="MiiZ product walkthrough" src="/videos/miiz/app-workflow.mp4"></video>
+        </div>
+        <MiizFlowDiagram />
+        <MiizUserFlow />
+      </section>
+
+      <section class="case-overview miiz-story-row" id="miiz-trial" data-case-section aria-labelledby="miiz-trial-title">
+        <div class="case-intro-copy">
+          <h2 id="miiz-trial-title">In-store trial</h2>
+          <p>Once we had a build, we took it into a store and tried the workflow with real displays to see how it could fit into day-to-day maintenance.</p>
+        </div>
+        <video class="miiz-story-video" controls muted playsinline loop preload="metadata" width="1280" height="720" aria-label="Trying the MiiZ workflow in a store" src="/videos/miiz/in-store-trial.mp4"></video>
+      </section>
+
+      <section class="simple-section miiz-outcome" id="miiz-outcome" data-case-section aria-labelledby="miiz-outcome-title">
+        <h2 id="miiz-outcome-title">Project outcome</h2>
+        <p>Our team built MiiZ in one month and released it to <strong>TestFlight</strong> for testing.</p>
+        <p>We presented MiiZ at a public exhibition at the Apple Developer Academy office. The event welcomed <strong>500+ local and international guests</strong>. I was in charge of the booth decoration, while the rest of the exhibition work was shared across the team. Our team also gave a short pitch to introduce the app.</p>
+        <div class="miiz-exhibition-gallery">
+          <figure><img src="/images/miiz-exhibition/booth.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="MiiZ exhibition booth with clothing displays, mannequins and demo laptops" /><figcaption>The booth decoration I was in charge of.</figcaption></figure>
+          <figure><img src="/images/miiz-exhibition/visitors.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Visitors gathered around the MiiZ booth during the public exhibition" /><figcaption>Visitors at the MiiZ booth.</figcaption></figure>
+          <figure><img src="/images/miiz-exhibition/presentation.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="MiiZ team in front of the presentation screens and audience" /><figcaption>The team introducing MiiZ to the audience.</figcaption></figure>
+        </div>
+      </section>
+      <section class="simple-section" id="miiz-reflection" data-case-section aria-labelledby="miiz-reflection-title">
+        <h2 id="miiz-reflection-title">Reflection and next steps</h2>
+        <p>The main design challenge was <strong>defining the flow for two users</strong> when there was no closely comparable product to follow. With more time, I would <strong>test the role handoffs, the review flow, and how clearly users understand the AI feedback</strong>.</p>
+      </section>
+    </section>
+  </main>
+  <PortfolioFooter />
+</Base>
+
+<script>
+  const videos = [...document.querySelectorAll<HTMLVideoElement>('video.miiz-story-video')];
+  const visibleRatios = new Map<Element, number>();
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const playbackThreshold = 0.5;
+  let activeVideo: HTMLVideoElement | undefined;
+
+  function autoplayActiveVideo() {
+    if (!activeVideo || reducedMotion.matches) return;
+    activeVideo.muted = true;
+    void activeVideo.play().catch(() => {
+      // Native controls remain available if the browser blocks autoplay.
+    });
+  }
+
+  function updatePlayback() {
+    let nextVideo: HTMLVideoElement | undefined;
+    let bestRatio = 0;
+
+    if (!document.hidden) {
+      for (const video of videos) {
+        const ratio = visibleRatios.get(video) ?? 0;
+        if (ratio >= playbackThreshold && (ratio > bestRatio || (ratio === bestRatio && video === activeVideo))) {
+          nextVideo = video;
+          bestRatio = ratio;
+        }
+      }
+    }
+
+    if (nextVideo === activeVideo) return;
+    activeVideo?.pause();
+    activeVideo = nextVideo;
+    autoplayActiveVideo();
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) visibleRatios.set(entry.target, entry.intersectionRatio);
+    updatePlayback();
+  }, { threshold: [0, playbackThreshold, 0.75, 1] });
+
+  for (const video of videos) {
+    observer.observe(video);
+    video.addEventListener('play', () => {
+      if (video.paused || video === activeVideo) return;
+      if (document.hidden) {
+        video.pause();
+        return;
+      }
+      activeVideo?.pause();
+      activeVideo = video;
+    });
+  }
+
+  document.addEventListener('visibilitychange', updatePlayback);
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) activeVideo?.pause();
+    else autoplayActiveVideo();
+  });
+</script>

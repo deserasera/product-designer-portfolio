@@ -1,0 +1,24 @@
+---
+import ContactActions from './ContactActions.astro';
+import '../styles/portfolio-footer.css';
+---
+<section class="portfolio-footer" id="contact" aria-labelledby="contact-heading">
+  <div class="footer-main">
+    <div class="footer-message">
+      <h2 id="contact-heading">Get in touch</h2>
+      <p>For product design roles and collaborations.</p>
+    </div>
+    <ContactActions />
+  </div>
+  <small>© 2026 Eldia Desera</small>
+</section>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const contact = document.querySelector<HTMLElement>('.portfolio-footer');
+  if (header && contact) {
+    const syncHeaderHeight = () => contact.style.setProperty('--contact-header-height', `${header.getBoundingClientRect().height}px`);
+    syncHeaderHeight();
+    new ResizeObserver(syncHeaderHeight).observe(header);
+  }
+</script>

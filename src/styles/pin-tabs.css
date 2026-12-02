@@ -1,0 +1,15 @@
+[data-scroll-tabs-stage] {
+  display: flow-root;
+}
+
+[data-scroll-tabs-pinned]::after {
+  content: '';
+  display: block;
+  block-size: var(--scroll-tabs-length);
+}
+
+[data-scroll-tabs-pinned] > [data-scroll-tabs-stage] {
+  position: sticky;
+  inset-block-start: var(--scroll-tabs-top);
+  background: var(--paper, white);
+}

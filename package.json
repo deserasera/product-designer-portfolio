@@ -1,0 +1,19 @@
+{
+  "name": "eldia-product-design-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "start:local": "node scripts/local-preview.mjs",
+    "stop:local": "node scripts/local-preview.mjs stop",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "astro": "5.18.2"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

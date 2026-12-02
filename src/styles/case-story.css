@@ -1,0 +1,100 @@
+.case-story-section {
+  margin-block-start: clamp(48px, 7vw, 96px);
+}
+
+.case-story-section > h2,
+.case-story-split > h2 {
+  margin: 0;
+  font-size: var(--type-section);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  text-wrap: balance;
+}
+
+.case-story-split {
+  display: grid;
+  grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+  align-items: start;
+  gap: 16px clamp(24px, 5vw, 60px);
+}
+
+.case-story-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px clamp(20px, 3vw, 36px);
+  margin: 0;
+}
+
+.case-story-points dt {
+  font-weight: 700;
+}
+
+.case-story-points dd,
+.case-story-split p {
+  margin: 6px 0 0;
+}
+
+.case-story-split p {
+  max-inline-size: 56ch;
+}
+
+.case-story-rule {
+  padding-block-start: clamp(22px, 3vw, 36px);
+  border-block-start: 1px solid var(--line);
+}
+
+.case-story-decisions {
+  margin-block-start: 24px;
+}
+
+.case-story-decision {
+  display: grid;
+  grid-template-columns: minmax(0, .68fr) minmax(0, 1.32fr);
+  align-items: center;
+  gap: clamp(16px, 4vw, 48px);
+  padding-block: clamp(20px, 4vw, 40px);
+  border-block-start: 1px solid var(--line);
+}
+
+.case-story-decision h3 {
+  margin: 0;
+  font-size: var(--type-subheading);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+}
+
+.case-story-decision p {
+  margin: 8px 0 0;
+  max-inline-size: 42ch;
+}
+
+.case-story-decision > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.case-story-source {
+  display: inline-block;
+  margin-block-start: 12px;
+  color: var(--case-story-accent);
+  font-size: var(--type-support);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .case-story-split,
+  .case-story-decision {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .case-story-points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
