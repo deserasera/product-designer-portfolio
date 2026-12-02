@@ -91,11 +91,11 @@ const previews = {
 const payload = JSON.stringify({ previews, actions: miizPreviewActions, loading: miizPreviewLoading }).replace(/</g, '\\u003c');
 ---
 <section id="miiz-user-flow" class="miiz-flow" aria-labelledby="miiz-flow-title" data-miiz-diagram>
+  <div class="mf-intro diagram-heading">
+    <h3 id="miiz-flow-title">Interactive walkthrough</h3>
+  </div>
   <div data-scroll-tabs>
     <div data-scroll-tabs-stage>
-      <div class="mf-intro diagram-heading">
-        <h3 id="miiz-flow-title">Interactive walkthrough</h3>
-      </div>
       <div class="mf-stages diagram-tabs" role="tablist" aria-label="Display review stages">
         {stages.map((stage, index) => (
           <button
@@ -547,15 +547,15 @@ const payload = JSON.stringify({ previews, actions: miizPreviewActions, loading:
 
   @media (min-width: 761px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
     .diagram {
-      min-block-size: min(782px, calc(100dvh - 310px));
+      min-block-size: min(782px, calc(100dvh - 286px));
     }
 
     .diagram-phone {
-      --preview-offset: 408px;
+      --preview-offset: 384px;
     }
 
     .diagram-track {
-      max-block-size: calc(100dvh - 338px);
+      max-block-size: calc(100dvh - 314px);
       overflow-y: auto;
       padding: 4px;
     }

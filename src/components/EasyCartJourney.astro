@@ -29,62 +29,64 @@ const stages = [
   },
 ];
 ---
-<section class="ec-journey case-story-section" id="easycart-flow-section" data-case-section data-ec-journey data-scroll-tabs aria-labelledby="easycart-flow-title">
-  <div data-scroll-tabs-stage>
-    <div class="ec-flow-intro">
-      <h2 id="easycart-flow-title">User flow</h2>
-      <p>Follow a shopping trip from the pairing screen to the assigned cashier.</p>
-    </div>
-    <div class="ec-stages" role="tablist" aria-label="Shopping journey stages">
-      {stages.map((stage, index) => (
-        <button id={`easycart-tab-${index}`} type="button" role="tab" aria-selected={String(index === 0)} tabindex={index === 0 ? 0 : -1} aria-controls="easycart-stage">
-          <span aria-hidden="true">{index + 1}</span>{stage.title}
-        </button>
-      ))}
-    </div>
-    <div id="easycart-stage" class="ec-body" role="tabpanel" aria-labelledby="easycart-tab-0">
-      <div class="ec-track">
-        {stages.map((stage, index) => {
-          const List = stage.optionalFeatures ? 'ul' : 'ol';
-          return (
-            <List class:list={['ec-steps', { 'ec-steps--optional': stage.optionalFeatures }]} data-ec-stage-steps hidden={index !== 0} aria-label={stage.title}>
-              {stage.steps.map(([id, label], stepIndex) => (
-                <li>
-                  {stage.optionalFeatures && stepIndex === 1 && <p class="ec-option-label">Optional while shopping</p>}
-                  <button type="button" data-ec-step={id} aria-controls="easycart-screen" aria-current={id === 'pairing' ? 'step' : undefined}>
-                    {!stage.optionalFeatures && <span class="ec-step-number" aria-hidden="true"></span>}
-                    <span class="ec-step-label">{label}</span>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-                  </button>
-                </li>
-              ))}
-            </List>
-          );
-        })}
-        <div class="ec-story" aria-live="polite" aria-atomic="true">
-          <h3 class="ec-visually-hidden" data-ec-title tabindex="-1">Start at the pairing screen.</h3>
-          <p data-ec-note hidden></p>
-        </div>
+<section class="ec-journey case-story-section" id="easycart-flow-section" data-case-section data-ec-journey aria-labelledby="easycart-flow-title">
+  <div class="ec-flow-intro">
+    <h2 id="easycart-flow-title">User flow</h2>
+    <p>Follow a shopping trip from the pairing screen to the assigned cashier.</p>
+  </div>
+  <div data-scroll-tabs>
+    <div data-scroll-tabs-stage>
+      <div class="ec-stages" role="tablist" aria-label="Shopping journey stages">
+        {stages.map((stage, index) => (
+          <button id={`easycart-tab-${index}`} type="button" role="tab" aria-selected={String(index === 0)} tabindex={index === 0 ? 0 : -1} aria-controls="easycart-stage">
+            <span aria-hidden="true">{index + 1}</span>{stage.title}
+          </button>
+        ))}
       </div>
-      <div class="ec-preview">
-        <div class="ec-device">
-          <div id="easycart-screen" class="ec-screen" data-ec-screen>
-            <div class="ec-render" data-ec-render role="img" aria-label="Easy Cart pairing screen" style="background-image:url('/images/easycart-flow/pairing.png')"></div>
-            <div class="ec-map-overlay" data-ec-map-overlay aria-hidden="true" hidden>
-              <div class="ec-map-neutral-pill"></div>
-              <div class="ec-map-neutral-aisles"></div>
-              <div class="ec-map-selection" data-ec-map-selection></div>
-            </div>
-            <div class="ec-guest-mask" data-ec-guest-mask hidden></div>
-            <div class="ec-hotspots" data-ec-hotspots></div>
-            <div class="ec-loading" data-ec-loading hidden>Preparing your cart…</div>
-            <div class="ec-remove" data-ec-remove hidden><img src="/images/easycart-flow/remove.png" alt="Scan the product again to confirm its removal, or cancel" width="520" height="650" /></div>
-            <div class="ec-review" data-ec-review role="region" aria-label="Cart review" tabindex="0" hidden><h4>Review Your Cart</h4><div class="ec-review-body"><ul data-ec-items></ul><div class="ec-summary"><strong>Order Summary · Cart #67</strong><dl data-ec-totals></dl><button type="button" data-ec-cashier>Proceed to Cashier</button></div></div></div>
+      <div id="easycart-stage" class="ec-body" role="tabpanel" aria-labelledby="easycart-tab-0">
+        <div class="ec-track">
+          {stages.map((stage, index) => {
+            const List = stage.optionalFeatures ? 'ul' : 'ol';
+            return (
+              <List class:list={['ec-steps', { 'ec-steps--optional': stage.optionalFeatures }]} data-ec-stage-steps hidden={index !== 0} aria-label={stage.title}>
+                {stage.steps.map(([id, label], stepIndex) => (
+                  <li>
+                    {stage.optionalFeatures && stepIndex === 1 && <p class="ec-option-label">Optional while shopping</p>}
+                    <button type="button" data-ec-step={id} aria-controls="easycart-screen" aria-current={id === 'pairing' ? 'step' : undefined}>
+                      {!stage.optionalFeatures && <span class="ec-step-number" aria-hidden="true"></span>}
+                      <span class="ec-step-label">{label}</span>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                    </button>
+                  </li>
+                ))}
+              </List>
+            );
+          })}
+          <div class="ec-story" aria-live="polite" aria-atomic="true">
+            <h3 class="ec-visually-hidden" data-ec-title tabindex="-1">Start at the pairing screen.</h3>
+            <p data-ec-note hidden></p>
           </div>
-          <img class="ec-device-frame" src="/images/easycart-flow/ipad-pro-m4-frame.png" alt="" width="1320" height="940" loading="lazy" />
         </div>
-        <p class="ec-preview-note" data-ec-map-note hidden>Select a category, aisle, or number to highlight its location.</p>
-        <div class="ec-actions" data-ec-actions aria-label="Actions in this screen"></div>
+        <div class="ec-preview">
+          <div class="ec-device">
+            <div id="easycart-screen" class="ec-screen" data-ec-screen>
+              <div class="ec-render" data-ec-render role="img" aria-label="Easy Cart pairing screen" style="background-image:url('/images/easycart-flow/pairing.png')"></div>
+              <div class="ec-map-overlay" data-ec-map-overlay aria-hidden="true" hidden>
+                <div class="ec-map-neutral-pill"></div>
+                <div class="ec-map-neutral-aisles"></div>
+                <div class="ec-map-selection" data-ec-map-selection></div>
+              </div>
+              <div class="ec-guest-mask" data-ec-guest-mask hidden></div>
+              <div class="ec-hotspots" data-ec-hotspots></div>
+              <div class="ec-loading" data-ec-loading hidden>Preparing your cart…</div>
+              <div class="ec-remove" data-ec-remove hidden><img src="/images/easycart-flow/remove.png" alt="Scan the product again to confirm its removal, or cancel" width="520" height="650" /></div>
+              <div class="ec-review" data-ec-review role="region" aria-label="Cart review" tabindex="0" hidden><h4>Review Your Cart</h4><div class="ec-review-body"><ul data-ec-items></ul><div class="ec-summary"><strong>Order Summary · Cart #67</strong><dl data-ec-totals></dl><button type="button" data-ec-cashier>Proceed to Cashier</button></div></div></div>
+            </div>
+            <img class="ec-device-frame" src="/images/easycart-flow/ipad-pro-m4-frame.png" alt="" width="1320" height="940" loading="lazy" />
+          </div>
+          <p class="ec-preview-note" data-ec-map-note hidden>Select a category, aisle, or number to highlight its location.</p>
+          <div class="ec-actions" data-ec-actions aria-label="Actions in this screen"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -435,6 +437,6 @@ const stages = [
     });
     get('[data-ec-cashier]').addEventListener('click',()=>run('cashier'));
     render();
-    pinTabs(root, tabs.length, showStage);
+    pinTabs(get('[data-scroll-tabs]'), tabs.length, showStage);
   }
 </script>

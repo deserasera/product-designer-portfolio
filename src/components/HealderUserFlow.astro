@@ -26,12 +26,12 @@ const phoneControls = [
 const initial = steps[0];
 ---
 <section class="healder-flow" id="healder-user-flow" data-case-section data-healder-flow aria-labelledby="healder-flow-title">
+  <div class="healder-flow-intro">
+    <h2 id="healder-flow-title">User flow</h2>
+    <p>Tap the highlighted controls on the phone, or select a step to follow the reminder from setup to completion.</p>
+  </div>
   <div data-scroll-tabs>
     <div data-scroll-tabs-stage>
-      <div class="healder-flow-intro">
-        <h2 id="healder-flow-title">User flow</h2>
-        <p>Tap the highlighted controls on the phone, or select a step to follow the reminder from setup to completion.</p>
-      </div>
       <nav class="healder-phase-nav" aria-label="Reminder journey">
         {phases.map((phase, index) => <button type="button" data-phase={index} aria-controls="healder-flow-panel" aria-current={index === 0 ? 'step' : undefined}>
           <span class="healder-phase-number">{index + 1}</span>
