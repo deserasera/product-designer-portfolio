@@ -1,13 +1,20 @@
 ---
-interface Screenshot {
-  label?: string;
+interface ScreenImage {
   src: string;
   alt: string;
   width: number;
   height: number;
   needsIphoneFrame?: boolean;
+  caption?: string;
+}
+
+interface Screenshot extends ScreenImage {
+  label?: string;
+  followUp?: ScreenImage;
   notes: Array<{ title: string; body: Array<string | { emphasis: string }> }>;
 }
+
+type WorkflowStep = string | { role: string; action: string };
 
 type Props = {
   id: string;
@@ -18,13 +25,14 @@ type Props = {
   headingLevel?: 2 | 3;
 } & (
   | { before: Screenshot; after: Screenshot; decision?: never; consideration?: never; workflowLabels?: never }
-  | { before: string[]; after: string[]; decision: string; consideration: string; workflowLabels?: [string, string] }
+  | { before: WorkflowStep[]; after: WorkflowStep[]; decision?: string; consideration?: string; workflowLabels?: [string, string] }
 );
 
 const { id, title, before, after, decision, consideration, tone, scrollSteps, workflowTabs, workflowLabels, headingLevel = 2 } = Astro.props;
 const Heading = headingLevel === 3 ? 'h3' : 'h2';
 const NotesHeading = headingLevel === 3 ? 'h4' : 'h3';
 const hasScreens = !Array.isArray(before);
+const hasWorkflowNotes = Boolean(decision || consideration);
 const usesTabs = hasScreens || workflowTabs;
 const [beforeLabel, afterLabel] = workflowLabels ?? ['Before', 'After'];
 const views = [
@@ -41,12 +49,12 @@ const views = [
           <button
             type="button"
             aria-pressed={String(index === 0)}
-            aria-controls={`${id}-frames ${id}-notes`}
+            aria-controls={hasScreens ? `${id}-frames ${id}-notes` : `${id}-frames`}
           >{label}</button>
         ))}
       </div>
     )}
-    <div class="comparison-layout">
+    <div class:list={['comparison-layout', { 'comparison-layout-full': !hasScreens && !hasWorkflowNotes }]}>
       <div class="comparison-viewer">
         <div class="comparison-frames" id={`${id}-frames`}>
           {views.map(({ label, workflowCaption, content }, index) => (
@@ -60,7 +68,11 @@ const views = [
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                           <path d="M12 5v14m-5-5 5 5 5-5" />
                         </svg>
-                        <span>{step}</span>
+                        {typeof step === 'string' ? (
+                          <span>{step}</span>
+                        ) : (
+                          <span class="comparison-role-step"><strong>{step.role}</strong><span>{step.action}</span></span>
+                        )}
                       </li>
                     ))}
                   </ol>
@@ -68,19 +80,26 @@ const views = [
               ) : (
                 <>
                   <figcaption class="comparison-fallback-caption">{label}</figcaption>
-                  <div class:list={['comparison-device', { 'comparison-device-framed': content.needsIphoneFrame }]}>
-                    <img class="comparison-screen" src={content.src} alt={content.alt} width={content.width} height={content.height} loading="lazy" decoding="async" />
-                    {content.needsIphoneFrame && (
-                      <img
-                        class="comparison-iphone-frame"
-                        src="/images/healder-flow/iphone-17-frame.png"
-                        width="450"
-                        height="920"
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    )}
+                  <div class:list={['comparison-captures', { 'comparison-captures-paired': content.followUp }]}>
+                    {(content.followUp ? [content, content.followUp] : [content]).map((capture) => (
+                      <div>
+                        <div class:list={['comparison-device', { 'comparison-device-framed': capture.needsIphoneFrame }]}>
+                          <img class="comparison-screen" src={capture.src} alt={capture.alt} width={capture.width} height={capture.height} loading="lazy" decoding="async" />
+                          {capture.needsIphoneFrame && (
+                            <img
+                              class="comparison-iphone-frame"
+                              src="/images/healder-flow/iphone-17-frame.png"
+                              width="450"
+                              height="920"
+                              alt=""
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          )}
+                        </div>
+                        {capture.caption && <p class="comparison-capture-caption">{capture.caption}</p>}
+                      </div>
+                    ))}
                   </div>
                 </>
               )}
@@ -112,10 +131,10 @@ const views = [
             </div>
           ))}
         </div>
-      ) : (
+      ) : hasWorkflowNotes && (
         <dl class="comparison-notes">
-          <div><dt>What changed</dt><dd>{decision}</dd></div>
-          <div><dt>Why it changed</dt><dd>{consideration}</dd></div>
+          {decision && <div><dt>What changed</dt><dd>{decision}</dd></div>}
+          {consideration && <div><dt>Why it changed</dt><dd>{consideration}</dd></div>}
         </dl>
       )}
     </div>
@@ -212,6 +231,8 @@ const views = [
   .comparison-miiz {
     --comparison-accent: #660032;
     --comparison-wash: #f7eff3;
+    padding-block-start: 0;
+    border-block-start: 0;
   }
 
   .comparison-easycart {
@@ -254,6 +275,10 @@ const views = [
     grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
     align-items: start;
     gap: clamp(24px, 5vw, 60px);
+  }
+
+  .comparison-layout-full {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .comparison-viewer {
@@ -301,6 +326,20 @@ const views = [
 
   .comparison-frame figcaption > strong {
     font-size: var(--type-card);
+  }
+
+  .comparison-captures-paired {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(8px, 1.5vw, 18px);
+  }
+
+  .comparison-capture-caption {
+    margin: 8px 0 0;
+    font-size: var(--type-support);
+    font-weight: 600;
+    line-height: var(--leading-control);
+    text-align: center;
   }
 
   .comparison-device {
@@ -371,6 +410,17 @@ const views = [
     border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
     border-radius: 6px;
     background: #fff;
+  }
+
+  .comparison-frame li > .comparison-role-step {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: 4px 12px;
+    font-weight: 400;
+  }
+
+  .comparison-role-step strong {
+    font-weight: 600;
   }
 
   .comparison-control:not([hidden]) {
@@ -519,6 +569,12 @@ const views = [
   @media (max-width: 740px) {
     .comparison-layout,
     .comparison-with-screens .comparison-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .comparison-frame li > .comparison-role-step {
       grid-template-columns: minmax(0, 1fr);
     }
   }

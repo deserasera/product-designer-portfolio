@@ -14,7 +14,7 @@ const payload = JSON.stringify({ phases, steps, screens, stories, actionLabels, 
     <a class="mf-start" href="#miiz-flow-map" data-start-flow>Explore the flow <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
   </div>
   <nav class="mf-stages" aria-label="Journey stages">
-    {phases.map((phase, i) => <button type="button" data-phase={i} aria-controls="miiz-flow-map" aria-current={i === 0 ? 'step' : undefined}><span class="mf-stage-number">{i + 1}</span><span><small>{phase.role === 'VM' ? 'Visual merchandiser' : 'Retail staff'} · {phase.person}</small><strong>{phase.title}</strong></span></button>)}
+    {phases.map((phase, i) => <button type="button" data-phase={i} aria-controls="miiz-flow-map" aria-current={i === 0 ? 'step' : undefined}><span class="mf-stage-number">{i + 1}</span><span><small>{phase.role === 'VM' ? 'Visual merchandiser' : 'Store staff'} · {phase.person}</small><strong>{phase.title}</strong></span></button>)}
   </nav>
   <div id="miiz-flow-map" class="mf-journey" data-flow-preview>
     <div class="mf-journey-toolbar">

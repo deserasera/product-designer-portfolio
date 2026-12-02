@@ -2,7 +2,7 @@
 interface Props {
   role: string;
   status: string;
-  platform: string;
+  platform?: string;
   year: string;
 }
 
@@ -11,7 +11,7 @@ const { role, status, platform, year } = Astro.props;
 <dl class="case-details" aria-label="Project details">
   <div><dt>Role</dt><dd>{role}</dd></div>
   <div><dt>Project type</dt><dd>{status}</dd></div>
-  <div><dt>Platform</dt><dd>{platform}</dd></div>
+  {platform && <div><dt>Platform</dt><dd>{platform}</dd></div>}
   <div><dt>Year</dt><dd>{year}</dd></div>
 </dl>
 

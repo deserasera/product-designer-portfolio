@@ -17,10 +17,10 @@ import '../../styles/case-intro.css';
   <main class="case wrap case-with-index" id="main">
     <section class="simple-case miiz-case">
       <ProjectHeading title="MiiZ" />
-      <p class="case-subtitle">An iOS app for reviewing store displays remotely and guiding staff on what to change.</p>
+      <p class="case-subtitle">A visual merchandising tool for tracking display reviews across stores and keeping feedback with the right photos.</p>
       <div class="miiz-hero-layout case-hero-layout">
         <img class="case-hero miiz-hero" src="/images/miiz-hero.png" alt="MiiZ visual-merchandising workspace inside a retail store" />
-        <CaseDetails role="Product Designer" status="TestFlight Prototype" platform="iOS app" year="2026" />
+        <CaseDetails role="Product Designer" status="TestFlight Prototype" year="2026" />
       </div>
       <CaseNavigation links={[
         ['Overview', 'miiz-overview'],
@@ -34,29 +34,27 @@ import '../../styles/case-intro.css';
         ['Reflection', 'miiz-reflection'],
       ]} />
       <section id="miiz-overview" data-case-section aria-labelledby="miiz-context-title">
-        <div class="case-overview miiz-intro">
+        <div class="case-overview miiz-overview">
           <h2 id="miiz-context-title">Project overview</h2>
-          <div>
-            <p>Visual merchandisers set up displays, and store staff maintain them between visits. Across several businesses, <strong>staff shared photo updates in group chats</strong>. As messages accumulated, it could take more back-and-forth to find the reference or the latest feedback.</p>
-            <p>We built MiiZ to <strong>keep the reference, photo updates, and feedback together for each display</strong>.</p>
-          </div>
+          <p>In clothing stores, <strong>visual merchandisers decide how products should be displayed</strong>. Store staff maintain those displays between visits. When the visual merchandiser is off-site, they review photos from staff and give feedback on what needs to change.</p>
         </div>
       </section>
 
-      <section class="miiz-contribution-intro" id="miiz-contribution" data-case-section aria-labelledby="miiz-contribution-title">
+      <section class="case-overview miiz-contribution" id="miiz-contribution" data-case-section aria-labelledby="miiz-contribution-title">
         <h2 id="miiz-contribution-title">My contribution</h2>
         <dl>
           <div><dt>Interviews</dt><dd>We did the research as a team. I conducted many of the interviews.</dd></div>
-          <div><dt>Review workflow</dt><dd>I helped define how visual merchandisers and retail staff share photos and feedback.</dd></div>
-          <div><dt>iOS interface</dt><dd>I designed the interface around that workflow and refined the screens with my design partner.</dd></div>
+          <div><dt>Review workflow</dt><dd>I helped define how store staff submit photos and how visual merchandisers review them and send feedback.</dd></div>
+          <div><dt>Interface design</dt><dd>I designed the interface around that workflow and refined the screens with my design partner.</dd></div>
         </dl>
       </section>
 
       <section id="miiz-research" data-case-section aria-labelledby="miiz-research-title">
         <div class="case-overview miiz-story-row">
+          <h2 id="miiz-research-title">Research</h2>
           <div class="case-intro-copy">
-            <h2 id="miiz-research-title">Research</h2>
-            <p>As a team, we did desk research, visited stores, and interviewed visual merchandisers and business owners. We wanted to understand how teams documented displays and shared updates between visits.</p>
+            <p>As a team, we did desk research, visited stores, and interviewed visual merchandisers and business owners.</p>
+            <p>We asked one participant to show us how they give feedback on display photos and filmed their walkthrough. Seeing the steps they took helped us map the existing workflow below.</p>
           </div>
           <video class="miiz-story-video" controls muted playsinline loop preload="metadata" width="1280" height="720" aria-label="Store visits and interviews" src="/videos/miiz/research.mp4"></video>
         </div>
@@ -64,12 +62,12 @@ import '../../styles/case-intro.css';
           <h3 id="miiz-findings-title">Research findings</h3>
           <div class="miiz-finding-list">
             <article>
-              <h4>Updates were spread across group chats</h4>
-              <p>As threads grew, finding an earlier reference or instruction could take more back-and-forth.</p>
+              <h4>Photo updates were already part of the routine</h4>
+              <p>Across the workflows we documented, store staff already took photos to show how displays looked after setup or changes.</p>
             </article>
             <article>
-              <h4>Photo updates were already part of the routine</h4>
-              <p>Staff already took photos after displays were set up. That gave us a familiar action to build around.</p>
+              <h4>A review could span several messages</h4>
+              <p>In interviews, teams described sharing photos and feedback in group chats. We saw an opportunity to make it easier to tell which stores had sent photos, which displays needed changes, and whether staff had followed up.</p>
             </article>
           </div>
         </section>
@@ -77,10 +75,8 @@ import '../../styles/case-intro.css';
 
       <section id="miiz-design-decisions" data-case-section aria-labelledby="miiz-design-title">
         <div class="case-overview miiz-story-row">
-          <div class="case-intro-copy">
-            <h2 id="miiz-design-title">Design decisions</h2>
-            <p>We kept the photo update that staff already knew. We gave each display its own reference and review, so the visual merchandiser could point to a specific change and staff could see what to fix.</p>
-          </div>
+          <h2 id="miiz-design-title">Design decisions</h2>
+          <p>We kept the photo updates staff already knew. We organised the review so visual merchandisers could see what needed attention across stores and staff could tell exactly which display to update.</p>
           <video class="miiz-story-video" controls muted playsinline loop preload="metadata" width="1280" height="720" aria-label="Turning research findings into ideas" src="/videos/miiz/design-synthesis.mp4"></video>
         </div>
 
@@ -92,16 +88,24 @@ import '../../styles/case-intro.css';
           workflowTabs
           scrollSteps
           workflowLabels={['Existing workflow', 'With MiiZ']}
-          before={["Share display photos in group chats", "Look for the reference and feedback", "Send another update after making changes"]}
-          after={["Open the display’s reference photo", "Review a submission and mark what to change", "Resubmit a photo of the updated display"]}
-          decision="I designed the review around each display so its reference photo, submission, and feedback stay connected."
-          consideration="A visual merchandiser needs to point out what to fix. Retail staff need to know which display to update and what to change before sending a new photo."
+          before={[
+            { role: 'Store staff', action: 'Take photos of the display and send them to the store’s WhatsApp group.' },
+            { role: 'Visual merchandiser', action: 'Look through the chat for updates and save only the photos that need changes.' },
+            { role: 'Visual merchandiser', action: 'Reattach those photos from the gallery, mark them up in WhatsApp, and type the feedback in the chat.' },
+            { role: 'Store staff', action: 'Make the changes and send new photos back to the group.' },
+          ]}
+          after={[
+            { role: 'Store staff', action: 'Use the display’s reference photo and submit an updated photo in MiiZ.' },
+            { role: 'Visual merchandiser', action: 'Use the store list’s progress bars to check each location, then open the photos that are ready for review.' },
+            { role: 'Visual merchandiser', action: 'Tap the area that needs a change, add a comment there, and submit the reviews to share them with staff.' },
+            { role: 'Store staff', action: 'Open the feedback for that display, make the changes, and resubmit a photo there.' },
+          ]}
         />
 
         <DesignComparison
           id="miiz-review-iteration"
           tone="miiz"
-          title="How the display list evolved"
+          title="Making review and submission clearer"
           headingLevel={3}
           scrollSteps
           before={{
@@ -113,26 +117,39 @@ import '../../styles/case-intro.css';
             needsIphoneFrame: true,
             notes: [
               {
-                title: 'A list of displays and their statuses',
-                body: ['The store screen listed each display with its current status. Reviewers could scan the list to see what was pending, in review, or approved.'],
+                title: 'Each display showed a status',
+                body: ['The list showed displays in similar rows with labels such as ', { emphasis: 'In Review' }, ' and ', { emphasis: 'Pending' }, '.'],
+              },
+              {
+                title: 'The next action was easy to miss',
+                body: ['The labels described the state. The reviewer still had to work out which photos needed their attention and how to start reviewing.'],
               },
             ],
           }}
           after={{
             label: 'Hi-fi',
-            src: '/images/miiz-flow/review-ready.png',
-            alt: 'Display Photos shows nine photos reviewed, six approved, three changes requested, and a Submit 9 Reviews button.',
+            src: '/images/miiz-flow/vm-review-list.png',
+            alt: 'Display Photos for Seminyak Store with nine photos pending review, a Review All button, and the pending displays listed below.',
             width: 1608,
             height: 3496,
             needsIphoneFrame: true,
+            caption: 'Ready to review',
+            followUp: {
+              src: '/images/miiz-flow/review-ready.png',
+              alt: 'Display Photos after review shows nine photos reviewed, six approved, three changes requested, and Submit 9 Reviews.',
+              width: 1608,
+              height: 3496,
+              needsIphoneFrame: true,
+              caption: 'Ready to submit',
+            },
             notes: [
               {
-                title: 'Open a display from the list',
-                body: ['Each row in Display Photos opens the corresponding display, so the visual merchandiser can go straight to the photo they need to review.'],
+                title: 'Start with the photos waiting for review',
+                body: ['Display Photos shows how many photos are waiting. ', { emphasis: 'Review All' }, ' opens the first photo in that set.'],
               },
               {
-                title: 'Check the summary and send the reviews',
-                body: ['Once the reviews are ready, the list shows the outcome for the full set. In this example, six displays are approved and three need changes. “Submit 9 Reviews” sends those review decisions to store staff.'],
+                title: 'Return to the same page to send the reviews',
+                body: ['After the last photo, the reviewer returns to Display Photos. The summary shows the decisions, and ', { emphasis: 'Submit 9 Reviews' }, ' sends the full set to store staff.'],
               },
             ],
           }}
@@ -150,10 +167,8 @@ import '../../styles/case-intro.css';
 
       <section id="miiz-journey" data-case-section aria-labelledby="miiz-review-title">
         <div class="case-overview miiz-story-row" id="miiz-review-screens">
-          <div class="case-intro-copy">
-            <h2 id="miiz-review-title">User flow</h2>
-            <p>Store staff follow a reference photo and submit an update. The visual merchandiser reviews it and marks the part of the display that needs a change.</p>
-          </div>
+          <h2 id="miiz-review-title">User flow</h2>
+          <p>Follow one review at Seminyak Store. Switch between the visual merchandiser and store staff to see how a display update moves from the reference photo through feedback and revision.</p>
           <video class="miiz-story-video" controls muted playsinline loop preload="metadata" width="1280" height="720" aria-label="MiiZ product walkthrough" src="/videos/miiz/app-workflow.mp4"></video>
         </div>
         <MiizFlowDiagram />
@@ -161,10 +176,8 @@ import '../../styles/case-intro.css';
       </section>
 
       <section class="case-overview miiz-story-row" id="miiz-trial" data-case-section aria-labelledby="miiz-trial-title">
-        <div class="case-intro-copy">
-          <h2 id="miiz-trial-title">In-store trial</h2>
-          <p>Once we had a build, we took it into a store and tried the workflow with real displays to see how it could fit into day-to-day maintenance.</p>
-        </div>
+        <h2 id="miiz-trial-title">In-store trial</h2>
+        <p>Once we had a build, we took it into a store and tried the workflow with real displays to see how it could fit into day-to-day maintenance.</p>
         <video class="miiz-story-video" controls muted playsinline loop preload="metadata" width="1280" height="720" aria-label="Trying the MiiZ workflow in a store" src="/videos/miiz/in-store-trial.mp4"></video>
       </section>
 
@@ -178,9 +191,10 @@ import '../../styles/case-intro.css';
           <figure><img src="/images/miiz-exhibition/presentation.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="MiiZ team in front of the presentation screens and audience" /><figcaption>The team introducing MiiZ to the audience.</figcaption></figure>
         </div>
       </section>
-      <section class="simple-section" id="miiz-reflection" data-case-section aria-labelledby="miiz-reflection-title">
-        <h2 id="miiz-reflection-title">Reflection and next steps</h2>
-        <p>The main design challenge was <strong>defining the flow for two users</strong> when there was no closely comparable product to follow. With more time, I would <strong>test the role handoffs, the review flow, and how clearly users understand the AI feedback</strong>.</p>
+      <section class="case-overview miiz-reflection" id="miiz-reflection" data-case-section aria-labelledby="miiz-reflection-title">
+        <h2 id="miiz-reflection-title">Reflection</h2>
+        <p>MiiZ taught me to match what’s on a screen to the decision someone needs to make. Choosing which store to review, giving feedback on one display, and sending a set of reviews each call for a different level of detail.</p>
+        <p>Walking through the flow with the team helped me see how those decisions connect. I learned to pay attention to what each person needs to see before they act and what the next person needs to pick up the work.</p>
       </section>
     </section>
   </main>

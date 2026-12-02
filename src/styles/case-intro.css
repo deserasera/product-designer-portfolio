@@ -43,8 +43,7 @@
 }
 
 .case-overview p,
-.case-intro-copy p,
-.miiz-contribution-intro dd {
+.case-intro-copy p {
   max-width: 54ch;
   margin: 0;
   font-size: var(--type-body);
@@ -85,45 +84,9 @@
   line-height: var(--leading-control);
 }
 
-.miiz-contribution-intro {
-  display: grid;
-  grid-template-columns: minmax(0, .7fr) minmax(0, 1.7fr);
-  align-items: start;
-  gap: 18px clamp(24px, 4vw, 48px);
-  margin-top: clamp(28px, 4vw, 52px);
-  padding-top: clamp(22px, 3vw, 36px);
-  border-top: 1px solid var(--line);
-}
-
-.miiz-contribution-intro h2 {
-  margin: 0;
-  font-size: var(--type-section);
-  line-height: var(--leading-heading);
-  letter-spacing: var(--tracking-heading);
-}
-
-.miiz-contribution-intro dl {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px clamp(20px, 3vw, 36px);
-  margin: 0;
-}
-
-.miiz-contribution-intro dt {
-  margin-bottom: 6px;
-  font-weight: 700;
-}
-
 @media (max-width: 760px) {
   .case-overview,
-  .case-intro,
-  .miiz-contribution-intro {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 520px) {
-  .miiz-contribution-intro dl {
+  .case-intro {
     grid-template-columns: minmax(0, 1fr);
   }
 }
