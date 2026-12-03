@@ -1,12 +1,18 @@
 ---
 import ContactActions from './ContactActions.astro';
 import '../styles/portfolio-footer.css';
+
+interface Props {
+  description?: string;
+}
+
+const { description = 'For product design roles and collaborations.' } = Astro.props;
 ---
 <section class="portfolio-footer" id="contact" aria-labelledby="contact-heading">
   <div class="footer-main">
     <div class="footer-message">
       <h2 id="contact-heading">Get in touch</h2>
-      <p>For product design roles and collaborations.</p>
+      <p>{description}</p>
     </div>
     <ContactActions />
   </div>

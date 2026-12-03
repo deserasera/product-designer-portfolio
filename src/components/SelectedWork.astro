@@ -24,6 +24,15 @@ const { projects } = Astro.props;
       <h2 class="home-section-heading" id="selected-work-heading">What I’ve <em>designed.</em></h2>
     </div>
 
+    <div class="work-index" role="group" aria-label="Choose a project">
+      {projects.map((project, index) => (
+        <button type="button" data-work-index={index} aria-pressed={index === 0 ? 'true' : 'false'} aria-controls="work-deck">
+          <span>{project.title}</span>
+          <small>{project.category}</small>
+        </button>
+      ))}
+    </div>
+
     <div class="work-deck" id="work-deck">
       {projects.map((project, index) => (
         <article class="work-project" data-work-project data-active={index === 0} style={`--project-wash: ${project.surface}`}>
@@ -51,14 +60,6 @@ const { projects } = Astro.props;
       ))}
     </div>
 
-    <div class="work-index" role="group" aria-label="Choose a project">
-      {projects.map((project, index) => (
-        <button type="button" data-work-index={index} aria-pressed={index === 0 ? 'true' : 'false'} aria-controls="work-deck">
-          <span>{project.title}</span>
-          <small>{project.category}</small>
-        </button>
-      ))}
-    </div>
   </div>
   <div class="work-track" data-work-track aria-hidden="true" style={`--project-count: ${projects.length}`}></div>
 </section>
@@ -74,6 +75,7 @@ const { projects } = Astro.props;
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let stickyTop = 0;
     let active = -1;
+    let scrollIndex = -1;
     let frame = 0;
 
     function select(index: number) {
@@ -91,8 +93,11 @@ const { projects } = Astro.props;
       if (!section.hasAttribute('data-pinned')) return;
       const distance = stickyTop - section.getBoundingClientRect().top;
       const step = track.offsetHeight / projects.length;
-      const index = Math.floor(Math.max(0, distance) / step);
-      select(Math.min(projects.length - 1, index));
+      const index = Math.min(projects.length - 1, Math.floor(Math.max(0, distance) / step));
+      // A click stays selected until scrolling reaches another project step.
+      if (index === scrollIndex) return;
+      scrollIndex = index;
+      select(index);
     }
 
     function syncLayout() {
@@ -103,20 +108,16 @@ const { projects } = Astro.props;
         section.removeAttribute('data-pinned');
       }
       if (section.hasAttribute('data-pinned')) {
-        active = -1;
         syncScroll();
       } else {
+        active = -1;
+        scrollIndex = -1;
         projects.forEach(project => { project.inert = false; });
       }
     }
 
     buttons.forEach((button, index) => {
-      button.addEventListener('click', () => {
-        const start = window.scrollY + section.getBoundingClientRect().top - stickyTop;
-        const step = track.offsetHeight / projects.length;
-        window.scrollTo({ top: start + step * (index + .15), behavior: 'instant' });
-        syncScroll();
-      });
+      button.addEventListener('click', () => select(index));
     });
 
     window.addEventListener('scroll', () => {
@@ -303,7 +304,7 @@ const { projects } = Astro.props;
   }
 
   .work-index button {
-    padding: 10px 0 2px;
+    padding: 2px 0 10px;
     min-height: 48px;
     display: grid;
     grid-template-rows: auto 1fr;
@@ -311,7 +312,7 @@ const { projects } = Astro.props;
     align-items: start;
     gap: 2px;
     border: 0;
-    border-top: 2px solid #bdbdbd;
+    border-bottom: 2px solid #bdbdbd;
     background: transparent;
     color: #484848;
     text-align: left;

@@ -65,10 +65,10 @@ const projects = [
       <img class="memoji" src="/images/memoji-new.png" width="237" height="255" alt="Eldia smiling and making a finger-heart gesture" />
       <p class="home-kicker">HELLO, I’M</p>
       <h1 aria-label="Eldia Desera" data-hero-title>
-        <span class="hero-title-measure" aria-hidden="true">product designer.</span>
+        <span class="hero-title-measure" aria-hidden="true">a product designer.</span>
         <span class="hero-title-line" aria-hidden="true"><span data-hero-typing>eldia desera!</span></span>
       </h1>
-      <p class="home-lede">From retail to family care, I turn research into interfaces and working prototypes.</p>
+      <p class="home-lede">I design mobile apps, from research and user flows to interfaces and interactive prototypes.</p>
       <div class="home-actions"><ContactActions /></div>
     </section>
     <SelectedWork projects={projects} />
@@ -90,22 +90,24 @@ const projects = [
         <div class="tool-row"><span>Product thinking</span><span>UX research</span><span>Feature definition</span><span>User flows</span><span>Wireframing</span><span>UI/UX design</span></div>
       </div>
     </section>
-    <PortfolioFooter />
+    <PortfolioFooter description="Open to product design roles." />
   </main>
 </Base>
 
 <script>
   const title = document.querySelector<HTMLElement>('[data-hero-title]');
   const typing = title?.querySelector<HTMLElement>('[data-hero-typing]');
+  const measure = title?.querySelector<HTMLElement>('.hero-title-measure');
 
-  if (title && typing) {
-    const phrases = ['eldia desera!', 'product designer.'];
+  if (title && typing && measure) {
+    const phrases = [typing.textContent ?? '', measure.textContent ?? ''];
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let timer: number;
 
     function startTyping(heading: HTMLElement, text: HTMLElement) {
       window.clearTimeout(timer);
       heading.removeAttribute('data-highlighted');
+      heading.removeAttribute('data-hero-role');
       heading.toggleAttribute('data-animated', !reducedMotion.matches);
       if (reducedMotion.matches) {
         text.textContent = phrases[0];
@@ -131,6 +133,7 @@ const projects = [
           heading.removeAttribute('data-highlighted');
           text.textContent = '';
           phraseIndex = (phraseIndex + 1) % phrases.length;
+          heading.toggleAttribute('data-hero-role', phraseIndex === 1);
           timer = window.setTimeout(typeCharacter, 380);
         }, 480);
       }
@@ -144,6 +147,10 @@ const projects = [
 </script>
 
 <style>
+  .home-kicker {
+    word-spacing: .14em;
+  }
+
   .hero-title-measure {
     display: none;
   }
@@ -161,6 +168,17 @@ const projects = [
   [data-animated] .hero-title-measure {
     display: block;
     visibility: hidden;
+  }
+
+  [data-animated] .hero-title-line {
+    min-block-size: 1lh;
+  }
+
+  @media (min-width: 701px) {
+    .hero-title-measure,
+    [data-hero-role] [data-hero-typing] {
+      font-size: .94em;
+    }
   }
 
   [data-highlighted] [data-hero-typing] {
