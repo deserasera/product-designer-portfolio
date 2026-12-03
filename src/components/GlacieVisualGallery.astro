@@ -44,20 +44,20 @@ const icons = [
   { label: 'Playground', x: null },
 ];
 
-// Crop the specimen artwork from the approved white Components board.
+// Use the supplied PNGs and crop the remaining specimens from the original board.
 const componentGroups = [
   [
-    { area: 'buttons', label: 'Native buttons', alt: 'Active Glass and Active Prominent buttons', box: [50, 160, 192, 104] },
+    { area: 'buttons', label: 'Native buttons', alt: 'Active Glass and Active Prominent buttons', image: { file: 'native-buttons.png', width: 199, height: 104 } },
     { area: 'filters', label: 'Filters', alt: 'All, Not in use, and Expiring soon chips', box: [50, 329, 367, 60] },
     { area: 'badges', label: 'Status badges', alt: 'In use and Not in use badges', box: [266, 456, 180, 36] },
   ],
   [
-    { area: 'card', label: 'Product card' },
+    { area: 'card', label: 'Product card', alt: 'Laneige product card with an expiry badge, brand, and product-name labels', image: { file: 'product-card.png', width: 180, height: 180 } },
   ],
   [
-    { area: 'progress', label: 'Progress bar' },
-    { area: 'dates', label: 'Product dates' },
-    { area: 'reminder', label: 'Reminder row' },
+    { area: 'progress', label: 'Progress bar', alt: 'Status Summary and Days remaining above the shelf-life progress bar', box: [511, 165, 376, 47] },
+    { area: 'dates', label: 'Product dates', alt: 'Opened date, period after opening, and expiration date cards', box: [511, 271, 376, 140] },
+    { area: 'reminder', label: 'Reminder row', alt: 'Set Reminder row with None selected', box: [511, 471, 376, 60] },
   ],
 ];
 ---
@@ -97,7 +97,7 @@ const componentGroups = [
 
       <section class="guide-panel" id="glacie-panel-colors">
         <h3>{topics.colors}</h3>
-        <p class="guide-rationale">Icy blues carry the fridge reference into the interface. Dark blue text stands out on pale surfaces, and red expiry badges draw attention to products nearing their use-by date.</p>
+        <p class="guide-rationale">The ice-cube reference shaped the blue palette. Dark blue text stands out on pale surfaces, and red expiry badges draw attention to products nearing their use-by date.</p>
         <ul class="swatch-grid" role="list">
           {colors.map(({ label, hex }) => (
             <li>
@@ -111,7 +111,7 @@ const componentGroups = [
 
       <section class="guide-panel" id="glacie-panel-typography">
         <h3>{topics.typography}</h3>
-        <p class="guide-rationale">I used SF Pro to keep the interface familiar on iOS. Product names are larger and heavier so they read first, with smaller styles for supporting details like brands and date labels.</p>
+        <p class="guide-rationale">I used SF Pro for a familiar feel on iOS. On inventory cards, the brand and product name sit beneath the photo. I gave the packaging the most space because people may recognise a jar or bottle before they remember its name.</p>
         <div class="type-columns">
           {typeSamples.map(group => (
             <dl class="type-scale">
@@ -159,11 +159,11 @@ const componentGroups = [
 
       <section class="guide-panel" id="glacie-panel-components">
         <h3>{topics.components}</h3>
-        <p class="guide-rationale">The product card groups the photo, name, and status in one place. I used filters to narrow the grid and put dates, progress, and reminders on the detail screen, where there’s room to explain them.</p>
+        <p class="guide-rationale">Each card gives the product photo the most room and keeps the brand, name, and expiry badge close by. The detail screen holds the dates, progress, and reminder settings.</p>
         <div class="component-specimens">
           {componentGroups.map(group => (
             <div class="component-group">
-              {group.map(({ area, label, alt, box }) => (
+              {group.map(({ area, label, alt, box, image }) => (
                 <figure class="component-sample" style={`--specimen-area: ${area}`}>
                   <figcaption>{label}</figcaption>
                   {box && (
@@ -171,35 +171,8 @@ const componentGroups = [
                       <image href={`${assets}/components.svg`} width="937" height="658" />
                     </svg>
                   )}
-                  {area === 'card' && (
-                    <div class="specimen-product">
-                      <img src="/images/glacie-flow/laneige-mask.png" alt="Laneige Lip Sleeping Mask" width="480" height="480" loading="lazy" />
-                      <span class="specimen-badge">Exp Badge</span>
-                      <div class="specimen-product-label"><span>Brand</span><strong>Product Name</strong></div>
-                    </div>
-                  )}
-                  {area === 'progress' && (
-                    <div class="specimen-progress">
-                      <div><span>Status Summary</span><span>Days remaining</span></div>
-                      <span class="specimen-track" aria-hidden="true"></span>
-                    </div>
-                  )}
-                  {area === 'dates' && (
-                    <dl class="specimen-dates">
-                      <div><dt>Opened date</dt><dd><time datetime="2026-01-01">1 Jan<br/>2026</time></dd></div>
-                      <div><dt>PAO</dt><dd>12<br/>months</dd></div>
-                      <div><dt>Expiration date</dt><dd><time datetime="2027-01-01">1 Jan<br/>2027</time></dd></div>
-                    </dl>
-                  )}
-                  {area === 'reminder' && (
-                    <div class="specimen-reminder">
-                      <span>Set Reminder</span>
-                      <span>None
-                        <svg viewBox="0 0 12 16" width="12" height="16" fill="none" aria-hidden="true" focusable="false">
-                          <path d="m2 6 4-4 4 4m-8 4 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                      </span>
-                    </div>
+                  {image && (
+                    <img src={`${assets}/${image.file}`} alt={alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
                   )}
                 </figure>
               ))}

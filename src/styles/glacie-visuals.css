@@ -298,29 +298,23 @@
   scroll-margin-block-start: 112px;
 }
 
-.glacie-features .feature-grid {
+.glacie-features .glacie-feature-list {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 40px clamp(48px, 6cqi, 72px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: 20px;
 }
 
 .glacie-features .feature-example {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-content: start;
-  gap: 16px clamp(12px, 2cqi, 22px);
-}
-
-.glacie-features :is(.feature-copy, .feature-screen) {
-  grid-column: 2;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 16px clamp(24px, 5cqi, 58px);
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--line);
 }
 
 .glacie-features .feature-copy {
   display: grid;
-  gap: 6px;
+  gap: 16px;
 }
 
 .glacie-features .feature-copy h3 {
@@ -331,147 +325,20 @@
   letter-spacing: var(--tracking-heading);
 }
 
-.glacie-features .feature-number {
-  grid-row: 1;
-  color: #174871;
-  font-size: clamp(27px, 4cqi, 38px);
-  font-weight: 650;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-}
-
 .glacie-features .feature-copy p {
-  max-inline-size: 43ch;
-  margin: 0;
+  max-inline-size: 49ch;
+  margin: 8px 0 0;
 }
 
 .glacie-features .feature-screen {
   display: block;
-  inline-size: min(100%, 17rem);
+  inline-size: min(100%, 340px);
   block-size: auto;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
-@container glacie-features (min-width: 680px) {
-  .glacie-features .feature-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 56px;
-  }
-
+@container glacie-features (min-width: 640px) {
   .glacie-features .feature-example {
-    grid-row: span 2;
-    grid-template-rows: subgrid;
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
   }
 }
-
-.glacie-guide .component-specimens {
-  --specimen-ink: #174871;
-  --specimen-fill: linear-gradient(145deg, #b3c7da, #dce9f3);
-  --specimen-tint: linear-gradient(150deg, #c3d3e1, #e2eef6);
-}
-
-.glacie-guide .specimen-product {
-  position: relative;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  inline-size: min(100%, 180px);
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: 16px;
-  background: var(--specimen-tint);
-  color: var(--specimen-ink);
-}
-
-.glacie-guide .specimen-product img {
-  inline-size: 70%;
-  block-size: 100%;
-  justify-self: center;
-  object-fit: contain;
-}
-
-.glacie-guide .specimen-badge {
-  position: absolute;
-  inset: 10px 9px auto auto;
-  padding: 2px 7px;
-  border-radius: 100px;
-  background: #bd3e4b;
-  color: white;
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.glacie-guide .specimen-product-label {
-  display: grid;
-  gap: 2px;
-  padding: 9px 12px 11px;
-  background: rgb(236 246 252 / 65%);
-  font-size: 12px;
-  line-height: 1.2;
-}
-
-.glacie-guide .specimen-product-label strong { font-size: 14px; }
-
-.glacie-guide .specimen-progress,
-.glacie-guide .specimen-dates,
-.glacie-guide .specimen-reminder {
-  color: var(--specimen-ink);
-  font-size: 14px;
-}
-
-.glacie-guide .specimen-progress > div,
-.glacie-guide .specimen-reminder {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-weight: 650;
-}
-
-.glacie-guide .specimen-progress > div span:last-child { text-align: right; }
-
-.glacie-guide .specimen-track {
-  display: block;
-  block-size: 13px;
-  margin-block-start: 4px;
-  border-radius: 100px;
-  background: var(--specimen-fill);
-}
-
-.glacie-guide .specimen-track::before {
-  content: '';
-  display: block;
-  inline-size: 20%;
-  block-size: 100%;
-  border-radius: inherit;
-  background: var(--specimen-ink);
-}
-
-.glacie-guide .specimen-dates {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-  text-align: center;
-}
-
-.glacie-guide .specimen-dates > div {
-  display: grid;
-  grid-template-rows: minmax(2.4em, 1fr) auto;
-  align-items: center;
-  gap: 8px;
-  min-block-size: 96px;
-  padding: 9px 3px;
-  border-radius: 12px;
-  background: var(--specimen-fill);
-}
-
-.glacie-guide .specimen-dates dt { font-size: 12px; line-height: 1.2; }
-.glacie-guide .specimen-dates dd { font-weight: 650; line-height: 1.2; }
-
-.glacie-guide .specimen-reminder {
-  padding: 9px 12px;
-  border-radius: 12px;
-  background: var(--specimen-tint);
-}
-
-.glacie-guide .specimen-reminder > span:last-child { display: flex; align-items: center; gap: 4px; }

@@ -39,6 +39,14 @@ function expirationDate(product: Product) {
 
 const daysRemaining = (product: Product) => Math.round((expirationDate(product) - demoDate) / 86400000);
 const displayDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
+const inventoryArtwork = [
+  [0, 40, 200], [1, 230, 200], [2, 40, 388], [3, 230, 388],
+  [4, 40, 576], [5, 230, 576], [6, 40, 216, 'expiring.png'],
+] as const;
+const expiryBadge = (product: Product) => {
+  const days = daysRemaining(product);
+  return days >= 0 && days <= 180 ? days : null;
+};
 
 export function createGlacieFlowPreview(phone: HTMLElement, onNavigate: (step: string) => void) {
   const image = phone.querySelector<HTMLImageElement>('[data-flow-image]')!;
@@ -95,32 +103,34 @@ export function createGlacieFlowPreview(phone: HTMLElement, onNavigate: (step: s
     const filters = controls.querySelector('.glacie-filters')!;
     const grid = controls.querySelector<HTMLElement>('.glacie-products')!;
     const search = controls.querySelector<HTMLInputElement>('.glacie-search')!;
-    let matchesExport = false;
+    setBackground('main-page.png', 'Inventory');
     search.value = query;
-    function updateInventoryArtwork() {
-      view.toggleAttribute('data-export', matchesExport && grid.scrollTop === 0);
-    }
 
     function renderProducts() {
-      setBackground(filter === 'Expiring soon' ? 'expiring.png' : 'main-page.png', 'Inventory');
-      view.dataset.filter = filter;
       const searchTerm = query.trim().toLocaleLowerCase();
       const visible = inventory.filter(product => {
         if (filter === 'Not in use' && product.inUse) return false;
         if (filter === 'Expiring soon' && (daysRemaining(product) < 0 || daysRemaining(product) > 180)) return false;
         return `${product.brand} ${product.name}`.toLocaleLowerCase().includes(searchTerm);
       });
-      matchesExport = filter === 'All' && !searchTerm && visible.length === products.length
-        && visible.every((product, index) => {
-          const reference = products[index];
-          return product.brand === reference.brand && product.name === reference.name
-            && product.photo === reference.photo && daysRemaining(product) === daysRemaining(reference);
-        });
       count.textContent = `${visible.length} ${visible.length === 1 ? 'item' : 'items'}`;
       grid.replaceChildren(...visible.map(product => {
         const card = document.createElement('button');
         card.type = 'button';
         card.className = 'glacie-product';
+        const badgeDays = expiryBadge(product);
+        const artwork = inventoryArtwork.find(([index]) => {
+          const reference = products[index];
+          return product.brand === reference.brand && product.name === reference.name
+            && product.photo === reference.photo && badgeDays === expiryBadge(reference);
+        });
+        if (artwork) {
+          const [, x, y, file = 'main-page.png'] = artwork;
+          card.setAttribute('data-artwork', '');
+          card.style.setProperty('--card-art', `url('${assetPath + file}')`);
+          card.style.setProperty('--card-art-x', `${-x / 4.5}cqw`);
+          card.style.setProperty('--card-art-y', `${-y / 4.5}cqw`);
+        }
         const photo = document.createElement('img');
         photo.src = product.photo;
         photo.alt = '';
@@ -130,9 +140,9 @@ export function createGlacieFlowPreview(phone: HTMLElement, onNavigate: (step: s
         name.textContent = product.name;
         label.append(name);
         card.append(photo, label);
-        if (daysRemaining(product) >= 0 && daysRemaining(product) <= 180) {
+        if (badgeDays !== null) {
           const badge = document.createElement('small');
-          badge.textContent = `${daysRemaining(product)} d left`;
+          badge.textContent = `${badgeDays} d left`;
           card.append(badge);
         }
         card.addEventListener('click', () => {
@@ -143,7 +153,6 @@ export function createGlacieFlowPreview(phone: HTMLElement, onNavigate: (step: s
         return card;
       }));
       if (!visible.length) grid.textContent = 'No products found';
-      updateInventoryArtwork();
     }
     for (const option of filterOptions) {
       const button = document.createElement('button');
@@ -167,10 +176,8 @@ export function createGlacieFlowPreview(phone: HTMLElement, onNavigate: (step: s
       grid.scrollTop = 0;
       renderProducts();
     });
-    grid.addEventListener('scroll', updateInventoryArtwork, { passive: true });
     renderProducts();
     grid.scrollTop = inventoryScroll;
-    updateInventoryArtwork();
     const open = (step: string) => {
       inventoryScroll = grid.scrollTop;
       navigate(step);

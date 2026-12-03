@@ -59,7 +59,8 @@ const title = isGlacie ? 'Glacié' : isEasyCart ? 'Easy Cart' : placeholderTitle
           </section>
           <section class="case-section" id="glacie-contribution" data-case-section>
             <h2>My contribution</h2>
-            <p>My main focus was the <strong>iOS interface</strong>. I explored different inventory layouts, worked out how to group product photos and names, and designed the cards and status cues. I also mapped the core user flows and built a SwiftUI prototype.</p>
+            <p>I focused on Glacié’s <strong>visual and interaction design</strong>. I developed the app’s visual concept and put product photos, filters, and expiry badges on the inventory screen so people could find the right product with fewer steps.</p>
+            <p>In the SwiftUI prototype, I also explored a playful interaction. In Playground, saved products appear inside ice cubes that slide and tumble as you tilt the phone. When the cubes collide, they respond with sound and haptic feedback.</p>
           </section>
         </div>
       </div>
@@ -67,7 +68,7 @@ const title = isGlacie ? 'Glacié' : isEasyCart ? 'Easy Cart' : placeholderTitle
         <GlacieVisualGallery>
           <Fragment slot="intro">
             <h2>Visual direction</h2>
-            <p>I wanted the inventory to feel like opening a skincare fridge, with an icy palette and translucent surfaces. I used that reference to shape the atmosphere and gave product names and expiry cues a clear place within it.</p>
+            <p>A skincare fridge was the starting point. I took the ice cube as the main visual idea, using its cool tones and translucent surfaces to shape the palette, product cards, and Playground.</p>
           </Fragment>
         </GlacieVisualGallery>
       </section>
@@ -136,8 +137,10 @@ const title = isGlacie ? 'Glacié' : isEasyCart ? 'Easy Cart' : placeholderTitle
         }}
       />
       <section class="case-section" id="glacie-reflection" data-case-section>
-        <h2>What I’d test in the inventory flow</h2>
-        <p>I’d watch first-time users <strong>add a product, find its use-by date, and set a reminder</strong>. I’d look for places where they hesitate or misread when the reminder will appear.</p>
+        <h2>Reflection</h2>
+        <p><strong>What I learned.</strong> The fridge-shelf layout gave Glacié a clear visual idea, but the shelves hid parts of the packaging. Moving to cards helped me keep the icy look while giving the packaging room to be recognised.</p>
+        <p><strong>What I still need to check.</strong> I designed the inventory to make products and expiry cues easy to spot. I’d like to see whether someone opening the app for the first time notices those cues and understands when a reminder will appear.</p>
+        <p><strong>What I’d do next.</strong> I’d watch people add a product they own, find it again, and set a reminder. I’d use the places where they hesitate to decide what information to bring forward or simplify.</p>
       </section>
     </> : <>
       <ProjectHeading title={title} />

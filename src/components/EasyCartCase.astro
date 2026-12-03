@@ -7,52 +7,39 @@ import EasyCartJourney from './EasyCartJourney.astro';
 import ProjectHeading from './ProjectHeading.astro';
 
 const prototypeUrl = 'https://embed.figma.com/proto/gRjxEvqiws4SM9G0qrzEnC/CH4--Tech---Frameworks?node-id=427-2573&scaling=scale-down&content-scaling=fixed&starting-point-node-id=131%3A588&page-id=0%3A1&embed-host=share';
+const designSlide = '/images/easycart-iterations/annotated-comparison.png';
 
 ---
 
 <section class="easycart-case">
   <ProjectHeading title="Easy Cart" />
-  <p class="case-subtitle">A smart-cart experience that connects the supermarket app with the in-store iPad journey.</p>
+  <p class="case-subtitle">A supermarket smart cart for finding products, scanning items, and tracking what you’ll pay as you shop.</p>
   <div class="case-heading easycart-hero-layout case-hero-layout">
     <img class="easycart-hero-image" src="/images/easycart-detail-hero.png" alt="Easy Cart interface hero showing the cart pairing, scanning, and basket screens" width="1000" height="400" />
-    <CaseDetails role="Lead Designer" status="TestFlight Prototype" platform="iPadOS app" year="2026" />
+    <CaseDetails role="Lead Designer" status="TestFlight Prototype" platform="Smart cart" year="2026" />
   </div>
   <CaseNavigation links={[['Overview', 'easycart-overview'], ['My contribution', 'easycart-contribution'], ['Design decisions', 'easycart-decisions'], ['User flow', 'easycart-flow-section'], ['Prototype', 'easycart-prototype'], ['Reflection', 'easycart-reflection']]} />
 
   <section class="case-story-section case-story-split" id="easycart-overview" data-case-section aria-labelledby="easycart-overview-title">
     <h2 id="easycart-overview-title">Project overview</h2>
     <dl class="case-story-points">
-      <div><dt>Shopping in-store</dt><dd>Switching between a phone, a list, and the aisles makes it harder to find products and track spending.</dd></div>
-      <div><dt>The smart cart</dt><dd>A QR code pairs the supermarket’s membership app with the cart’s iPad so shoppers can bring their list, scan items, and review their basket before checkout.</dd></div>
+      <div><dt>Shopping and checkout</dt><dd>Shoppers switch between the list on their phone and the shelves, keep a running total in their head, then queue while items are scanned at checkout.</dd></div>
+      <div><dt>What the smart cart changes</dt><dd>Shoppers can sync a list from the supermarket’s app, scan items as they go, and see their total before heading to the cashier.</dd></div>
+      <div><dt>Promotions in the aisle</dt><dd>The cart highlights offers while shoppers are deciding what to buy. The supermarket can surface relevant deals at that moment and give shoppers a reason to consider an additional item.</dd></div>
     </dl>
   </section>
 
   <section class="case-story-section case-story-split case-story-rule" id="easycart-contribution" data-case-section aria-labelledby="easycart-contribution-title">
     <h2 id="easycart-contribution-title">My contribution</h2>
-    <p>I designed the <strong>shopper-facing iPad experience</strong>, from cart pairing and scanning to checkout. My work also covered the shopping list, store map, and promotions on the cart.</p>
+    <p>I designed the <strong>smart cart interface</strong>, from pairing and scanning to the cashier handoff. My work also covered the shopping list, store map, and promotions on the cart.</p>
   </section>
 
   <section class="case-story-section case-story-rule" id="easycart-decisions" data-case-section aria-labelledby="easycart-decisions-title">
     <h2 id="easycart-decisions-title">Design decisions</h2>
-    <img class="easycart-decision-screen" src="/images/easycart-flow/promotion-applied.png" alt="Easy Cart’s iPad screen, with the barcode scanner on the left, the basket on the right, and cart actions along the bottom." width="1194" height="834" loading="lazy" decoding="async" />
-    <dl class="case-story-points easycart-decision-notes">
-      <div>
-        <dt>Scanner and basket</dt>
-        <dd>I placed the scanner on the left so shoppers could hold a product in their right hand without covering the basket. They can see each item land in the basket on the right as they scan.</dd>
-      </div>
-      <div>
-        <dt>Quantity, prices, and savings</dt>
-        <dd>The plus and minus controls sit on each item row so shoppers can adjust quantities or remove an item where they see it. The row pairs the sale price with the crossed-out original. The footer keeps the running total and savings together.</dd>
-      </div>
-      <div>
-        <dt>Map, shopping list, and recommendations</dt>
-        <dd>The map and shopping-list buttons stay on the scanner side for quick access during a shop. On a recommendation, <strong>Find Product</strong> opens the map at that item’s location.</dd>
-      </div>
-      <div>
-        <dt>Disconnect Cart and Finish Shopping</dt>
-        <dd><strong>Disconnect Cart</strong> unpairs the cart from the phone. <strong>Finish Shopping</strong> sits next to the total and takes shoppers to a cart review before payment.</dd>
-      </div>
-    </dl>
+    <figure class="easycart-design-slide">
+      <img src={designSlide} alt="Annotated Easy Cart design slide. The scanner sits on the left so shoppers can scan with their right hand without blocking the screen. The callouts show item removal, clearer promotion prices, a recommendation linked to the store map, shopping list access, cart disconnect, total and savings, and a cart review before payment." width="1512" height="718" loading="lazy" decoding="async" />
+      <figcaption><a class="case-story-source" href={designSlide}>View full-size design slide</a></figcaption>
+    </figure>
   </section>
 
   <EasyCartJourney />
@@ -77,16 +64,13 @@ const prototypeUrl = 'https://embed.figma.com/proto/gRjxEvqiws4SM9G0qrzEnC/CH4--
 </section>
 
 <style>
-  .easycart-decision-screen {
-    display: block;
-    inline-size: min(100%, 760px);
-    block-size: auto;
-    margin-block: 24px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
+  .easycart-design-slide {
+    margin: 24px 0 0;
   }
 
-  .easycart-decision-notes {
-    row-gap: 24px;
+  .easycart-design-slide img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
   }
 </style>

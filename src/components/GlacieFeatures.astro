@@ -1,32 +1,22 @@
 ---
-const features = [
+const featureRows = [
   {
-    title: 'See everything in one place',
-    description: 'Product photos make it easy to recognise what you have, while the brand and product name are still visible.',
-    image: 'inventory-cards.webp',
-    height: 196,
-    alt: 'Two inventory cards showing Laneige Lip Sleeping Mask and Kiehl’s Dark Spot Serum with photos and names.',
-  },
-  {
-    title: 'Find what needs attention',
-    description: 'Use the filters to see all products, products nearing their use-by date, or products that are not in use.',
+    features: [
+      { title: 'See everything in one place', description: 'Product photos make familiar packaging easy to spot alongside the brand and product name.' },
+      { title: 'Find what needs attention', description: 'Use Not in use and Expiring soon to narrow the inventory.' },
+    ],
     image: 'expiring-filter.webp',
     height: 268,
     alt: 'Expiring soon is selected, with a single product card marked 144 days left.',
   },
   {
-    title: 'Know how much time is left',
-    description: 'See when a product was opened, how long it can be used after opening, and its use-by date.',
+    features: [
+      { title: 'Know how much time is left', description: 'Check the opened date, period after opening, and use-by date in Product Details.' },
+      { title: 'Keep your list up to date', description: 'Search, add, or edit items, and set reminders before they expire.' },
+    ],
     image: 'use-by-details.webp',
     height: 211,
     alt: 'A progress bar showing 73 days remaining, above cards for the opened date, period after opening, and expiration date.',
-  },
-  {
-    title: 'Keep your list up to date',
-    description: 'Search, add, edit, or set a reminder as your skincare collection changes.',
-    image: 'edit-usage.webp',
-    height: 211,
-    alt: 'The Usage section of Edit Product with controls for Opened, Date Opened, and Currently in Use.',
   },
 ];
 ---
@@ -34,13 +24,16 @@ const features = [
 <section class="case-section glacie-features" id="glacie-features" data-case-section aria-labelledby="glacie-features-title">
   <h2 id="glacie-features-title">Key features</h2>
 
-  <ol class="feature-grid" role="list">
-    {features.map(({ title, description, image, height, alt }, index) => (
-      <li class="feature-example">
-        <span class="feature-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+  <div class="glacie-feature-list">
+    {featureRows.map(({ features, image, height, alt }) => (
+      <div class="feature-example">
         <div class="feature-copy">
-          <h3>{title}</h3>
-          <p>{description}</p>
+          {features.map(({ title, description }) => (
+            <div>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </div>
+          ))}
         </div>
         <img
           class="feature-screen"
@@ -51,7 +44,7 @@ const features = [
           loading="lazy"
           decoding="async"
         />
-      </li>
+      </div>
     ))}
-  </ol>
+  </div>
 </section>

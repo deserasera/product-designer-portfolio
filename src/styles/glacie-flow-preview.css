@@ -128,10 +128,6 @@
   pointer-events: none;
 }
 
-.glacie-inventory[data-filter="Expiring soon"] {
-  --results-top: 23.478%;
-}
-
 .glacie-count {
   position: absolute;
   top: 10.9%;
@@ -144,54 +140,28 @@
   font-size: 2.95cqw;
 }
 
-.glacie-inventory[data-export] .glacie-count {
-  opacity: 0;
-}
-
 .glacie-filters {
   position: absolute;
   inset: 15.87% 8.89% auto;
   height: 4.13%;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 62fr) minmax(0, 126fr) minmax(0, 156fr);
   gap: 2.9cqw;
+  background: linear-gradient(#7badcf, #7daed1);
   pointer-events: auto;
 }
 
 .glacie-filters button {
-  flex: 1 1 auto;
   padding: 0;
-  border: 0;
+  border: 1px solid #e0edf7;
   border-radius: 999px;
   background: transparent;
-  color: transparent;
+  color: #fff;
   white-space: nowrap;
   font-weight: 600;
 }
 
-.glacie-filters button:nth-child(1) { flex-basis: 13.78cqw; }
-.glacie-filters button:nth-child(2) { flex-basis: 28cqw; }
-.glacie-filters button:nth-child(3) { flex-basis: 34.67cqw; }
-
-.glacie-inventory[data-filter="Expiring soon"] .glacie-filters {
-  right: 11.11%;
-  height: 5.87%;
-  gap: 1.78cqw;
-}
-
-.glacie-inventory[data-filter="Expiring soon"] .glacie-filters button:nth-child(3) {
-  flex-basis: 34.22cqw;
-}
-
-.glacie-inventory[data-filter="Not in use"] .glacie-filters {
-  background: linear-gradient(#7aaed5, #7fb1d8);
-}
-
-.glacie-inventory[data-filter="Not in use"] .glacie-filters button {
-  color: #fff;
-  border: 1px solid #e0edf7;
-}
-
-.glacie-inventory[data-filter="Not in use"] .glacie-filters button[aria-pressed="true"] {
+.glacie-filters button[aria-pressed="true"] {
   background: #2e678f;
   border-color: #2e678f;
 }
@@ -202,16 +172,8 @@
   background: linear-gradient(#7fb0d8, #a0c5e3 42%, #cde0ef);
 }
 
-.glacie-inventory[data-filter="Expiring soon"] .glacie-results {
-  background: linear-gradient(#80b2d9, #a0c5e3 40%, #cde0ef);
-}
-
-.glacie-inventory[data-export] .glacie-results {
-  background: none;
-}
-
 /* The filtered export already has a clear footer without product cards behind it. */
-.glacie-inventory:not([data-export])::after {
+.glacie-inventory::after {
   content: '';
   position: absolute;
   inset: auto 0 0;
@@ -255,12 +217,13 @@
   outline-offset: -2px;
 }
 
-.glacie-inventory[data-export] .glacie-product {
-  background: transparent;
+.glacie-product[data-artwork] {
+  background: var(--card-art) var(--card-art-x) var(--card-art-y) / 100cqw auto no-repeat;
+  background-origin: border-box;
   border-color: transparent;
 }
 
-.glacie-inventory[data-export] .glacie-product > * {
+.glacie-product[data-artwork] > * {
   opacity: 0;
 }
 
