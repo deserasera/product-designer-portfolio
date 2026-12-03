@@ -30,7 +30,7 @@ const initial = steps[0];
     <h2 id="healder-flow-title">User flow</h2>
     <p>Tap the highlighted controls on the phone, or select a step to follow the reminder from setup to completion.</p>
   </div>
-  <div data-scroll-tabs>
+  <div data-scroll-tabs="steps">
     <div data-scroll-tabs-stage>
       <nav class="healder-phase-nav" aria-label="Reminder journey">
         {phases.map((phase, index) => <button type="button" data-phase={index} aria-controls="healder-flow-panel" aria-current={index === 0 ? 'step' : undefined}>
@@ -105,7 +105,11 @@ const initial = steps[0];
       image.src = `/images/healder-flow/${current.image}`;
       image.alt = `${current.screen} screen in the Healder app for the ${current.role.toLowerCase()}`;
     };
-    const navigate = (index: number) => {screenIndex = index; render();};
+    const navigate = (index: number) => {
+      if (index === screenIndex) return;
+      screenIndex = index;
+      render();
+    };
     phaseButtons.forEach((button, index) => {
       button.addEventListener('click', () => navigate(phases[index].start));
       button.addEventListener('keydown', event => {
@@ -128,8 +132,6 @@ const initial = steps[0];
     }));
     render();
     const track = flow.querySelector<HTMLElement>('[data-scroll-tabs]')!;
-    pinTabs(track, phases.length, index => {
-      if (!phaseButtons[index].hasAttribute('aria-current')) navigate(phases[index].start);
-    });
+    pinTabs(track, steps.length, navigate);
   }
 </script>

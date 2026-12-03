@@ -44,20 +44,19 @@ const icons = [
   { label: 'Playground', x: null },
 ];
 
-// Use the supplied PNGs and crop the remaining specimens from the original board.
 const componentGroups = [
   [
-    { area: 'buttons', label: 'Native buttons', alt: 'Active Glass and Active Prominent buttons', image: { file: 'native-buttons.png', width: 199, height: 104 } },
-    { area: 'filters', label: 'Filters', alt: 'All, Not in use, and Expiring soon chips', box: [50, 329, 367, 60] },
-    { area: 'badges', label: 'Status badges', alt: 'In use and Not in use badges', box: [266, 456, 180, 36] },
+    { area: 'buttons', label: 'Native buttons', alt: 'Active Glass and Active Prominent buttons', file: 'native-buttons.png', width: 199, height: 104 },
+    { area: 'filters', label: 'Filters', alt: 'All, Not in use, and Expiring soon chips', file: 'filters.png', width: 367, height: 60 },
+    { area: 'badges', label: 'Status badges', alt: 'In use and Not in use badges', file: 'status-badges.png', width: 180, height: 36 },
   ],
   [
-    { area: 'card', label: 'Product card', alt: 'Laneige product card with an expiry badge, brand, and product-name labels', image: { file: 'product-card.png', width: 180, height: 180 } },
+    { area: 'card', label: 'Product card', alt: 'Laneige product card with an expiry badge, brand, and product-name labels', file: 'product-card-hd.png', width: 180, height: 180 },
   ],
   [
-    { area: 'progress', label: 'Progress bar', alt: 'Status Summary and Days remaining above the shelf-life progress bar', box: [511, 165, 376, 47] },
-    { area: 'dates', label: 'Product dates', alt: 'Opened date, period after opening, and expiration date cards', box: [511, 271, 376, 140] },
-    { area: 'reminder', label: 'Reminder row', alt: 'Set Reminder row with None selected', box: [511, 471, 376, 60] },
+    { area: 'progress', label: 'Progress bar', alt: 'Status Summary and Days remaining above the shelf-life progress bar', file: 'progress-bar.png', width: 376, height: 47 },
+    { area: 'dates', label: 'Product dates', alt: 'Opened date, period after opening, and expiration date cards', file: 'product-dates.png', width: 376, height: 140 },
+    { area: 'reminder', label: 'Reminder row', alt: 'Set Reminder row with None selected', file: 'reminder-row.png', width: 376, height: 60 },
   ],
 ];
 ---
@@ -117,8 +116,8 @@ const componentGroups = [
             <dl class="type-scale">
               {group.map(({ label, size, weight, style }) => (
                 <div>
-                  <dt style={`font-size: ${size / 16}rem; font-weight: ${weight}`}>{label}</dt>
-                  <dd class="spec-label">{size}px · {style}</dd>
+                  <dt class="spec-label">{size}px · {style}</dt>
+                  <dd style={`font-size: ${size / 16}rem; font-weight: ${weight}`}>{label}</dd>
                 </div>
               ))}
             </dl>
@@ -163,17 +162,10 @@ const componentGroups = [
         <div class="component-specimens">
           {componentGroups.map(group => (
             <div class="component-group">
-              {group.map(({ area, label, alt, box, image }) => (
-                <figure class="component-sample" style={`--specimen-area: ${area}`}>
+              {group.map(({ area, label, alt, file, width, height }) => (
+                <figure class:list={['component-sample', { 'component-sample-compact': area === 'dates' }]} style={`--specimen-area: ${area}; --specimen-width: ${width}px`}>
                   <figcaption>{label}</figcaption>
-                  {box && (
-                    <svg viewBox={box.join(' ')} width={box[2]} height={box[3]} role="img" aria-label={alt} focusable="false">
-                      <image href={`${assets}/components.svg`} width="937" height="658" />
-                    </svg>
-                  )}
-                  {image && (
-                    <img src={`${assets}/${image.file}`} alt={alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
-                  )}
+                  <img src={`${assets}/${file}`} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
                 </figure>
               ))}
             </div>

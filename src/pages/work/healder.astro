@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import CaseDetails from '../../components/CaseDetails.astro';
 import CaseNavigation from '../../components/CaseNavigation.astro';
+import NextProject from '../../components/NextProject.astro';
 import PortfolioFooter from '../../components/PortfolioFooter.astro';
 import ProjectHeading from '../../components/ProjectHeading.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
@@ -29,21 +30,20 @@ import '../../styles/case-story.css';
             <figcaption><strong>Older adult</strong><span>Receives the reminder</span></figcaption>
           </figure>
         </div>
-        <CaseDetails role="Product Designer" status="App Store" platform="Mobile app" year="2026" />
+        <CaseDetails role="Product Designer" status="App Store" platform="iOS App" year="2026" />
       </div>
 
       <CaseNavigation links={[['Overview', 'healder-overview'], ['My contribution', 'healder-contribution'], ['Visual direction', 'healder-visual-direction'], ['Key features', 'healder-decisions'], ['User flow', 'healder-user-flow'], ['Reflection', 'healder-reflection']]} />
 
       <section class="case-story-section healder-context" id="healder-overview" data-case-section aria-labelledby="healder-context-title">
-        <h2 id="healder-context-title">Managing daily routines alone</h2>
-        <p>When adult children move out or spend the day at work, an older parent may spend much of the day at home alone. It can be hard to remember a change in medication time or keep track of an appointment, especially when the usual routine changes.</p>
-        <p>Between visits, a family caregiver may only find out what happened by calling. If a reminder is still pending and their parent is hard to reach, they have to decide whether to give them more time or check in sooner.</p>
+        <h2 id="healder-context-title">It’s easy to worry about an older parent who’s home alone</h2>
+        <p>Adult children who live apart or spend the day at work can’t always tell whether their parent has taken their medication or kept up with their daily routine. Between check-ins, they may wonder whether to call.</p>
       </section>
 
       <div class="healder-summary case-story-rule">
         <section>
           <h2>How Healder works</h2>
-          <p>The caregiver schedules a reminder and the older adult marks it complete on their phone. The caregiver sees what’s done or pending in <strong>Daily Check-In</strong>.</p>
+          <p>A caregiver sets the schedule. The older adult receives a reminder on their phone when it’s due and can mark it complete. The caregiver can follow their progress in <strong>Daily Check-In</strong>.</p>
         </section>
         <section id="healder-contribution" data-case-section aria-labelledby="healder-contribution-title">
           <h2 id="healder-contribution-title">My contribution</h2>
@@ -54,8 +54,8 @@ import '../../styles/case-story.css';
       <section class="case-story-section" id="healder-visual-direction" data-case-section aria-labelledby="healder-visual-title">
         <h2 id="healder-visual-title">Visual direction</h2>
         <div class="healder-direction-grid">
-          <img src="/images/healder-typography.png" alt="Healder typography guide using SF Pro" loading="lazy" decoding="async" />
-          <img src="/images/healder-color-palette.png" alt="Healder color palette with soft blue tones and a red accent" loading="lazy" decoding="async" />
+          <img src="/images/healder-typography-hd.png" width="1190" height="758" alt="Healder’s SF Pro type scale uses 28px bold display titles, 22px bold section headings, 17px regular and bold body text, and 15px regular and semibold secondary text." loading="lazy" decoding="async" />
+          <img src="/images/healder-color-palette-hd.png" width="1190" height="759" alt="Healder’s color palette uses soft blues, bright blue for actions, white and black for text, and red for emergencies." loading="lazy" decoding="async" />
         </div>
       </section>
 
@@ -68,25 +68,25 @@ import '../../styles/case-story.css';
               <p>The caregiver chooses what the reminder says and when it appears on the older adult’s phone.</p>
             </div>
             <div class="healder-decision-detail healder-decision-schedule">
-              <img src="/images/healder-flow/2026-12-01/reminder-details-vitamin-d.png" width="402" height="874" loading="lazy" decoding="async" alt="Reminder scheduling form showing date controls and a reminder set for 11:00 AM." />
+              <img src="/images/healder-flow/2026-12-01/reminder-details-vitamin-d.png" width="402" height="874" loading="lazy" decoding="async" alt="The Reminder Details form shows a Vitamin D reminder with dosage, meal instructions, start and end dates, and a time of 11:00 AM." />
             </div>
           </article>
           <article class="case-story-decision">
             <div>
-              <h3>Mark a reminder complete</h3>
-              <p>Older adults can mark a reminder complete or snooze it from the reminder screen.</p>
+              <h3>Get a reminder with medication details</h3>
+              <p>Older adults get a reminder at the scheduled time, with a photo of the medication, the dose, and instructions for taking it.</p>
             </div>
             <div class="healder-decision-detail healder-decision-action">
-              <img src="/images/healder-flow/2026-12-01/vitamin-d-popup-mark-complete.png" width="402" height="874" loading="lazy" decoding="async" alt="The reminder screen shows Snooze and Mark as Complete beneath the reminder time." />
+              <img src="/images/healder-flow/2026-12-01/vitamin-d-popup-mark-complete.png" width="402" height="874" loading="lazy" decoding="async" alt="The Vitamin D reminder shows a photo of the bottle, dosage and meal instructions, the reminder time, and buttons to snooze or mark it complete." />
             </div>
           </article>
           <article class="case-story-decision">
             <div>
-              <h3>Check what’s done or pending</h3>
-              <p>Caregivers use <strong>Daily Check-In</strong> to see which reminders are complete and which are still pending.</p>
+              <h3>See progress in Daily Check-In</h3>
+              <p>Family caregivers can see which reminders are marked complete and how many times a recurring reminder has been checked off.</p>
             </div>
             <div class="healder-decision-detail healder-decision-dashboard">
-              <img src="/images/healder-flow/2026-12-01/daily-check-in-complete.png" width="402" height="874" loading="lazy" decoding="async" alt="The caregiver dashboard shows a checkmark beside Vitamin D and a pending count for the doctor appointment." />
+              <img src="/images/healder-flow/2026-12-01/daily-check-in-complete.png" width="500" height="1088" loading="lazy" decoding="async" alt="Daily Check-In shows checkmarks for Vitamin D and Morning Milk, zero of one for Doctor Appointment, and one of two for both Antibiotics and Paracetamol." />
             </div>
           </article>
         </div>
@@ -101,6 +101,7 @@ import '../../styles/case-story.css';
           <div><dt>Caregiver alerts</dt><dd>I’d explore when smartwatch alerts could help caregivers respond while respecting the older adult’s privacy.</dd></div>
         </dl>
       </section>
+      <NextProject />
     </section>
   </main>
   <PortfolioFooter />

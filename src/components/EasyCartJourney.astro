@@ -34,7 +34,7 @@ const stages = [
     <h2 id="easycart-flow-title">User flow</h2>
     <p>Follow a shopping trip from the pairing screen to the assigned cashier.</p>
   </div>
-  <div data-scroll-tabs>
+  <div data-scroll-tabs="steps">
     <div data-scroll-tabs-stage>
       <div class="ec-stages" role="tablist" aria-label="Shopping journey stages">
         {stages.map((stage, index) => (
@@ -62,9 +62,8 @@ const stages = [
               </List>
             );
           })}
-          <div class="ec-story" aria-live="polite" aria-atomic="true">
+          <div aria-live="polite" aria-atomic="true">
             <h3 class="ec-visually-hidden" data-ec-title tabindex="-1">Start at the pairing screen.</h3>
-            <p data-ec-note hidden></p>
           </div>
         </div>
         <div class="ec-preview">
@@ -84,7 +83,6 @@ const stages = [
             </div>
             <img class="ec-device-frame" src="/images/easycart-flow/ipad-pro-m4-frame.png" alt="" width="1320" height="940" loading="lazy" />
           </div>
-          <p class="ec-preview-note" data-ec-map-note hidden>Select a category, aisle, or number to highlight its location.</p>
           <div class="ec-actions" data-ec-actions aria-label="Actions in this screen"></div>
         </div>
       </div>
@@ -112,6 +110,8 @@ const stages = [
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
     const stepLists = [...root.querySelectorAll<HTMLElement>('[data-ec-stage-steps]')];
     const stepButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-ec-step]')];
+    const scrollSteps = stepButtons.map(button => button.dataset.ecStep!);
+    const guestScrollSteps = scrollSteps.filter(id => id !== 'list');
     const shoppingListRow = get('[data-ec-step="list"]').closest('li')!;
     const promotionStepLabel = get('[data-ec-step="discount"] .ec-step-label');
     const promotionAction = promotionStepLabel.textContent;
@@ -210,6 +210,31 @@ const stages = [
       }
       showStep(['pairing', 'offer', 'review'][index]);
     }
+    function showScrollStep(index: number) {
+      const steps = state.mode === 'guest' ? guestScrollSteps : scrollSteps;
+      const id = steps[Math.min(index, steps.length - 1)];
+      if (id === 'pairing') {
+        go({ ...initial(), mode: state.mode }, false);
+        return;
+      }
+
+      const mode = state.mode ?? 'paired';
+      switch (id) {
+        case 'empty':
+        case 'offer':
+        case 'discount':
+        case 'recommendation':
+          go({ ...initial(), view: 'cart', mode, cart: id, cartStep: id }, false);
+          break;
+        case 'map':
+        case 'list':
+        case 'review':
+        case 'cashier':
+          go({ ...initial(), view: id, mode, cart: 'recommendation', cartStep: 'recommendation' }, false);
+          break;
+      }
+    }
+
     const actionButton = ({ label, id }: Action) => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -322,10 +347,8 @@ const stages = [
         if (id === currentStep) step.setAttribute('aria-current', phase === 1 ? 'true' : 'step');
         else step.removeAttribute('aria-current');
       }
-      get('[data-ec-map-note]').hidden = state.view !== 'map';
       let title = '';
       let caption = '';
-      let note = '';
       let actions: Action[] = [];
 
       if (state.view === 'pairing') {
@@ -345,23 +368,19 @@ const stages = [
 
         if (state.cart === 'empty') {
           title = 'Cart ready to scan';
-          note = 'Tap the scanner to add products.';
           hotspot('Scan products', 'offer', 4.5, 25.3, 31, 44);
         } else if (!hasSpaghetti(state.cart)) {
           hotspot('Scan another product', 'recommendation', 4.5, 25.3, 31, 44);
         }
         if (hasPromotion(state.cart)) {
           title = 'The Indomie discount is applied';
-          note = 'Keep scanning or select Finish Shopping.';
         } else if (state.cart !== 'empty') {
           title = 'An Indomie offer is available';
-          note = 'The cart applies 17% off once it has 5 packs of Indomie.';
           hotspot('Add 4 more Indomie', 'discount', 55, 37, 4, 8);
         }
         if (hasSpaghetti(state.cart)) {
           if (state.cartStep === 'recommendation') {
             title = 'Spaghetti added. A related product is suggested.';
-            note = 'Scanning spaghetti suggests a related product.';
           }
           if (hasPromotion(state.cart)) {
             hotspot('Find Product · Grocery', 'find', 89, 75, 8, 5);
@@ -373,7 +392,6 @@ const stages = [
         }
         if (state.removed) {
           title = 'Spaghetti removed';
-          note = 'Rescanning the spaghetti removes it and updates the total.';
         }
 
         hotspot('Open Store Map', 'map', 3, 89, 4.5, 6.5);
@@ -410,9 +428,6 @@ const stages = [
       }
 
       get('[data-ec-title]').textContent = title;
-      const noteElement = get('[data-ec-note]');
-      noteElement.textContent = note;
-      noteElement.hidden = !note;
       renderImage.setAttribute('aria-label', caption);
       const actionGroup = get('[data-ec-actions]');
       actionGroup.replaceChildren(...actions.map(actionButton));
@@ -437,6 +452,6 @@ const stages = [
     });
     get('[data-ec-cashier]').addEventListener('click',()=>run('cashier'));
     render();
-    pinTabs(get('[data-scroll-tabs]'), tabs.length, showStage);
+    pinTabs(get('[data-scroll-tabs]'), scrollSteps.length, showScrollStep);
   }
 </script>

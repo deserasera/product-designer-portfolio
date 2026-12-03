@@ -1,17 +1,12 @@
 ---
-interface ScreenImage {
+interface Screenshot {
+  label?: string;
   src: string;
   alt: string;
   width: number;
   height: number;
   needsIphoneFrame?: boolean;
-  caption?: string;
-}
-
-interface Screenshot extends ScreenImage {
-  label?: string;
-  followUp?: ScreenImage;
-  notes: Array<{ title: string; body: Array<string | { emphasis: string }> }>;
+  notes: Array<{ title: string; body: Array<string | { emphasis: string } | { label: string }> }>;
 }
 
 type WorkflowStep = string | { role: string; action: string };
@@ -80,26 +75,19 @@ const views = [
               ) : (
                 <>
                   <figcaption class="comparison-fallback-caption">{label}</figcaption>
-                  <div class:list={['comparison-captures', { 'comparison-captures-paired': content.followUp }]}>
-                    {(content.followUp ? [content, content.followUp] : [content]).map((capture) => (
-                      <div>
-                        <div class:list={['comparison-device', { 'comparison-device-framed': capture.needsIphoneFrame }]}>
-                          <img class="comparison-screen" src={capture.src} alt={capture.alt} width={capture.width} height={capture.height} loading="lazy" decoding="async" />
-                          {capture.needsIphoneFrame && (
-                            <img
-                              class="comparison-iphone-frame"
-                              src="/images/healder-flow/iphone-17-frame.png"
-                              width="450"
-                              height="920"
-                              alt=""
-                              loading="lazy"
-                              decoding="async"
-                            />
-                          )}
-                        </div>
-                        {capture.caption && <p class="comparison-capture-caption">{capture.caption}</p>}
-                      </div>
-                    ))}
+                  <div class:list={['comparison-device', { 'comparison-device-framed': content.needsIphoneFrame }]}>
+                    <img class="comparison-screen" src={content.src} alt={content.alt} width={content.width} height={content.height} loading="lazy" decoding="async" />
+                    {content.needsIphoneFrame && (
+                      <img
+                        class="comparison-iphone-frame"
+                        src="/images/healder-flow/iphone-17-frame.png"
+                        width="450"
+                        height="920"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
                   </div>
                 </>
               )}
@@ -124,7 +112,11 @@ const views = [
                 {content.notes.map(({ title, body }) => (
                   <li>
                     <strong>{title}</strong>
-                    <p>{body.map((part) => typeof part === 'string' ? part : <strong>{part.emphasis}</strong>)}</p>
+                    <p>{body.map((part) => {
+                      if (typeof part === 'string') return part;
+                      if ('label' in part) return <i>{part.label}</i>;
+                      return <strong>{part.emphasis}</strong>;
+                    })}</p>
                   </li>
                 ))}
               </ul>
@@ -326,20 +318,6 @@ const views = [
 
   .comparison-frame figcaption > strong {
     font-size: var(--type-card);
-  }
-
-  .comparison-captures-paired {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(8px, 1.5vw, 18px);
-  }
-
-  .comparison-capture-caption {
-    margin: 8px 0 0;
-    font-size: var(--type-support);
-    font-weight: 600;
-    line-height: var(--leading-control);
-    text-align: center;
   }
 
   .comparison-device {

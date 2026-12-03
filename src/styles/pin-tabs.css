@@ -13,3 +13,25 @@
   inset-block-start: var(--scroll-tabs-top);
   background: var(--paper, white);
 }
+
+@media (min-width: 761px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  [data-scroll-tabs="steps"] {
+    overflow-anchor: none;
+  }
+
+  [data-scroll-tabs="steps"] > [data-scroll-tabs-stage] {
+    display: flex;
+    flex-direction: column;
+    block-size: calc(100dvh - var(--scroll-tabs-top, 112px) - 24px);
+  }
+
+  [data-scroll-tabs="steps"] [role="tablist"] {
+    flex: none;
+  }
+
+  [data-scroll-tabs="steps"] [role="tabpanel"] {
+    flex: 1;
+    min-block-size: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+}

@@ -1,22 +1,26 @@
 ---
-const featureRows = [
+const features = [
   {
-    features: [
-      { title: 'See everything in one place', description: 'Product photos make familiar packaging easy to spot alongside the brand and product name.' },
-      { title: 'Find what needs attention', description: 'Use Not in use and Expiring soon to narrow the inventory.' },
+    title: 'Find and filter products',
+    description: 'Search by product name, or use the Not in use and Expiring soon filters to see which products need attention.',
+    images: [
+      { src: '/images/glacie-features/inventory-filters.png', width: 386, height: 52, alt: 'Inventory filters for All, Not in use, and Expiring soon.' },
+      { src: '/images/glacie-features/inventory-search.png', width: 250, height: 62, alt: 'The inventory search field with a microphone icon.', compact: true },
     ],
-    image: 'expiring-filter.webp',
-    height: 268,
-    alt: 'Expiring soon is selected, with a single product card marked 144 days left.',
   },
   {
-    features: [
-      { title: 'Know how much time is left', description: 'Check the opened date, period after opening, and use-by date in Product Details.' },
-      { title: 'Keep your list up to date', description: 'Search, add, or edit items, and set reminders before they expire.' },
+    title: 'Read product cards at a glance',
+    description: 'Each card shows a product photo, brand, and name. An expiry badge shows how much time is left for products nearing their use-by date.',
+    images: [
+      { src: '/images/glacie-features/inventory-cards-hd.png', width: 1020, height: 518, alt: 'Two inventory cards show product photos and names, with a 144 d left badge on the Laneige Lip Sleeping Mask.' },
     ],
-    image: 'use-by-details.webp',
-    height: 211,
-    alt: 'A progress bar showing 73 days remaining, above cards for the opened date, period after opening, and expiration date.',
+  },
+  {
+    title: 'Set a reminder before expiry',
+    description: 'Open a product’s details and choose Set Reminder to get a heads-up before its use-by date.',
+    images: [
+      { src: '/images/glacie-design/reminder-row.png', width: 1504, height: 240, alt: 'The Set Reminder control in Product Details with None selected.' },
+    ],
   },
 ];
 ---
@@ -25,26 +29,26 @@ const featureRows = [
   <h2 id="glacie-features-title">Key features</h2>
 
   <div class="glacie-feature-list">
-    {featureRows.map(({ features, image, height, alt }) => (
-      <div class="feature-example">
+    {features.map(({ title, description, images }) => (
+      <article class="feature-example">
         <div class="feature-copy">
-          {features.map(({ title, description }) => (
-            <div>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </div>
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </div>
+        <div class="feature-visuals">
+          {images.map(({ src, width, height, alt, compact }) => (
+            <img
+              class:list={['feature-screen', { 'feature-screen-compact': compact }]}
+              src={src}
+              width={width}
+              height={height}
+              alt={alt}
+              loading="lazy"
+              decoding="async"
+            />
           ))}
         </div>
-        <img
-          class="feature-screen"
-          src={`/images/glacie-features/${image}`}
-          width="386"
-          height={height}
-          alt={alt}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
+      </article>
     ))}
   </div>
 </section>

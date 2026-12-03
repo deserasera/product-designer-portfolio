@@ -76,16 +76,6 @@
   border-radius: 12px;
 }
 
-.case-story-source {
-  display: inline-block;
-  margin-block-start: 12px;
-  color: var(--case-story-accent);
-  font-size: var(--type-support);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 @media (max-width: 760px) {
   .case-story-split,
   .case-story-decision {

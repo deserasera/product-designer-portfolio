@@ -1,0 +1,73 @@
+---
+import { projects } from '../data/projects';
+
+const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
+const currentIndex = projects.findIndex(project => project.href === currentPath);
+const next = projects[(currentIndex + 1) % projects.length];
+---
+
+<nav class="next-project" aria-label="Project navigation">
+  <a href={next.href} rel="next">
+    <span class="next-project-copy">
+      <span>Next project</span>
+      <strong>{next.title}</strong>
+    </span>
+    <span class="next-project-arrow" aria-hidden="true">→</span>
+  </a>
+</nav>
+
+<style>
+  .next-project {
+    display: flex;
+    justify-content: flex-end;
+    margin-block-start: clamp(40px, 7vw, 88px);
+  }
+
+  .next-project a {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 54px;
+    padding: 6px 6px 6px 12px;
+    border-radius: 12px;
+  }
+
+  .next-project a:hover {
+    opacity: 1;
+  }
+
+  .next-project a:hover strong {
+    text-decoration: underline;
+    text-underline-offset: .18em;
+  }
+
+  .next-project a:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  .next-project-copy {
+    display: grid;
+    gap: 2px;
+    color: var(--muted);
+    font-size: var(--type-support);
+    text-align: right;
+  }
+
+  .next-project-copy strong {
+    color: var(--ink);
+    font-size: var(--type-card, 1.25rem);
+  }
+
+  .next-project-arrow {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+</style>

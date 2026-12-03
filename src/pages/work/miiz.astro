@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import DesignComparison from '../../components/DesignComparison.astro';
 import CaseDetails from '../../components/CaseDetails.astro';
 import CaseNavigation from '../../components/CaseNavigation.astro';
+import NextProject from '../../components/NextProject.astro';
 import PortfolioFooter from '../../components/PortfolioFooter.astro';
 import ProjectHeading from '../../components/ProjectHeading.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
@@ -20,7 +21,7 @@ import '../../styles/case-intro.css';
       <p class="case-subtitle">A visual merchandising tool for tracking display reviews across stores and keeping feedback with the right photos.</p>
       <div class="miiz-hero-layout case-hero-layout">
         <img class="case-hero miiz-hero" src="/images/miiz-hero.png" alt="MiiZ visual-merchandising workspace inside a retail store" />
-        <CaseDetails role="Product Designer" status="TestFlight Prototype" year="2026" />
+        <CaseDetails role="Product Designer" status="TestFlight Prototype" platform="iOS App" year="2026" />
       </div>
       <CaseNavigation links={[
         ['Overview', 'miiz-overview'],
@@ -54,7 +55,7 @@ import '../../styles/case-intro.css';
           <h2 id="miiz-research-title">Research</h2>
           <div class="case-intro-copy">
             <p>As a team, we did desk research, visited stores, and interviewed visual merchandisers and business owners.</p>
-            <p>We asked one participant to show us how they give feedback on display photos and filmed their walkthrough. Seeing the steps they took helped us map the existing workflow below.</p>
+            <p>We observed how a visual merchandiser reviewed display photos and gave feedback, then mapped their workflow below.</p>
           </div>
           <video class="miiz-story-video" controls muted playsinline loop preload="metadata" width="1280" height="720" aria-label="Store visits and interviews" src="/videos/miiz/research.mp4"></video>
         </div>
@@ -67,7 +68,7 @@ import '../../styles/case-intro.css';
             </article>
             <article>
               <h4>A review could span several messages</h4>
-              <p>In interviews, teams described sharing photos and feedback in group chats. We saw an opportunity to make it easier to tell which stores had sent photos, which displays needed changes, and whether staff had followed up.</p>
+              <p>In interviews, teams described sharing photos and feedback in <u class="miiz-finding-underline">group chats</u>. We saw an opportunity to make it easier to tell which stores had sent photos, which displays needed changes, and whether staff had followed up.</p>
             </article>
           </div>
         </section>
@@ -96,7 +97,7 @@ import '../../styles/case-intro.css';
           ]}
           after={[
             { role: 'Store staff', action: 'Use the display’s reference photo and submit an updated photo in MiiZ.' },
-            { role: 'Visual merchandiser', action: 'Use the store list’s progress bars to check each location, then open the photos that are ready for review.' },
+            { role: 'Visual merchandiser', action: 'Check the progress bars to see which stores have photos ready for review, then open a store’s submissions.' },
             { role: 'Visual merchandiser', action: 'Tap the area that needs a change, add a comment there, and submit the reviews to share them with staff.' },
             { role: 'Store staff', action: 'Open the feedback for that display, make the changes, and resubmit a photo there.' },
           ]}
@@ -105,51 +106,42 @@ import '../../styles/case-intro.css';
         <DesignComparison
           id="miiz-review-iteration"
           tone="miiz"
-          title="Making review and submission clearer"
+          title="Display list iteration"
           headingLevel={3}
           scrollSteps
           before={{
             label: 'Mid-fi',
             src: '/images/miiz-iterations/store-page-mid-fi.png',
-            alt: 'Seminyak Store mid-fi with In Review, Pending, and Approved on individual display rows.',
+            alt: 'Mid-fi display list with In Review, Pending, and Approved labels on individual rows.',
             width: 402,
             height: 874,
             needsIphoneFrame: true,
             notes: [
               {
-                title: 'Each display showed a status',
-                body: ['The list showed displays in similar rows with labels such as ', { emphasis: 'In Review' }, ' and ', { emphasis: 'Pending' }, '.'],
+                title: 'The statuses were ambiguous',
+                body: [{ label: 'Pending' }, ' left reviewers guessing what was outstanding, how the status differed from ', { label: 'In Review' }, ', and whose turn it was to act.'],
               },
               {
                 title: 'The next action was easy to miss',
-                body: ['The labels described the state. The reviewer still had to work out which photos needed their attention and how to start reviewing.'],
+                body: ['The reviewer still had to work out which photos needed attention and what to do next.'],
               },
             ],
           }}
           after={{
             label: 'Hi-fi',
             src: '/images/miiz-flow/vm-review-list.png',
-            alt: 'Display Photos for Seminyak Store with nine photos pending review, a Review All button, and the pending displays listed below.',
+            alt: 'Display Photos showing nine photos pending review and a Review All button above the list.',
             width: 1608,
             height: 3496,
             needsIphoneFrame: true,
-            caption: 'Ready to review',
-            followUp: {
-              src: '/images/miiz-flow/review-ready.png',
-              alt: 'Display Photos after review shows nine photos reviewed, six approved, three changes requested, and Submit 9 Reviews.',
-              width: 1608,
-              height: 3496,
-              needsIphoneFrame: true,
-              caption: 'Ready to submit',
-            },
             notes: [
               {
-                title: 'Start with the photos waiting for review',
-                body: ['Display Photos shows how many photos are waiting. ', { emphasis: 'Review All' }, ' opens the first photo in that set.'],
+                title: 'The summary shows what needs action',
+                body: ['The count shows how many photos need attention, and ', { label: 'Review All' }, ' makes the action clear for the full set.'],
               },
               {
-                title: 'Return to the same page to send the reviews',
-                body: ['After the last photo, the reviewer returns to Display Photos. The summary shows the decisions, and ', { emphasis: 'Submit 9 Reviews' }, ' sends the full set to store staff.'],
+                title: 'The action changes when the reviews are ready',
+                body: ['After reviewing the photos, the reviewer returns to the same summary. The button changes to ', { label: 'Submit 9 Reviews' }, ' to send the full set to store staff.'],
               },
             ],
           }}
@@ -168,7 +160,7 @@ import '../../styles/case-intro.css';
       <section id="miiz-journey" data-case-section aria-labelledby="miiz-review-title">
         <div class="case-overview miiz-story-row" id="miiz-review-screens">
           <h2 id="miiz-review-title">User flow</h2>
-          <p>Follow one review at Seminyak Store. Switch between the visual merchandiser and store staff to see how a display update moves from the reference photo through feedback and revision.</p>
+          <p>Follow a display review from the reference photos to feedback and revisions. The walkthrough shows what the visual merchandiser and store staff do at each stage.</p>
           <video class="miiz-story-video" controls muted playsinline loop preload="metadata" width="1280" height="720" aria-label="MiiZ product walkthrough" src="/videos/miiz/app-workflow.mp4"></video>
         </div>
         <MiizFlowDiagram />
@@ -184,7 +176,7 @@ import '../../styles/case-intro.css';
       <section class="simple-section miiz-outcome" id="miiz-outcome" data-case-section aria-labelledby="miiz-outcome-title">
         <h2 id="miiz-outcome-title">Project outcome</h2>
         <p>Our team built MiiZ in one month and released it to <strong>TestFlight</strong> for testing.</p>
-        <p>We presented MiiZ at a public exhibition at the Apple Developer Academy office. The event welcomed <strong>500+ local and international guests</strong>. I was in charge of the booth decoration, while the rest of the exhibition work was shared across the team. Our team also gave a short pitch to introduce the app.</p>
+        <p>We presented MiiZ at a public exhibition at the Apple Developer Academy office. The event welcomed <strong>500+ local and international guests</strong>. I handled the booth decoration, and our team gave a short pitch to introduce the app.</p>
         <div class="miiz-exhibition-gallery">
           <figure><img src="/images/miiz-exhibition/booth.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="MiiZ exhibition booth with clothing displays, mannequins and demo laptops" /><figcaption>The booth decoration I was in charge of.</figcaption></figure>
           <figure><img src="/images/miiz-exhibition/visitors.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Visitors gathered around the MiiZ booth during the public exhibition" /><figcaption>Visitors at the MiiZ booth.</figcaption></figure>
@@ -196,6 +188,7 @@ import '../../styles/case-intro.css';
         <p>MiiZ taught me to match what’s on a screen to the decision someone needs to make. Choosing which store to review, giving feedback on one display, and sending a set of reviews each call for a different level of detail.</p>
         <p>Walking through the flow with the team helped me see how those decisions connect. I learned to pay attention to what each person needs to see before they act and what the next person needs to pick up the work.</p>
       </section>
+      <NextProject />
     </section>
   </main>
   <PortfolioFooter />

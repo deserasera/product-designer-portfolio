@@ -101,6 +101,10 @@
   line-height: var(--leading-body);
 }
 
+.miiz-finding-underline {
+  text-underline-offset: .15em;
+}
+
 #miiz-review-iteration {
   margin-block-end: clamp(24px, 4vw, 48px);
 }

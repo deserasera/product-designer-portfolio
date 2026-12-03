@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import DesignComparison from '../../components/DesignComparison.astro';
 import CaseDetails from '../../components/CaseDetails.astro';
 import CaseNavigation from '../../components/CaseNavigation.astro';
+import NextProject from '../../components/NextProject.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import PortfolioFooter from '../../components/PortfolioFooter.astro';
 import ProjectHeading from '../../components/ProjectHeading.astro';
@@ -29,7 +30,7 @@ const title = isGlacie ? 'Glacié' : isEasyCart ? 'Easy Cart' : placeholderTitle
       <p class="case-subtitle">A skincare inventory app for organising products, tracking opened dates, and checking expiration at a glance.</p>
       <div class="case-heading case-hero-layout glacie-hero-layout">
         <img class="case-heading-image" src="/images/glacie-detail-hero.png" alt="Glacié skincare inventory app" width="1000" height="400" />
-        <CaseDetails role="Product Designer & Developer" status="Coded prototype" platform="iOS app" year="2026" />
+        <CaseDetails role="Product Designer & Developer" status="Coded Prototype" platform="iOS App" year="2026" />
       </div>
       <CaseNavigation tone="glacie" links={[
         ['Background', 'glacie-structure'],
@@ -59,7 +60,7 @@ const title = isGlacie ? 'Glacié' : isEasyCart ? 'Easy Cart' : placeholderTitle
           </section>
           <section class="case-section" id="glacie-contribution" data-case-section>
             <h2>My contribution</h2>
-            <p>I focused on Glacié’s <strong>visual and interaction design</strong>. I developed the app’s visual concept and put product photos, filters, and expiry badges on the inventory screen so people could find the right product with fewer steps.</p>
+            <p>I focused on Glacié’s <strong class="contribution-emphasis">visual and interaction design</strong>. I developed the app’s visual concept and put product photos, filters, and expiry badges on the inventory screen so people could find the right product with fewer steps.</p>
             <p>In the SwiftUI prototype, I also explored a playful interaction. In Playground, saved products appear inside ice cubes that slide and tumble as you tilt the phone. When the cubes collide, they respond with sound and haptic feedback.</p>
           </section>
         </div>
@@ -146,6 +147,7 @@ const title = isGlacie ? 'Glacié' : isEasyCart ? 'Easy Cart' : placeholderTitle
       <ProjectHeading title={title} />
       <p>Case study coming soon.</p>
     </>}
+    <NextProject />
   </main>
   <PortfolioFooter />
 </Base>
@@ -167,6 +169,11 @@ const title = isGlacie ? 'Glacié' : isEasyCart ? 'Easy Cart' : placeholderTitle
 
   .glacie-intro-copy > :last-child {
     margin-block-end: 0;
+  }
+
+  #glacie-contribution .contribution-emphasis {
+    color: #174871;
+    font-weight: 700;
   }
 
   .glacie-context-row {
