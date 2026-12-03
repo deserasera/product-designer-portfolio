@@ -74,30 +74,6 @@
 @media (max-width: 700px) {
   .healder-summary { grid-template-columns: minmax(0, 1fr); }
 }
-.healder-decision-detail {
-  width: min(100%, 270px);
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-}
-.healder-decision-detail img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-}
-.healder-decision-schedule img {
-  aspect-ratio: 402 / 690;
-  object-position: center 35%;
-}
-.healder-decision-action img {
-  aspect-ratio: 402 / 728;
-  object-position: center 88%;
-}
-.healder-decision-dashboard img {
-  aspect-ratio: 500 / 770;
-  object-position: center 26%;
-}
 @media (min-width:721px) {
   .healder-flow-panel { height:min(640px,calc(100dvh - 260px)); min-height:min(400px,calc(100dvh - 250px)); display:flex; flex-direction:column; }
   .healder-flow-stage { flex:1; min-height:0; margin-top:0; grid-template-rows:minmax(0,1fr); }

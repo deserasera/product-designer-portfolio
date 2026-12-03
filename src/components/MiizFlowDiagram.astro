@@ -559,7 +559,7 @@ const payload = JSON.stringify({ previews, actions: miizPreviewActions, loading:
 
   @media (min-width: 761px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
     .diagram-phone {
-      --preview-offset: 384px;
+      --preview-offset: 320px;
     }
 
     .diagram-track {
@@ -570,6 +570,7 @@ const payload = JSON.stringify({ previews, actions: miizPreviewActions, loading:
 
     .diagram-preview {
       max-block-size: 100%;
+      padding-block: 12px;
       overflow-y: auto;
     }
   }

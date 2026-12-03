@@ -17,24 +17,6 @@
   height: auto;
 }
 
-.easycart-case .easycart-feature-gallery {
-  margin-block-start: 24px;
-  row-gap: 32px;
-}
-
-.easycart-feature-gallery p {
-  margin: 0;
-}
-
-.easycart-feature-gallery img {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
-  margin-block-start: 12px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-}
-
 .easycart-case .easycart-prototype > p {
   margin-block: 12px 0;
 }

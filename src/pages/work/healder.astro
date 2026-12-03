@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import CaseDetails from '../../components/CaseDetails.astro';
 import CaseNavigation from '../../components/CaseNavigation.astro';
+import FeatureCarousel from '../../components/FeatureCarousel.astro';
 import NextProject from '../../components/NextProject.astro';
 import PortfolioFooter from '../../components/PortfolioFooter.astro';
 import ProjectHeading from '../../components/ProjectHeading.astro';
@@ -11,6 +12,42 @@ import '../../styles/global.css';
 import '../../styles/healder-flow.css';
 import '../../styles/case-intro.css';
 import '../../styles/case-story.css';
+
+const features = [
+  {
+    title: 'Schedule a reminder',
+    description: 'The caregiver chooses what the reminder says and when it appears on the older adult’s phone.',
+    images: [{
+      src: '/images/healder-flow/2026-12-01/reminder-details-vitamin-d.png',
+      width: 402,
+      height: 874,
+      position: '35%',
+      alt: 'The Reminder Details form shows a Vitamin D reminder with dosage, meal instructions, start and end dates, and a time of 11:00 AM.',
+    }],
+  },
+  {
+    title: 'Get a reminder with medication details',
+    description: 'Older adults get a reminder at the scheduled time, with a photo of the medication, the dose, and instructions for taking it.',
+    images: [{
+      src: '/images/healder-flow/2026-12-01/vitamin-d-popup-mark-complete.png',
+      width: 402,
+      height: 874,
+      position: '88%',
+      alt: 'The Vitamin D reminder shows a photo of the bottle, dosage and meal instructions, the reminder time, and buttons to snooze or mark it complete.',
+    }],
+  },
+  {
+    title: 'See progress in Daily Check-In',
+    description: 'Family caregivers can see which reminders are marked complete and how many times a recurring reminder has been checked off.',
+    images: [{
+      src: '/images/healder-flow/2026-12-01/daily-check-in-complete.png',
+      width: 500,
+      height: 1088,
+      position: '26%',
+      alt: 'Daily Check-In shows checkmarks for Vitamin D and Morning Milk, zero of one for Doctor Appointment, and one of two for both Antibiotics and Paracetamol.',
+    }],
+  },
+];
 ---
 
 <Base title="Healder — Eldia Desera">
@@ -20,7 +57,7 @@ import '../../styles/case-story.css';
       <ProjectHeading title="Healder" />
       <p class="case-subtitle">Shared reminders and check-ins for older adults and their families.</p>
       <div class="healder-hero-layout case-hero-layout">
-        <img src="/images/healder-poster-hero.png" width="1000" height="400" alt="Stay in the loop on your family’s daily routines, even from afar." />
+        <img src="/images/healder-poster-hero.svg" width="1000" height="400" alt="Stay in the loop on your family’s daily routines, even from afar." />
         <CaseDetails role="Product Designer" status="App Store" platform="iOS App" year="2026" />
       </div>
 
@@ -50,38 +87,7 @@ import '../../styles/case-story.css';
         </div>
       </section>
 
-      <section class="case-story-section" id="healder-decisions" data-case-section aria-labelledby="healder-decisions-title">
-        <h2 id="healder-decisions-title">Key features</h2>
-        <div class="case-story-decisions">
-          <article class="case-story-decision">
-            <div>
-              <h3>Schedule a reminder</h3>
-              <p>The caregiver chooses what the reminder says and when it appears on the older adult’s phone.</p>
-            </div>
-            <div class="healder-decision-detail healder-decision-schedule">
-              <img src="/images/healder-flow/2026-12-01/reminder-details-vitamin-d.png" width="402" height="874" loading="lazy" decoding="async" alt="The Reminder Details form shows a Vitamin D reminder with dosage, meal instructions, start and end dates, and a time of 11:00 AM." />
-            </div>
-          </article>
-          <article class="case-story-decision">
-            <div>
-              <h3>Get a reminder with medication details</h3>
-              <p>Older adults get a reminder at the scheduled time, with a photo of the medication, the dose, and instructions for taking it.</p>
-            </div>
-            <div class="healder-decision-detail healder-decision-action">
-              <img src="/images/healder-flow/2026-12-01/vitamin-d-popup-mark-complete.png" width="402" height="874" loading="lazy" decoding="async" alt="The Vitamin D reminder shows a photo of the bottle, dosage and meal instructions, the reminder time, and buttons to snooze or mark it complete." />
-            </div>
-          </article>
-          <article class="case-story-decision">
-            <div>
-              <h3>See progress in Daily Check-In</h3>
-              <p>Family caregivers can see which reminders are marked complete and how many times a recurring reminder has been checked off.</p>
-            </div>
-            <div class="healder-decision-detail healder-decision-dashboard">
-              <img src="/images/healder-flow/2026-12-01/daily-check-in-complete.png" width="500" height="1088" loading="lazy" decoding="async" alt="Daily Check-In shows checkmarks for Vitamin D and Morning Milk, zero of one for Doctor Appointment, and one of two for both Antibiotics and Paracetamol." />
-            </div>
-          </article>
-        </div>
-      </section>
+      <FeatureCarousel id="healder-decisions" class="case-story-section case-story-rule" tone="healder" {features} />
 
       <HealderUserFlow />
 

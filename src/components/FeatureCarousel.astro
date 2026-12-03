@@ -1,0 +1,376 @@
+---
+interface FeatureImage {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  compact?: boolean;
+  position?: string;
+}
+
+interface Props {
+  id: string;
+  class?: string;
+  tone: 'easy-cart' | 'glacie' | 'healder';
+  pin?: boolean;
+  features: {
+    title: string;
+    description: string | (string | { label: string })[];
+    images: FeatureImage[];
+  }[];
+}
+
+const { id, class: className, tone, pin, features } = Astro.props;
+const titleId = `${id}-title`;
+---
+
+<section id={id} class:list={['feature-carousel', className]} data-case-section data-feature-carousel data-tone={tone} aria-labelledby={titleId}>
+  <div class="feature-carousel-track" data-feature-track data-scroll-tabs={pin || undefined}>
+    <div class="feature-carousel-layout" data-scroll-tabs-stage>
+      <h2 id={titleId}>Key features</h2>
+      <div class="feature-carousel-content">
+        <div class="feature-carousel-viewport" data-feature-viewport>
+          {features.map(({ title, description, images }) => (
+            <article class="feature-carousel-slide" data-feature-slide>
+              <div class="feature-carousel-media">
+                {images.map(({ src, width, height, alt, compact, position }) => (
+                  <img src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async" class:list={{ 'feature-carousel-compact': compact }} style={position && `object-position: center ${position}`} />
+                ))}
+              </div>
+              <div class="feature-carousel-copy">
+                <h3>{title}</h3>
+                <p>{typeof description === 'string' ? description : description.map(part => typeof part === 'string' ? part : <em>{part.label}</em>)}</p>
+              </div>
+            </article>
+          ))}
+          <button class="feature-carousel-arrow feature-carousel-previous" type="button" data-feature-move="-1" aria-label="Previous feature" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+          </button>
+          <button class="feature-carousel-arrow feature-carousel-next" type="button" data-feature-move="1" aria-label="Next feature" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+          </button>
+        </div>
+        <span class="feature-carousel-status" role="status" data-feature-status></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .feature-carousel {
+    --feature-accent: var(--case-story-accent, #075734);
+  }
+
+  .feature-carousel[data-tone="glacie"] {
+    --feature-accent: #174871;
+  }
+
+  .feature-carousel[data-tone="healder"] {
+    --feature-accent: #166296;
+  }
+
+  .feature-carousel-track {
+    overflow-anchor: none;
+  }
+
+  .feature-carousel-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(16px, 2vw, 24px);
+  }
+
+  .feature-carousel-layout > h2 {
+    margin: 0;
+    font-size: var(--type-section);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+    text-wrap: balance;
+  }
+
+  .feature-carousel-content {
+    inline-size: min(100%, 840px);
+    justify-self: center;
+    container-type: inline-size;
+  }
+
+  .feature-carousel-slide + .feature-carousel-slide {
+    margin-block-start: 24px;
+  }
+
+  .feature-carousel-media {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 8px;
+  }
+
+  .feature-carousel-media img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 6px;
+  }
+
+  .feature-carousel-media .feature-carousel-compact {
+    inline-size: 65%;
+    justify-self: start;
+  }
+
+  .feature-carousel[data-tone="healder"]:not([data-feature-ready]) .feature-carousel-media {
+    inline-size: min(100%, 232px);
+  }
+
+  .feature-carousel-copy {
+    margin-block-start: 12px;
+  }
+
+  .feature-carousel-copy h3 {
+    margin: 0;
+    font-size: var(--type-card);
+    font-weight: 600;
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+    text-wrap: balance;
+  }
+
+  .feature-carousel-copy p {
+    margin: 8px 0 0;
+    font-size: var(--type-body);
+    line-height: var(--leading-body);
+  }
+
+  [data-feature-ready] .feature-carousel-viewport {
+    --screen-width: min(64cqi, 520px);
+    --screen-height: calc(var(--screen-width) * 834 / 1194);
+    --screen-step: calc(var(--screen-width) * .96 + 14px);
+    --feature-slide-motion: 300ms cubic-bezier(.2, .8, .25, 1);
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px minmax(0, 54ch) 44px minmax(0, 1fr);
+    grid-template-rows: calc(var(--screen-height) + 16px) auto;
+    column-gap: clamp(4px, 1cqi, 12px);
+    overflow: clip;
+  }
+
+  [data-tone="glacie"][data-feature-ready] .feature-carousel-viewport {
+    --screen-width: min(64cqi, 390px);
+    --screen-height: calc(var(--screen-width) * .52);
+    --screen-step: max(31cqi, calc(var(--screen-width) * .96 + 14px));
+  }
+
+  [data-tone="healder"][data-feature-ready] .feature-carousel-viewport {
+    --screen-width: min(52cqi, 232px);
+    --screen-height: calc(var(--screen-width) * 1.74);
+    --screen-step: max(31cqi, calc(var(--screen-width) * .96 + 14px));
+  }
+
+  [data-feature-ready] .feature-carousel-slide {
+    display: contents;
+  }
+
+  [data-feature-ready] .feature-carousel-media {
+    --screen-angle: 0deg;
+    --screen-scale: .84;
+    grid-area: 1 / 1 / 2 / -1;
+    position: relative;
+    place-self: center;
+    inline-size: var(--screen-width);
+    max-block-size: var(--screen-height);
+    opacity: .68;
+    transform: perspective(1080px) translateX(calc(var(--screen-step) * var(--screen-slot) + var(--feature-drag, 0px))) rotateY(var(--screen-angle)) scale(var(--screen-scale));
+    transition: transform var(--feature-slide-motion), opacity 200ms ease;
+    pointer-events: none;
+  }
+
+  [data-feature-ready]:is([data-tone="easy-cart"], [data-tone="healder"]) .feature-carousel-media {
+    block-size: var(--screen-height);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  [data-feature-ready]:is([data-tone="easy-cart"], [data-tone="healder"]) .feature-carousel-media img {
+    block-size: 100%;
+    object-fit: contain;
+  }
+
+  [data-feature-ready][data-tone="healder"] .feature-carousel-media img {
+    object-fit: cover;
+  }
+
+  [data-slot="-1"] .feature-carousel-media {
+    --screen-angle: 18deg;
+  }
+
+  [data-slot="1"] .feature-carousel-media {
+    --screen-angle: -18deg;
+  }
+
+  [data-slot="0"] .feature-carousel-media {
+    --screen-scale: 1;
+    z-index: 1;
+    opacity: 1;
+  }
+
+  [data-slot="-2"] .feature-carousel-media,
+  [data-slot="2"] .feature-carousel-media {
+    visibility: hidden;
+  }
+
+  [data-feature-ready] .feature-carousel-copy {
+    grid-area: 2 / 3;
+    align-self: start;
+    margin-block-start: 8px;
+    text-align: center;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(calc(22px * var(--screen-slot) + var(--feature-drag, 0px) * .3));
+    transition: transform var(--feature-slide-motion), opacity 95ms ease, visibility 0s 95ms;
+  }
+
+  [data-feature-ready] [data-slot="0"] .feature-carousel-copy {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0s, 95ms, 0s;
+  }
+
+  .feature-carousel-arrow:not([hidden]) {
+    grid-row: 2;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    align-self: center;
+    inline-size: 44px;
+    block-size: 44px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--feature-accent);
+    cursor: pointer;
+  }
+
+  .feature-carousel-previous {
+    grid-column: 2;
+  }
+
+  .feature-carousel-next {
+    grid-column: 4;
+  }
+
+  .feature-carousel-arrow svg {
+    inline-size: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .feature-carousel-arrow:focus-visible {
+    outline: 2px solid var(--feature-accent);
+    outline-offset: -2px;
+  }
+
+  .feature-carousel-status {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  [data-feature-ready] .feature-carousel-viewport::before {
+    grid-area: 1 / 1 / 2 / -1;
+    z-index: 1;
+    touch-action: pan-y;
+    cursor: grab;
+    content: '';
+  }
+
+  [data-dragging] :is(.feature-carousel-media, .feature-carousel-copy) {
+    transition: none;
+  }
+
+  [data-dragging] .feature-carousel-viewport::before {
+    cursor: grabbing;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-feature-ready] :is(.feature-carousel-media, .feature-carousel-copy) {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { pinTabs } from '../scripts/pin-tabs';
+
+  for (const carousel of document.querySelectorAll<HTMLElement>('[data-feature-carousel]')) {
+    const track = carousel.querySelector<HTMLElement>('[data-feature-track]')!;
+    const viewport = carousel.querySelector<HTMLElement>('[data-feature-viewport]')!;
+    const slides = [...carousel.querySelectorAll<HTMLElement>('[data-feature-slide]')];
+    const arrows = [...carousel.querySelectorAll<HTMLButtonElement>('[data-feature-move]')];
+    const status = carousel.querySelector<HTMLElement>('[data-feature-status]')!;
+    if (slides.length < 3) continue;
+
+    const normalize = (index: number) => (index + slides.length) % slides.length;
+    const middle = Math.floor(slides.length / 2);
+    let active = 0;
+    let gesture: { id: number; x: number; moving: boolean } | undefined;
+
+    function select(index: number, announce = false) {
+      active = normalize(index);
+      slides.forEach((slide, position) => {
+        const slot = normalize(position - active + middle) - middle;
+        slide.dataset.slot = String(slot);
+        slide.style.setProperty('--screen-slot', String(slot));
+        slide.setAttribute('aria-hidden', String(slot !== 0));
+      });
+      if (announce) {
+        const title = slides[active].querySelector('h3')?.textContent;
+        status.textContent = `${active + 1} of ${slides.length}. ${title}`;
+      }
+    }
+
+    for (const arrow of arrows) {
+      arrow.hidden = false;
+      arrow.addEventListener('click', () => select(active + Number(arrow.dataset.featureMove), true));
+    }
+    carousel.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      select(active + (event.key === 'ArrowRight' ? 1 : -1), true);
+    });
+    viewport.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0 || (event.target as Element).closest('button')) return;
+      gesture = { id: event.pointerId, x: event.clientX, moving: false };
+      viewport.setPointerCapture(event.pointerId);
+    });
+    viewport.addEventListener('pointermove', event => {
+      if (event.pointerId !== gesture?.id) return;
+      const delta = event.clientX - gesture.x;
+      if (Math.abs(delta) < 8 && !gesture.moving) return;
+      gesture.moving = true;
+      carousel.setAttribute('data-dragging', '');
+      viewport.style.setProperty('--feature-drag', `${Math.max(-90, Math.min(90, delta * .55))}px`);
+    });
+
+    function finishDrag(event: PointerEvent, commit: boolean) {
+      if (event.pointerId !== gesture?.id) return;
+      const delta = event.clientX - gesture.x;
+      const move = commit && gesture.moving && Math.abs(delta) > 34;
+      gesture = undefined;
+      carousel.removeAttribute('data-dragging');
+      viewport.style.removeProperty('--feature-drag');
+      if (move) select(active - Math.sign(delta), true);
+    }
+
+    viewport.addEventListener('pointerup', event => finishDrag(event, true));
+    viewport.addEventListener('pointercancel', event => finishDrag(event, false));
+    viewport.addEventListener('lostpointercapture', event => finishDrag(event, false));
+
+    select(0);
+    carousel.setAttribute('data-feature-ready', '');
+    if (track.hasAttribute('data-scroll-tabs')) pinTabs(track, slides.length, select);
+  }
+</script>

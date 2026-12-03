@@ -14,7 +14,7 @@ const stages = [
     optionalFeatures: true,
     steps: [
       ['offer', 'Scan products'],
-      ['discount', 'Add 4 more Indomie'],
+      ['discount', 'Indomie discount applied'],
       ['recommendation', 'Scan another product'],
       ['map', 'Store map'],
       ['list', 'Shopping list'],
@@ -113,8 +113,6 @@ const stages = [
     const scrollSteps = stepButtons.map(button => button.dataset.ecStep!);
     const guestScrollSteps = scrollSteps.filter(id => id !== 'list');
     const shoppingListRow = get('[data-ec-step="list"]').closest('li')!;
-    const promotionStepLabel = get('[data-ec-step="discount"] .ec-step-label');
-    const promotionAction = promotionStepLabel.textContent;
     const mapOverlay = get('[data-ec-map-overlay]');
     const mapSelection = get('[data-ec-map-selection]');
     const currency = (value: number) => `Rp ${new Intl.NumberFormat('id-ID').format(value)}`;
@@ -326,7 +324,6 @@ const stages = [
       get('[data-ec-guest-mask]').hidden=!(state.mode==='guest'&&(state.view==='cart'||state.view==='remove'));
       renderImage.hidden=state.view==='review';
       mapOverlay.hidden = true;
-      promotionStepLabel.textContent = hasPromotion(state.cart) ? 'Indomie discount applied' : promotionAction;
       shoppingListRow.hidden = state.mode !== 'paired';
       const currentStep = {
         pairing: 'pairing', loading: 'pairing', cart: state.cartStep,

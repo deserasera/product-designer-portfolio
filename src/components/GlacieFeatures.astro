@@ -1,4 +1,6 @@
 ---
+import FeatureCarousel from './FeatureCarousel.astro';
+
 const features = [
   {
     title: 'Find and filter products',
@@ -31,30 +33,4 @@ const features = [
 ];
 ---
 
-<section class="case-section glacie-features" id="glacie-features" data-case-section aria-labelledby="glacie-features-title">
-  <h2 id="glacie-features-title">Key features</h2>
-
-  <div class="glacie-feature-list">
-    {features.map(({ title, description, images }) => (
-      <article class="feature-example">
-        <div class="feature-copy">
-          <h3>{title}</h3>
-          <p>{description.map(part => typeof part === 'string' ? part : <i>{part.label}</i>)}</p>
-        </div>
-        <div class="feature-visuals">
-          {images.map(({ src, width, height, alt, compact }) => (
-            <img
-              class:list={['feature-screen', { 'feature-screen-compact': compact }]}
-              src={src}
-              width={width}
-              height={height}
-              alt={alt}
-              loading="lazy"
-              decoding="async"
-            />
-          ))}
-        </div>
-      </article>
-    ))}
-  </div>
-</section>
+<FeatureCarousel id="glacie-features" class="case-section glacie-features" tone="glacie" {features} />

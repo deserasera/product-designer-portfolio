@@ -4,9 +4,37 @@ import '../styles/case-story.css';
 import CaseDetails from './CaseDetails.astro';
 import CaseNavigation from './CaseNavigation.astro';
 import EasyCartJourney from './EasyCartJourney.astro';
+import FeatureCarousel from './FeatureCarousel.astro';
 import ProjectHeading from './ProjectHeading.astro';
 
 const prototypeUrl = 'https://embed.figma.com/proto/gRjxEvqiws4SM9G0qrzEnC/CH4--Tech---Frameworks?node-id=427-2573&scaling=scale-down&content-scaling=fixed&starting-point-node-id=131%3A588&page-id=0%3A1&embed-host=share';
+const features = [
+  {
+    title: 'Scan as you shop',
+    description: 'Scan each item before putting it in the cart. The screen shows what you’ve scanned and updates your running total as you shop.',
+    images: [{ src: '/images/easy-cart-main-screen.png', width: 1194, height: 834, alt: 'The barcode scanner and the cart’s running total appear side by side.' }],
+  },
+  {
+    title: 'See what’s left on your shopping list',
+    description: 'Pair the cart with the supermarket’s app to bring your list onto the cart screen and see what you’ve picked up and what’s still left.',
+    images: [{ src: '/images/easycart-flow/list-remaining.png', width: 1194, height: 834, alt: 'The shopping list with the Remaining Items filter selected.' }],
+  },
+  {
+    title: 'Find products on the store map',
+    description: 'Tap a product category to see which aisles to look in. The map is available in guest mode too.',
+    images: [{ src: '/images/easycart-flow/map-grocery.png', width: 1194, height: 834, alt: 'The store map highlights grocery aisles when the Grocery category is selected.' }],
+  },
+  {
+    title: 'See offers while shopping',
+    description: 'The cart shows quantity discounts and suggests products that go with items you’ve scanned, while you’re still in the aisle.',
+    images: [{ src: '/images/easycart-features/in-cart-promotions.png', width: 554, height: 387, alt: 'A quantity discount on Indomie and a related product suggestion beneath the spaghetti.' }],
+  },
+  {
+    title: 'Review your cart before checkout',
+    description: 'Check your items, savings, and total. The app then shows which cashier to go to for payment.',
+    images: [{ src: '/images/easycart-features/cart-review.png', width: 933, height: 653, alt: 'The cart review lists scanned items, discounts, and the total next to a Proceed to Cashier button.' }],
+  },
+];
 const designSlides = [
   {
     id: 'scanning',
@@ -43,7 +71,7 @@ const designSlides = [
     <img class="easycart-hero-image" src="/images/easycart-poster-hero.png" alt="Easy Cart on a cart-mounted tablet, with four benefits: faster payment, in-cart promos, an interactive store map, and a synced shopping list." width="1600" height="640" />
     <CaseDetails role="Lead Designer" status="TestFlight Prototype" platform="iPadOS App" year="2026" />
   </div>
-  <CaseNavigation links={[['Overview', 'easycart-overview'], ['My contribution', 'easycart-contribution'], ['Key features', 'easycart-features'], ['User flow', 'easycart-flow-section'], ['Prototype', 'easycart-prototype'], ['Design iterations', 'easycart-decisions'], ['Team and app showcase', 'easycart-showcase'], ['Reflection', 'easycart-reflection']]} />
+  <CaseNavigation links={[['Overview', 'easycart-overview'], ['My contribution', 'easycart-contribution'], ['Key features', 'easycart-features'], ['User flow', 'easycart-flow-section'], ['Prototype', 'easycart-prototype'], ['Design iterations', 'easycart-decisions'], ['Team & demo', 'easycart-showcase'], ['Reflection', 'easycart-reflection']]} />
 
   <section class="case-story-section case-story-split" id="easycart-overview" data-case-section aria-labelledby="easycart-overview-title">
     <h2 id="easycart-overview-title">Project overview</h2>
@@ -55,46 +83,7 @@ const designSlides = [
     <p>I designed the <strong>smart cart interface</strong>, from pairing and scanning to the cashier handoff. My work also covered the shopping list, store map, and promotions on the cart.</p>
   </section>
 
-  <section class="case-story-section case-story-rule" id="easycart-features" data-case-section aria-labelledby="easycart-features-title">
-    <h2 id="easycart-features-title">Key features</h2>
-    <dl class="case-story-points easycart-feature-gallery">
-      <div>
-        <dt>Scan as you shop</dt>
-        <dd>
-          <p>Scan each item before putting it in the cart. The screen shows what you’ve scanned and updates your running total as you shop.</p>
-          <img src="/images/easy-cart-main-screen.png" width="1194" height="834" loading="lazy" decoding="async" alt="The barcode scanner and the cart’s running total appear side by side." />
-        </dd>
-      </div>
-      <div>
-        <dt>See what’s left on your shopping list</dt>
-        <dd>
-          <p>Pair the cart with the supermarket’s app to bring your list onto the cart screen and see what you’ve picked up and what’s still left.</p>
-          <img src="/images/easycart-flow/list-remaining.png" width="1194" height="834" loading="lazy" decoding="async" alt="The shopping list with the Remaining Items filter selected." />
-        </dd>
-      </div>
-      <div>
-        <dt>Find products on the store map</dt>
-        <dd>
-          <p>Tap a product category to see which aisles to look in. The map is available in guest mode too.</p>
-          <img src="/images/easycart-flow/map-grocery.png" width="1194" height="834" loading="lazy" decoding="async" alt="The store map highlights grocery aisles when the Grocery category is selected." />
-        </dd>
-      </div>
-      <div>
-        <dt>See offers while shopping</dt>
-        <dd>
-          <p>The cart shows quantity discounts and suggests products that go with items you’ve scanned, while you’re still in the aisle.</p>
-          <img src="/images/easycart-features/in-cart-promotions.png" width="554" height="387" loading="lazy" decoding="async" alt="A quantity discount on Indomie and a related product suggestion beneath the spaghetti." />
-        </dd>
-      </div>
-      <div>
-        <dt>Review your cart before checkout</dt>
-        <dd>
-          <p>Check your items, savings, and total. The app then shows which cashier to go to for payment.</p>
-          <img src="/images/easycart-features/cart-review.png" width="933" height="653" loading="lazy" decoding="async" alt="The cart review lists scanned items, discounts, and the total next to a Proceed to Cashier button." />
-        </dd>
-      </div>
-    </dl>
-  </section>
+  <FeatureCarousel id="easycart-features" class="case-story-section case-story-rule" tone="easy-cart" {features} pin />
 
   <EasyCartJourney />
 
@@ -108,10 +97,10 @@ const designSlides = [
   </section>
 
   <section class="case-story-section case-story-rule" id="easycart-decisions" data-case-section aria-labelledby="easycart-decisions-title">
-    <div class="easycart-iteration-gallery" data-scroll-tabs>
+    <div class="easycart-iteration-gallery" data-easycart-tabs data-scroll-tabs>
       <div class="easycart-iteration-stage" data-scroll-tabs-stage>
         <h2 id="easycart-decisions-title">Design iterations</h2>
-        <div class="easycart-iteration-tabs" role="tablist" aria-label="Design iterations" hidden>
+        <div class="easycart-gallery-tabs" role="tablist" aria-label="Design iterations" hidden>
           {designSlides.map(({ id, title }, index) => (
             <button id={`easycart-iteration-tab-${id}`} type="button" role="tab" aria-selected={index === 0 ? 'true' : 'false'} aria-controls={`easycart-iteration-${id}`} tabindex={index === 0 ? 0 : -1}>{title}</button>
           ))}
@@ -126,7 +115,7 @@ const designSlides = [
   </section>
 
   <section class="case-story-section case-story-rule" id="easycart-showcase" data-case-section aria-labelledby="easycart-showcase-title">
-    <h2 id="easycart-showcase-title">Team and app showcase</h2>
+    <h2 id="easycart-showcase-title">Team &amp; demo</h2>
     <div class="easycart-showcase-gallery">
       <figure>
         <img src="/images/easycart-showcase/app-showcase.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="The Easy Cart demo booth with three project displays and the cart pairing screen open on a tablet." />
@@ -150,30 +139,32 @@ const designSlides = [
 </section>
 
 <style>
-  .easycart-iteration-gallery {
+  [data-easycart-tabs] {
     overflow-anchor: none;
   }
 
   .easycart-iteration-stage {
+    --easycart-gallery-title-gap: 12px;
+    --easycart-gallery-tab-gap: 12px;
     container-type: inline-size;
   }
 
   .easycart-iteration-stage > h2 {
-    margin: 0 0 20px;
+    margin: 0 0 var(--easycart-gallery-title-gap, 20px);
     font-size: var(--type-section);
     line-height: var(--leading-heading);
     letter-spacing: var(--tracking-heading);
     text-wrap: balance;
   }
 
-  .easycart-iteration-tabs:not([hidden]) {
+  .easycart-gallery-tabs:not([hidden]) {
     display: flex;
     column-gap: clamp(8px, 2vw, 24px);
-    margin-block-end: 20px;
+    margin-block-end: var(--easycart-gallery-tab-gap, 20px);
     border-block-end: 1px solid var(--line);
   }
 
-  .easycart-iteration-tabs button {
+  .easycart-gallery-tabs button {
     min-inline-size: 0;
     min-block-size: 48px;
     padding: 8px clamp(6px, 1.4vw, 16px);
@@ -188,17 +179,17 @@ const designSlides = [
     cursor: pointer;
   }
 
-  .easycart-iteration-tabs button:hover,
-  .easycart-iteration-tabs button[aria-selected="true"] {
+  .easycart-gallery-tabs button:hover,
+  .easycart-gallery-tabs button[aria-selected="true"] {
     color: var(--case-story-accent);
   }
 
-  .easycart-iteration-tabs button[aria-selected="true"] {
+  .easycart-gallery-tabs button[aria-selected="true"] {
     border-block-end-color: currentColor;
     font-weight: 600;
   }
 
-  :is(.easycart-iteration-tabs button, .easycart-iteration-panel):focus-visible {
+  :is(.easycart-gallery-tabs button, .easycart-iteration-panel):focus-visible {
     outline: 2px solid var(--case-story-accent);
     outline-offset: -2px;
   }
@@ -209,28 +200,28 @@ const designSlides = [
     block-size: auto;
   }
 
-  [data-iterations-ready] .easycart-iteration-panel {
-    block-size: min(56.25cqi, 500px);
+  [data-tabs-ready] .easycart-iteration-panel {
+    block-size: 56.25cqi;
   }
 
-  [data-iterations-ready] .easycart-iteration-panel img {
+  [data-tabs-ready] .easycart-iteration-panel img {
     block-size: 100%;
     object-fit: contain;
     object-position: left top;
   }
 
   @media (min-width: 761px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
-    [data-iterations-ready] .easycart-iteration-stage {
+    [data-tabs-ready] .easycart-iteration-stage {
       display: flex;
       flex-direction: column;
       max-block-size: calc(100dvh - var(--scroll-tabs-top, 112px) - 24px);
     }
 
-    [data-iterations-ready] :is(.easycart-iteration-stage > h2, .easycart-iteration-tabs) {
+    [data-tabs-ready] .easycart-iteration-stage > :is(h2, .easycart-gallery-tabs) {
       flex: none;
     }
 
-    [data-iterations-ready] .easycart-iteration-panel {
+    [data-tabs-ready] .easycart-iteration-panel {
       min-block-size: 0;
     }
   }
@@ -239,9 +230,9 @@ const designSlides = [
 <script>
   import { pinTabs } from '../scripts/pin-tabs';
 
-  const gallery = document.querySelector<HTMLElement>('.easycart-iteration-gallery');
-  const tabList = gallery?.querySelector<HTMLElement>('[role="tablist"]');
-  if (gallery && tabList) {
+  for (const gallery of document.querySelectorAll<HTMLElement>('[data-easycart-tabs]')) {
+    const tabList = gallery.querySelector<HTMLElement>('[role="tablist"]');
+    if (!tabList) continue;
     const tabs = [...tabList.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
     const panels = [...gallery.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
     function select(index: number) {
@@ -271,8 +262,10 @@ const designSlides = [
     });
 
     select(0);
-    gallery.dataset.iterationsReady = '';
     tabList.hidden = false;
-    pinTabs(gallery, tabs.length, select);
+    gallery.dataset.tabsReady = '';
+    if (gallery.hasAttribute('data-scroll-tabs')) {
+      pinTabs(gallery, tabs.length, select);
+    }
   }
 </script>
