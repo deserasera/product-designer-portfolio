@@ -24,11 +24,6 @@
   --intro-surface: #f7eff3;
 }
 
-.healder-intro {
-  --intro-accent: #174871;
-  --intro-surface: #edf5fa;
-}
-
 .case-overview > h2,
 .case-intro-copy h2 {
   margin: 0;

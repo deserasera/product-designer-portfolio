@@ -2,7 +2,13 @@
 const features = [
   {
     title: 'Find and filter products',
-    description: 'Search by product name, or use the Not in use and Expiring soon filters to see which products need attention.',
+    description: [
+      'Search by product name, or use the ',
+      { label: 'Not in use' },
+      ' and ',
+      { label: 'Expiring soon' },
+      ' filters to see which products need attention.',
+    ],
     images: [
       { src: '/images/glacie-features/inventory-filters.png', width: 386, height: 52, alt: 'Inventory filters for All, Not in use, and Expiring soon.' },
       { src: '/images/glacie-features/inventory-search.png', width: 250, height: 62, alt: 'The inventory search field with a microphone icon.', compact: true },
@@ -10,14 +16,14 @@ const features = [
   },
   {
     title: 'Read product cards at a glance',
-    description: 'Each card shows a product photo, brand, and name. An expiry badge shows how much time is left for products nearing their use-by date.',
+    description: ['Each card shows a product photo, brand, and name. An expiry badge shows how much time is left for products nearing their use-by date.'],
     images: [
       { src: '/images/glacie-features/inventory-cards-hd.png', width: 1020, height: 518, alt: 'Two inventory cards show product photos and names, with a 144 d left badge on the Laneige Lip Sleeping Mask.' },
     ],
   },
   {
     title: 'Set a reminder before expiry',
-    description: 'Open a product’s details and choose Set Reminder to get a heads-up before its use-by date.',
+    description: ['Open a product’s details and choose Set Reminder to get a heads-up before its use-by date.'],
     images: [
       { src: '/images/glacie-design/reminder-row.png', width: 1504, height: 240, alt: 'The Set Reminder control in Product Details with None selected.' },
     ],
@@ -33,7 +39,7 @@ const features = [
       <article class="feature-example">
         <div class="feature-copy">
           <h3>{title}</h3>
-          <p>{description}</p>
+          <p>{description.map(part => typeof part === 'string' ? part : <i>{part.label}</i>)}</p>
         </div>
         <div class="feature-visuals">
           {images.map(({ src, width, height, alt, compact }) => (

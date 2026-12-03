@@ -30,12 +30,12 @@ const stages = [
 ];
 ---
 <section class="ec-journey case-story-section" id="easycart-flow-section" data-case-section data-ec-journey aria-labelledby="easycart-flow-title">
-  <div class="ec-flow-intro">
-    <h2 id="easycart-flow-title">User flow</h2>
-    <p>Follow a shopping trip from the pairing screen to the assigned cashier.</p>
-  </div>
   <div data-scroll-tabs="steps">
     <div data-scroll-tabs-stage>
+      <div class="ec-flow-intro">
+        <h2 id="easycart-flow-title">User flow</h2>
+        <p>Follow a shopping trip from the pairing screen to the assigned cashier.</p>
+      </div>
       <div class="ec-stages" role="tablist" aria-label="Shopping journey stages">
         {stages.map((stage, index) => (
           <button id={`easycart-tab-${index}`} type="button" role="tab" aria-selected={String(index === 0)} tabindex={index === 0 ? 0 : -1} aria-controls="easycart-stage">
