@@ -1,20 +1,10 @@
 .easycart-case {
   --case-story-accent: #075734;
-  padding-block: clamp(28px, 4vw, 42px) 80px;
+  padding-block-end: 80px;
 }
 
-.easycart-case .case-title {
-  margin-block-start: 22px;
-}
-
-.easycart-case .case-subtitle {
-  margin-block-end: clamp(30px, 4vw, 44px);
-}
-
-.easycart-hero-image {
-  display: block;
-  width: 100%;
-  height: auto;
+#easycart-flow-section {
+  margin-block-start: 96px;
 }
 
 .easycart-case .easycart-prototype > p {

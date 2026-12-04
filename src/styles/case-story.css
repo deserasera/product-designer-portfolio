@@ -25,10 +25,6 @@
   margin: 0;
 }
 
-.case-story-points dt {
-  font-weight: 700;
-}
-
 .case-story-points dd,
 .case-story-split p {
   margin: 6px 0 0;

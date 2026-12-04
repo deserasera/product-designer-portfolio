@@ -58,7 +58,7 @@ const features = [
       <p class="case-subtitle">Shared reminders and check-ins for older adults and their families.</p>
       <div class="healder-hero-layout case-hero-layout">
         <img src="/images/healder-poster-hero.svg" width="1000" height="400" alt="Stay in the loop on your family’s daily routines, even from afar." />
-        <CaseDetails role="Product Designer" status="App Store" platform="iOS App" year="2026" />
+        <CaseDetails role="Product Designer" status="App Store" statusUrl="https://apps.apple.com/id/app/healder/id6777429044" platform="iOS App" year="2026" />
       </div>
 
       <CaseNavigation links={[['Overview', 'healder-overview'], ['My contribution', 'healder-contribution'], ['Visual direction', 'healder-visual-direction'], ['Key features', 'healder-decisions'], ['User flow', 'healder-user-flow'], ['Reflection', 'healder-reflection']]} />
@@ -66,18 +66,14 @@ const features = [
       <section class="case-story-section healder-context" id="healder-overview" data-case-section aria-labelledby="healder-context-title">
         <h2 id="healder-context-title">It’s easy to worry about an older parent who’s home alone</h2>
         <p>Adult children who live apart or spend the day at work can’t always tell whether their parent has taken their medication or kept up with their daily routine. Between check-ins, they may wonder whether to call.</p>
+        <h3 class="case-subheading">How Healder works</h3>
+        <p>A caregiver sets the schedule. The older adult receives a reminder on their phone when it’s due and can mark it complete. The caregiver can follow their progress in <strong>Daily Check-In</strong>.</p>
       </section>
 
-      <div class="healder-summary case-story-rule">
-        <section>
-          <h2>How Healder works</h2>
-          <p>A caregiver sets the schedule. The older adult receives a reminder on their phone when it’s due and can mark it complete. The caregiver can follow their progress in <strong>Daily Check-In</strong>.</p>
-        </section>
-        <section id="healder-contribution" data-case-section aria-labelledby="healder-contribution-title">
-          <h2 id="healder-contribution-title">My contribution</h2>
-          <p>As Healder’s <strong>sole designer</strong>, I designed the reminder flow and iOS interface for both roles, and created the app’s visual direction.</p>
-        </section>
-      </div>
+      <section class="case-story-section case-story-split case-story-rule" id="healder-contribution" data-case-section aria-labelledby="healder-contribution-title">
+        <h2 id="healder-contribution-title">My contribution</h2>
+        <p>As Healder’s <strong>sole designer</strong>, I designed the reminder flow and iOS interface for both roles, and created the app’s visual direction.</p>
+      </section>
 
       <section class="case-story-section" id="healder-visual-direction" data-case-section aria-labelledby="healder-visual-title">
         <h2 id="healder-visual-title">Visual direction</h2>
@@ -87,7 +83,7 @@ const features = [
         </div>
       </section>
 
-      <FeatureCarousel id="healder-decisions" class="case-story-section case-story-rule" tone="healder" {features} />
+      <FeatureCarousel id="healder-decisions" class="case-story-section case-story-rule" tone="healder" {features} pin />
 
       <HealderUserFlow />
 

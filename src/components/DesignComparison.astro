@@ -37,7 +37,7 @@ const views = [
 ---
 <section class:list={['design-comparison', `comparison-${tone}`, { 'comparison-with-screens': hasScreens, 'comparison-workflow-tabs': workflowTabs }]} id={id} data-case-section data-comparison data-comparison-scroll={scrollSteps && usesTabs ? true : undefined} aria-labelledby={`${id}-title`}>
   <div class="comparison-stage">
-    <Heading class="comparison-title" id={`${id}-title`}>{title}</Heading>
+    <Heading class:list={['comparison-title', { 'case-subheading': headingLevel === 3 }]} id={`${id}-title`}>{title}</Heading>
     {usesTabs && (
       <div class="comparison-segments" role="group" aria-label={hasScreens ? 'Design version' : 'Workflow version'} data-comparison-control hidden>
         {views.map(({ label }, index) => (
@@ -107,11 +107,11 @@ const views = [
         <div class="comparison-state-notes" id={`${id}-notes`}>
           {views.map(({ label, content }, index) => !Array.isArray(content) && (
             <div data-comparison-notes data-active={index === 0}>
-              <NotesHeading class="comparison-notes-title">{label}</NotesHeading>
+              <NotesHeading class:list={['comparison-notes-title', headingLevel === 3 ? 'case-item-heading' : 'case-subheading']}>{label}</NotesHeading>
               <ul role="list">
                 {content.notes.map(({ title, body }) => (
                   <li>
-                    <strong>{title}</strong>
+                    <strong class="case-item-heading">{title}</strong>
                     <p>{body.map((part) => {
                       if (typeof part === 'string') return part;
                       if ('label' in part) return <i>{part.label}</i>;
@@ -238,10 +238,6 @@ const views = [
     line-height: var(--leading-heading);
     letter-spacing: var(--tracking-heading);
     text-wrap: balance;
-  }
-
-  h3.comparison-title {
-    font-size: var(--type-subheading);
   }
 
   [data-comparison-pinned]::after {
@@ -505,11 +501,6 @@ const views = [
   .comparison-state-notes li + li {
     padding-block-start: 16px;
     border-block-start: 1px solid var(--line);
-  }
-
-  .comparison-state-notes li > strong {
-    font-size: var(--type-card);
-    font-weight: 600;
   }
 
   .comparison-state-notes p strong {

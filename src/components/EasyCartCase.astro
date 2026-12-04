@@ -71,7 +71,16 @@ const designSlides = [
     <img class="easycart-hero-image" src="/images/easycart-poster-hero.png" alt="Easy Cart on a cart-mounted tablet, with four benefits: faster payment, in-cart promos, an interactive store map, and a synced shopping list." width="1600" height="640" />
     <CaseDetails role="Lead Designer" status="TestFlight Prototype" platform="iPadOS App" year="2026" />
   </div>
-  <CaseNavigation links={[['Overview', 'easycart-overview'], ['My contribution', 'easycart-contribution'], ['Key features', 'easycart-features'], ['User flow', 'easycart-flow-section'], ['Prototype', 'easycart-prototype'], ['Design iterations', 'easycart-decisions'], ['Team & demo', 'easycart-showcase'], ['Reflection', 'easycart-reflection']]} />
+  <CaseNavigation links={[
+    ['Overview', 'easycart-overview'],
+    ['My contribution', 'easycart-contribution'],
+    ['Key features', 'easycart-features'],
+    ['User flow', 'easycart-flow-section'],
+    ['Design iterations', 'easycart-decisions'],
+    ['Team & demo', 'easycart-showcase'],
+    ['Reflection', 'easycart-reflection'],
+    ['Prototype', 'easycart-prototype'],
+  ]} />
 
   <section class="case-story-section case-story-split" id="easycart-overview" data-case-section aria-labelledby="easycart-overview-title">
     <h2 id="easycart-overview-title">Project overview</h2>
@@ -86,15 +95,6 @@ const designSlides = [
   <FeatureCarousel id="easycart-features" class="case-story-section case-story-rule" tone="easy-cart" {features} pin />
 
   <EasyCartJourney />
-
-  <section class="case-story-section case-story-rule easycart-prototype" id="easycart-prototype" data-case-section aria-labelledby="easycart-prototype-title">
-    <h2 id="easycart-prototype-title">Figma prototype</h2>
-    <p>Explore the connected-cart interaction directly in the Figma prototype, starting from the pairing screen.</p>
-    <div class="prototype-embed easycart-prototype-embed">
-      <iframe title="Easy Cart interactive Figma prototype" src={prototypeUrl} loading="lazy" allowfullscreen></iframe>
-    </div>
-    <p class="prototype-links"><a href={prototypeUrl.replace('https://embed.figma.com/proto/', 'https://www.figma.com/proto/')} target="_blank" rel="noreferrer">Open the prototype in Figma ↗</a></p>
-  </section>
 
   <section class="case-story-section case-story-rule" id="easycart-decisions" data-case-section aria-labelledby="easycart-decisions-title">
     <div class="easycart-iteration-gallery" data-easycart-tabs data-scroll-tabs>
@@ -136,6 +136,14 @@ const designSlides = [
     </dl>
   </section>
 
+  <section class="case-story-section case-story-rule easycart-prototype" id="easycart-prototype" data-case-section aria-labelledby="easycart-prototype-title">
+    <h2 id="easycart-prototype-title">Try the prototype</h2>
+    <p>Explore the connected-cart interaction directly in the Figma prototype, starting from the pairing screen.</p>
+    <div class="prototype-embed easycart-prototype-embed">
+      <iframe title="Easy Cart interactive Figma prototype" src={prototypeUrl} loading="lazy" allowfullscreen></iframe>
+    </div>
+    <p class="prototype-links"><a href={prototypeUrl.replace('https://embed.figma.com/proto/', 'https://www.figma.com/proto/')} target="_blank" rel="noreferrer">Open the prototype in Figma <span aria-hidden="true">↗</span></a></p>
+  </section>
 </section>
 
 <style>

@@ -19,8 +19,8 @@ import '../../styles/case-intro.css';
     <section class="simple-case miiz-case">
       <ProjectHeading title="MiiZ" />
       <p class="case-subtitle">A visual merchandising tool for tracking display reviews across stores and keeping feedback with the right photos.</p>
-      <div class="miiz-hero-layout case-hero-layout">
-        <img class="case-hero miiz-hero" src="/images/miiz-hero.png" alt="MiiZ visual-merchandising workspace inside a retail store" />
+      <div class="case-hero-layout">
+        <img src="/images/miiz-hero.png" width="1000" height="400" alt="MiiZ visual-merchandising workspace inside a retail store" />
         <CaseDetails role="Product Designer" status="TestFlight Prototype" platform="iOS App" year="2026" />
       </div>
       <CaseNavigation links={[
@@ -60,14 +60,14 @@ import '../../styles/case-intro.css';
           <video class="miiz-story-video" controls muted playsinline loop preload="metadata" width="1280" height="720" aria-label="Store visits and interviews" src="/videos/miiz/research.mp4"></video>
         </div>
         <section class="miiz-findings miiz-intro" id="miiz-findings" aria-labelledby="miiz-findings-title">
-          <h3 id="miiz-findings-title">Research findings</h3>
+          <h3 class="case-subheading" id="miiz-findings-title">Research findings</h3>
           <div class="miiz-finding-list">
             <article>
-              <h4>Photo updates were already part of the routine</h4>
+              <h4 class="case-item-heading">Photo updates were already part of the routine</h4>
               <p>Across the workflows we documented, store staff already took photos to show how displays looked after setup or changes.</p>
             </article>
             <article>
-              <h4>A review could span several messages</h4>
+              <h4 class="case-item-heading">A review could span several messages</h4>
               <p>In interviews, teams described sharing photos and feedback in <u class="miiz-finding-underline">group chats</u>. We saw an opportunity to make it easier to tell which stores had sent photos, which displays needed changes, and whether staff had followed up.</p>
             </article>
           </div>
@@ -106,7 +106,7 @@ import '../../styles/case-intro.css';
         <DesignComparison
           id="miiz-review-iteration"
           tone="miiz"
-          title="Turning the display list into a review queue"
+          title="Refining the review experience"
           headingLevel={3}
           scrollSteps
           before={{

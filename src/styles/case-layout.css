@@ -1,4 +1,30 @@
 /* Section frames and leading copy use the same column as the case hero. */
+.case-with-index .project-heading .case-title {
+  margin: 0;
+}
+
+.case-with-index .case-subtitle {
+  /* Keep the hero aligned when the case introductions wrap to different lines. */
+  min-block-size: 2lh;
+  margin-block: 16px 32px;
+}
+
+@media (1130px <= width < 1200px), (width >= 1360px) {
+  .case-with-index .case-subtitle { min-block-size: 1lh; }
+}
+
+@media (width <= 700px) {
+  .case-with-index .case-subtitle { margin-block-end: 24px; }
+}
+
+@media (width <= 560px) {
+  .case-with-index .case-subtitle { min-block-size: 3lh; }
+}
+
+@media (width < 360px) {
+  .case-with-index .case-subtitle { min-block-size: 4lh; }
+}
+
 :root .case-with-index :is(
   .case-section,
   .simple-section,

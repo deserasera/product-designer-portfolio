@@ -34,21 +34,20 @@ const titleId = `${id}-title`;
             <article class="feature-carousel-slide" data-feature-slide>
               <div class="feature-carousel-media">
                 {images.map(({ src, width, height, alt, compact, position }) => (
-                  <img src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async" class:list={{ 'feature-carousel-compact': compact }} style={position && `object-position: center ${position}`} />
+                  <img src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async" draggable="false" class:list={{ 'feature-carousel-compact': compact }} style={position && `object-position: center ${position}`} />
                 ))}
               </div>
               <div class="feature-carousel-copy">
-                <h3>{title}</h3>
+                <h3 class="case-item-heading">{title}</h3>
                 <p>{typeof description === 'string' ? description : description.map(part => typeof part === 'string' ? part : <em>{part.label}</em>)}</p>
               </div>
             </article>
           ))}
-          <button class="feature-carousel-arrow feature-carousel-previous" type="button" data-feature-move="-1" aria-label="Previous feature" hidden>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
-          </button>
-          <button class="feature-carousel-arrow feature-carousel-next" type="button" data-feature-move="1" aria-label="Next feature" hidden>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
-          </button>
+        </div>
+        <div class="feature-carousel-pagination" role="group" aria-label="Choose a feature" data-feature-pagination hidden>
+          {features.map(({ title }, index) => (
+            <button type="button" aria-label={`${index + 1} of ${features.length}. ${title}`}></button>
+          ))}
         </div>
         <span class="feature-carousel-status" role="status" data-feature-status></span>
       </div>
@@ -59,14 +58,32 @@ const titleId = `${id}-title`;
 <style>
   .feature-carousel {
     --feature-accent: var(--case-story-accent, #075734);
+    --feature-pagination-muted: #657f99;
+    --feature-card-width: min(82cqi, 600px);
+    --feature-screen-width: 520px;
+    --feature-screen-ratio: 1194 / 834;
+    --feature-card-tint: #e6f0f9;
+    --feature-card-border: color-mix(in srgb, var(--feature-accent) 24%, var(--paper));
+  }
+
+  .feature-carousel[data-tone="easy-cart"] {
+    --feature-pagination-muted: #6f8e7c;
+    --feature-card-tint: #eaf3ed;
   }
 
   .feature-carousel[data-tone="glacie"] {
     --feature-accent: #174871;
+    --feature-card-width: min(78cqi, 560px);
+    --feature-screen-width: 390px;
+    --feature-screen-ratio: 1020 / 518;
   }
 
   .feature-carousel[data-tone="healder"] {
     --feature-accent: #166296;
+    --feature-card-width: min(78cqi, 520px);
+    --feature-screen-width: min(52cqi, 232px);
+    --feature-screen-ratio: 100 / 174;
+    --feature-card-tint: #e7f3fb;
   }
 
   .feature-carousel-track {
@@ -76,7 +93,7 @@ const titleId = `${id}-title`;
   .feature-carousel-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(16px, 2vw, 24px);
+    gap: clamp(8px, 1.5vw, 16px);
   }
 
   .feature-carousel-layout > h2 {
@@ -93,6 +110,18 @@ const titleId = `${id}-title`;
     container-type: inline-size;
   }
 
+  .feature-carousel-slide {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 16px;
+    inline-size: var(--feature-card-width);
+    margin-inline: auto;
+    padding: clamp(14px, 2.6cqi, 24px);
+    border: 1px solid var(--feature-card-border);
+    border-radius: 16px;
+    background-color: var(--paper);
+  }
+
   .feature-carousel-slide + .feature-carousel-slide {
     margin-block-start: 24px;
   }
@@ -101,7 +130,10 @@ const titleId = `${id}-title`;
     display: grid;
     align-content: center;
     justify-items: center;
+    place-self: center;
     gap: 8px;
+    inline-size: min(100%, var(--feature-screen-width));
+    aspect-ratio: var(--feature-screen-ratio);
   }
 
   .feature-carousel-media img {
@@ -113,23 +145,27 @@ const titleId = `${id}-title`;
 
   .feature-carousel-media .feature-carousel-compact {
     inline-size: 65%;
-    justify-self: start;
   }
 
-  .feature-carousel[data-tone="healder"]:not([data-feature-ready]) .feature-carousel-media {
-    inline-size: min(100%, 232px);
+  [data-tone="healder"] .feature-carousel-media img {
+    aspect-ratio: var(--feature-screen-ratio);
+    object-fit: cover;
+  }
+
+  @media (min-width: 761px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+    [data-feature-ready] [data-scroll-tabs] .feature-carousel-media {
+      /* Leave room for the pinned title, caption, and pagination on shorter screens. */
+      max-inline-size: calc(max(200px, 100dvh - 470px) * var(--feature-screen-ratio));
+    }
   }
 
   .feature-carousel-copy {
-    margin-block-start: 12px;
+    align-self: start;
+    text-align: center;
   }
 
   .feature-carousel-copy h3 {
     margin: 0;
-    font-size: var(--type-card);
-    font-weight: 600;
-    line-height: var(--leading-heading);
-    letter-spacing: var(--tracking-heading);
     text-wrap: balance;
   }
 
@@ -140,132 +176,85 @@ const titleId = `${id}-title`;
   }
 
   [data-feature-ready] .feature-carousel-viewport {
-    --screen-width: min(64cqi, 520px);
-    --screen-height: calc(var(--screen-width) * 834 / 1194);
-    --screen-step: calc(var(--screen-width) * .96 + 14px);
-    --feature-slide-motion: 300ms cubic-bezier(.2, .8, .25, 1);
-    position: relative;
+    --feature-stack-offset: clamp(10px, 4.8cqi, 42px);
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 44px minmax(0, 54ch) 44px minmax(0, 1fr);
-    grid-template-rows: calc(var(--screen-height) + 16px) auto;
-    column-gap: clamp(4px, 1cqi, 12px);
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: clamp(12px, 2.3cqi, 20px);
+    isolation: isolate;
     overflow: clip;
-  }
-
-  [data-tone="glacie"][data-feature-ready] .feature-carousel-viewport {
-    --screen-width: min(64cqi, 390px);
-    --screen-height: calc(var(--screen-width) * .52);
-    --screen-step: max(31cqi, calc(var(--screen-width) * .96 + 14px));
-  }
-
-  [data-tone="healder"][data-feature-ready] .feature-carousel-viewport {
-    --screen-width: min(52cqi, 232px);
-    --screen-height: calc(var(--screen-width) * 1.74);
-    --screen-step: max(31cqi, calc(var(--screen-width) * .96 + 14px));
+    touch-action: pan-y;
+    cursor: grab;
   }
 
   [data-feature-ready] .feature-carousel-slide {
-    display: contents;
-  }
-
-  [data-feature-ready] .feature-carousel-media {
-    --screen-angle: 0deg;
-    --screen-scale: .84;
-    grid-area: 1 / 1 / 2 / -1;
+    grid-area: 1 / 1;
     position: relative;
-    place-self: center;
-    inline-size: var(--screen-width);
-    max-block-size: var(--screen-height);
-    opacity: .68;
-    transform: perspective(1080px) translateX(calc(var(--screen-step) * var(--screen-slot) + var(--feature-drag, 0px))) rotateY(var(--screen-angle)) scale(var(--screen-scale));
-    transition: transform var(--feature-slide-motion), opacity 200ms ease;
+    margin-block-start: 0;
+    box-shadow: 0 12px 28px -18px color-mix(in srgb, var(--feature-accent) 25%, transparent);
+    transform: translate3d(var(--feature-card-x, 0px), var(--feature-card-y, 0px), 0) rotate(var(--feature-card-angle, 0deg)) scale(var(--feature-card-scale, 1));
     pointer-events: none;
   }
 
-  [data-feature-ready]:is([data-tone="easy-cart"], [data-tone="healder"]) .feature-carousel-media {
-    block-size: var(--screen-height);
-    grid-template-rows: minmax(0, 1fr);
+  .feature-carousel-slide[data-slot="0"] {
+    --feature-card-x: var(--feature-drag, 0px);
+    z-index: 3;
   }
 
-  [data-feature-ready]:is([data-tone="easy-cart"], [data-tone="healder"]) .feature-carousel-media img {
-    block-size: 100%;
-    object-fit: contain;
+  .feature-carousel-slide[data-slot]:not([data-slot="0"]) {
+    --feature-card-y: 4px;
+    --feature-card-scale: .95;
+    background-color: var(--feature-card-tint);
   }
 
-  [data-feature-ready][data-tone="healder"] .feature-carousel-media img {
-    object-fit: cover;
-  }
-
-  [data-slot="-1"] .feature-carousel-media {
-    --screen-angle: 18deg;
-  }
-
-  [data-slot="1"] .feature-carousel-media {
-    --screen-angle: -18deg;
-  }
-
-  [data-slot="0"] .feature-carousel-media {
-    --screen-scale: 1;
+  .feature-carousel-slide[data-slot^="-"] {
+    --feature-card-x: calc(-1 * var(--feature-stack-offset));
+    --feature-card-angle: -7deg;
     z-index: 1;
-    opacity: 1;
   }
 
-  [data-slot="-2"] .feature-carousel-media,
-  [data-slot="2"] .feature-carousel-media {
-    visibility: hidden;
-  }
-
-  [data-feature-ready] .feature-carousel-copy {
-    grid-area: 2 / 3;
-    align-self: start;
-    margin-block-start: 8px;
-    text-align: center;
-    visibility: hidden;
-    opacity: 0;
-    transform: translateX(calc(22px * var(--screen-slot) + var(--feature-drag, 0px) * .3));
-    transition: transform var(--feature-slide-motion), opacity 95ms ease, visibility 0s 95ms;
-  }
-
-  [data-feature-ready] [data-slot="0"] .feature-carousel-copy {
-    visibility: visible;
-    opacity: 1;
-    transition-delay: 0s, 95ms, 0s;
-  }
-
-  .feature-carousel-arrow:not([hidden]) {
-    grid-row: 2;
+  .feature-carousel-slide[data-slot]:not([data-slot="0"], [data-slot^="-"]) {
+    --feature-card-x: var(--feature-stack-offset);
+    --feature-card-angle: 7deg;
     z-index: 2;
+  }
+
+  .feature-carousel-slide[data-slot]:not([data-slot="-1"], [data-slot="0"], [data-slot="1"]) {
+    visibility: hidden;
+  }
+
+  .feature-carousel-pagination:not([hidden]) {
+    display: flex;
+    justify-content: center;
+  }
+
+  .feature-carousel-pagination button {
     display: grid;
     place-items: center;
-    align-self: center;
-    inline-size: 44px;
-    block-size: 44px;
+    min-inline-size: 44px;
+    min-block-size: 44px;
     padding: 0;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    background: var(--paper);
-    color: var(--feature-accent);
+    border: 0;
+    background: transparent;
     cursor: pointer;
   }
 
-  .feature-carousel-previous {
-    grid-column: 2;
+  .feature-carousel-pagination button::before {
+    content: '';
+    inline-size: 9px;
+    block-size: 9px;
+    border-radius: 999px;
+    background-color: var(--feature-pagination-muted);
   }
 
-  .feature-carousel-next {
-    grid-column: 4;
+  .feature-carousel-pagination button:is(:hover, [aria-current="true"])::before {
+    background-color: var(--feature-accent);
   }
 
-  .feature-carousel-arrow svg {
-    inline-size: 20px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  .feature-carousel-pagination button[aria-current="true"]::before {
+    inline-size: 24px;
   }
 
-  .feature-carousel-arrow:focus-visible {
+  .feature-carousel-pagination button:focus-visible {
     outline: 2px solid var(--feature-accent);
     outline-offset: -2px;
   }
@@ -279,25 +268,13 @@ const titleId = `${id}-title`;
     white-space: nowrap;
   }
 
-  [data-feature-ready] .feature-carousel-viewport::before {
-    grid-area: 1 / 1 / 2 / -1;
-    z-index: 1;
-    touch-action: pan-y;
-    cursor: grab;
-    content: '';
-  }
-
-  [data-dragging] :is(.feature-carousel-media, .feature-carousel-copy) {
-    transition: none;
-  }
-
-  [data-dragging] .feature-carousel-viewport::before {
+  [data-dragging] .feature-carousel-viewport {
     cursor: grabbing;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    [data-feature-ready] :is(.feature-carousel-media, .feature-carousel-copy) {
-      transition: none;
+    .feature-carousel-slide[data-slot="0"] {
+      --feature-card-x: 0px;
     }
   }
 </style>
@@ -305,44 +282,85 @@ const titleId = `${id}-title`;
 <script>
   import { pinTabs } from '../scripts/pin-tabs';
 
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
   for (const carousel of document.querySelectorAll<HTMLElement>('[data-feature-carousel]')) {
     const track = carousel.querySelector<HTMLElement>('[data-feature-track]')!;
     const viewport = carousel.querySelector<HTMLElement>('[data-feature-viewport]')!;
     const slides = [...carousel.querySelectorAll<HTMLElement>('[data-feature-slide]')];
-    const arrows = [...carousel.querySelectorAll<HTMLButtonElement>('[data-feature-move]')];
+    const pagination = carousel.querySelector<HTMLElement>('[data-feature-pagination]')!;
+    const dots = [...pagination.querySelectorAll('button')];
     const status = carousel.querySelector<HTMLElement>('[data-feature-status]')!;
     if (slides.length < 3) continue;
 
     const normalize = (index: number) => (index + slides.length) % slides.length;
     const middle = Math.floor(slides.length / 2);
-    let active = 0;
+    let active = -1;
+    let animations: Animation[] = [];
     let gesture: { id: number; x: number; moving: boolean } | undefined;
 
+    function stopAnimations() {
+      animations.forEach(animation => animation.cancel());
+      animations = [];
+    }
+
     function select(index: number, announce = false) {
-      active = normalize(index);
+      const next = normalize(index);
+      if (next === active) return;
+      const former = active;
+      const direction = normalize(next - former) <= middle ? 1 : -1;
+      const starts = former >= 0 && !reducedMotion.matches
+        ? slides.map(slide => {
+          const { transform, visibility, backgroundColor } = getComputedStyle(slide);
+          return { transform, visibility, backgroundColor };
+        })
+        : [];
+
+      stopAnimations();
+      viewport.style.removeProperty('--feature-drag');
+      active = next;
       slides.forEach((slide, position) => {
         const slot = normalize(position - active + middle) - middle;
         slide.dataset.slot = String(slot);
-        slide.style.setProperty('--screen-slot', String(slot));
         slide.setAttribute('aria-hidden', String(slot !== 0));
       });
+      dots.forEach((button, position) => button.setAttribute('aria-current', String(position === active)));
+
+      starts.forEach((start, position) => {
+        const slide = slides[position];
+        const { transform, visibility, backgroundColor, zIndex } = getComputedStyle(slide);
+        if (start.visibility === 'hidden' && visibility === 'hidden') return;
+        const frames: Keyframe[] = [start, { transform, visibility, backgroundColor }];
+        if (position === former) {
+          const offset = -direction * Math.min(132, slide.offsetWidth * .36);
+          frames[0].zIndex = 4;
+          frames.splice(1, 0, {
+            offset: .36,
+            transform: `translate3d(${offset}px, -5px, 0) rotate(${-direction * 9}deg) scale(.98)`,
+            backgroundColor: start.backgroundColor,
+            visibility: 'visible',
+            zIndex: 4,
+          });
+          frames[2].zIndex = zIndex;
+        }
+        animations.push(slide.animate(frames, { duration: 460, easing: 'cubic-bezier(.24,.7,.3,1)' }));
+      });
+
       if (announce) {
         const title = slides[active].querySelector('h3')?.textContent;
         status.textContent = `${active + 1} of ${slides.length}. ${title}`;
       }
     }
 
-    for (const arrow of arrows) {
-      arrow.hidden = false;
-      arrow.addEventListener('click', () => select(active + Number(arrow.dataset.featureMove), true));
-    }
-    carousel.addEventListener('keydown', event => {
+    dots.forEach((button, index) => button.addEventListener('click', () => select(index, true)));
+    pagination.addEventListener('keydown', event => {
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
       event.preventDefault();
       select(active + (event.key === 'ArrowRight' ? 1 : -1), true);
+      dots[active].focus({ preventScroll: true });
     });
     viewport.addEventListener('pointerdown', event => {
-      if (!event.isPrimary || event.button !== 0 || (event.target as Element).closest('button')) return;
+      if (!event.isPrimary || event.button !== 0) return;
       gesture = { id: event.pointerId, x: event.clientX, moving: false };
       viewport.setPointerCapture(event.pointerId);
     });
@@ -350,6 +368,7 @@ const titleId = `${id}-title`;
       if (event.pointerId !== gesture?.id) return;
       const delta = event.clientX - gesture.x;
       if (Math.abs(delta) < 8 && !gesture.moving) return;
+      if (!gesture.moving) stopAnimations();
       gesture.moving = true;
       carousel.setAttribute('data-dragging', '');
       viewport.style.setProperty('--feature-drag', `${Math.max(-90, Math.min(90, delta * .55))}px`);
@@ -361,8 +380,8 @@ const titleId = `${id}-title`;
       const move = commit && gesture.moving && Math.abs(delta) > 34;
       gesture = undefined;
       carousel.removeAttribute('data-dragging');
-      viewport.style.removeProperty('--feature-drag');
       if (move) select(active - Math.sign(delta), true);
+      else viewport.style.removeProperty('--feature-drag');
     }
 
     viewport.addEventListener('pointerup', event => finishDrag(event, true));
@@ -370,6 +389,7 @@ const titleId = `${id}-title`;
     viewport.addEventListener('lostpointercapture', event => finishDrag(event, false));
 
     select(0);
+    pagination.hidden = false;
     carousel.setAttribute('data-feature-ready', '');
     if (track.hasAttribute('data-scroll-tabs')) pinTabs(track, slides.length, select);
   }

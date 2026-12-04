@@ -81,7 +81,7 @@ const componentGroups = [
 
     <div class="guide-panels">
       <section class="guide-panel" id="glacie-panel-moodboard">
-        <h3>{topics.moodboard}</h3>
+        <h3 class="case-subheading">{topics.moodboard}</h3>
         <p class="guide-rationale">I looked at skincare fridges, ice cubes, and products photographed through ice. Those references showed how I could make the inventory feel cool and translucent while keeping each product recognisable.</p>
         <img
           class="moodboard"
@@ -95,7 +95,7 @@ const componentGroups = [
       </section>
 
       <section class="guide-panel" id="glacie-panel-colors">
-        <h3>{topics.colors}</h3>
+        <h3 class="case-subheading">{topics.colors}</h3>
         <p class="guide-rationale">The ice-cube reference shaped the blue palette. Dark blue text stands out on pale surfaces, and red expiry badges draw attention to products nearing their use-by date.</p>
         <ul class="swatch-grid" role="list">
           {colors.map(({ label, hex }) => (
@@ -109,7 +109,7 @@ const componentGroups = [
       </section>
 
       <section class="guide-panel" id="glacie-panel-typography">
-        <h3>{topics.typography}</h3>
+        <h3 class="case-subheading">{topics.typography}</h3>
         <p class="guide-rationale">I used SF Pro for a familiar feel on iOS. On inventory cards, the brand and product name sit beneath the photo. I gave the packaging the most space because people may recognise a jar or bottle before they remember its name.</p>
         <div class="type-columns">
           {typeSamples.map(group => (
@@ -126,7 +126,7 @@ const componentGroups = [
       </section>
 
       <section class="guide-panel" id="glacie-panel-spacing">
-        <h3>{topics.spacing}</h3>
+        <h3 class="case-subheading">{topics.spacing}</h3>
         <p class="guide-rationale">I kept the gaps within a product card small so the photo, name, and status read together. More space separates the filters, product grid, and detail sections.</p>
         <ul class="spacing-scale" role="list">
           {spacing.map(size => (
@@ -139,7 +139,7 @@ const componentGroups = [
       </section>
 
       <section class="guide-panel" id="glacie-panel-icons">
-        <h3>{topics.icons}</h3>
+        <h3 class="case-subheading">{topics.icons}</h3>
         <p class="guide-rationale">I used SF Symbols for familiar actions like search, add, and back. Using the same symbol family makes those controls easier to recognise across screens.</p>
         <ul class="icon-samples" role="list">
           {icons.map(({ label, x }) => (
@@ -157,7 +157,7 @@ const componentGroups = [
       </section>
 
       <section class="guide-panel" id="glacie-panel-components">
-        <h3>{topics.components}</h3>
+        <h3 class="case-subheading">{topics.components}</h3>
         <p class="guide-rationale">Each card gives the product photo the most room and keeps the brand, name, and expiry badge close by. The detail screen holds the dates, progress, and reminder settings.</p>
         <div class="component-specimens">
           {componentGroups.map(group => (

@@ -2,15 +2,19 @@
 interface Props {
   role: string;
   status: string;
+  statusUrl?: string;
   platform?: string;
   year: string;
 }
 
-const { role, status, platform, year } = Astro.props;
+const { role, status, statusUrl, platform, year } = Astro.props;
 ---
 <dl class="case-details" aria-label="Project details">
   <div><dt>Role</dt><dd>{role}</dd></div>
-  <div><dt>Project Type</dt><dd>{status}</dd></div>
+  <div>
+    <dt>Project Type</dt>
+    <dd>{statusUrl ? <a href={statusUrl}>{status}</a> : status}</dd>
+  </div>
   {platform && <div><dt>Platform</dt><dd>{platform}</dd></div>}
   <div><dt>Year</dt><dd>{year}</dd></div>
 </dl>
@@ -35,6 +39,11 @@ const { role, status, platform, year } = Astro.props;
     flex-wrap: wrap;
     gap: 18px clamp(40px, 5vw, 64px);
     margin: 0;
+  }
+
+  .case-details a {
+    text-decoration: underline;
+    text-underline-offset: .2em;
   }
 
   :global(.healder-hero-layout) .case-details {

@@ -42,7 +42,7 @@ const initial = steps[0];
         <div class="healder-flow-stage">
           <div class="healder-flow-workflow">
             <div class="healder-flow-copy" aria-live="polite" aria-atomic="true">
-              <h3 data-flow-title>{initial.title}</h3>
+              <h3 class="case-subheading" data-flow-title>{initial.title}</h3>
               <p data-flow-intro>{initial.description}</p>
             </div>
             {phases.map((phase, phaseIndex) => <ol class="healder-flow-steps" data-phase-screens={phaseIndex} aria-label={`${phase.title} screens`} hidden={phaseIndex !== 0}>

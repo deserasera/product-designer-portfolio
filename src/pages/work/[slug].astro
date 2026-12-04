@@ -19,6 +19,7 @@ export function getStaticPaths() {
 const { slug } = Astro.params;
 const isGlacie = slug === 'glacie';
 const isEasyCart = slug === 'easy-cart';
+const glaciePrototypeUrl = 'https://embed.figma.com/proto/0BrPxFxAgsokbBU6qSUnPF/CH6-Inventory?node-id=51-3122&viewport=-3945%2C-2615%2C0.43&scaling=scale-down&content-scaling=fixed&starting-point-node-id=51%3A3122&page-id=0%3A1&embed-host=share';
 const placeholderTitles = { 'ux-lab': 'UX Lab', kilapin: 'Kilapin' };
 const title = isGlacie ? 'Glacié' : isEasyCart ? 'Easy Cart' : placeholderTitles[slug as keyof typeof placeholderTitles];
 ---
@@ -38,23 +39,23 @@ const title = isGlacie ? 'Glacié' : isEasyCart ? 'Easy Cart' : placeholderTitle
         ['Visual direction', 'glacie-interface'],
         ['Key features', 'glacie-features'],
         ['User flow', 'glacie-flows'],
-        ['Prototype', 'glacie-prototype'],
         ['UI iteration', 'glacie-decisions'],
         ['Reflection', 'glacie-reflection'],
+        ['Prototype', 'glacie-prototype'],
       ]} />
       <div class="glacie-intro" id="glacie-intro">
         <div class="glacie-intro-copy">
-          <section class="case-section glacie-context" id="glacie-structure" data-case-section aria-label="Project context">
+          <section class="case-section glacie-context" id="glacie-structure" data-case-section aria-labelledby="glacie-background-title">
             <div class="glacie-context-row">
-              <h2>Background</h2>
+              <h2 id="glacie-background-title">Background</h2>
               <p>A skincare routine can include several products opened at different times. The packaging may tell you how long an item lasts after opening, while the date you started using it is something you have to keep track of separately.</p>
             </div>
             <div class="glacie-context-row">
-              <h2>Problem</h2>
+              <h3 class="case-subheading">Problem</h3>
               <p>Once you forget when you opened a product, it’s hard to tell how much time it has left. That gets harder across a whole collection when you’re deciding what to use first.</p>
             </div>
             <div class="glacie-context-row">
-              <h2>Solution</h2>
+              <h3 class="case-subheading">Solution</h3>
               <p>Glacié brings the collection into one inventory. Product photos help you recognise each item, a badge flags what’s nearing its use-by date, and the details screen shows when you opened it and how much time is left.</p>
             </div>
           </section>
@@ -74,8 +75,7 @@ const title = isGlacie ? 'Glacié' : isEasyCart ? 'Easy Cart' : placeholderTitle
         </GlacieVisualGallery>
       </section>
       <GlacieFeatures />
-      <section class="case-section" id="glacie-flows" data-case-section><h2>User flow</h2><p>Tap the phone or select a step in the diagram to explore Glacié’s main flows.</p><div class="flow-explorer" data-flow-explorer><div class="flow-map" aria-label="Glacié user flow"><button class="flow-node flow-root is-active" type="button" data-flow-step="inventory">Inventory</button><div class="flow-branches"><div class="flow-branch flow-add"><button class="flow-node" type="button" data-flow-step="add">Add product</button><span class="flow-connector"></span><button class="flow-node" type="button" data-flow-step="photo">Add photo</button><span class="flow-connector"></span><button class="flow-node flow-wide" type="button" data-flow-step="details">Add product details</button><span class="flow-connector"></span><button class="flow-node" type="button" data-flow-step="save">Save product</button><span class="flow-loop-label">Return to Inventory</span></div><div class="flow-branch flow-find"><button class="flow-node" type="button" data-flow-step="find">Find a product</button><div class="flow-split"><button class="flow-node" type="button" data-flow-step="filter">Filter product</button><button class="flow-node" type="button" data-flow-step="search">Search by name</button></div><span class="flow-connector"></span><button class="flow-node" type="button" data-flow-step="details">Product details</button><div class="flow-split"><button class="flow-node" type="button" data-flow-step="edit">Edit product</button><button class="flow-node" type="button" data-flow-step="reminder">Set reminder</button></div><div class="flow-split flow-substeps"><button class="flow-node flow-wide" type="button" data-flow-step="edit-details">Edit product details</button><button class="flow-node flow-wide" type="button" data-flow-step="reminder-time">Choose reminder time</button></div><div class="flow-split flow-save"><button class="flow-node" type="button" data-flow-step="save-changes">Save changes</button></div></div><div class="flow-branch flow-play"><button class="flow-node" type="button" data-flow-step="playground">Playground</button><span class="flow-connector"></span><button class="flow-node flow-wide" type="button" data-flow-step="close">Close playground</button><span class="flow-connector"></span><button class="flow-node flow-wide" type="button" data-flow-step="return-inventory">Return to inventory</button></div></div></div><div class="flow-preview" data-flow-preview><div class="flow-preview-copy"><span class="story-index" data-flow-index>01 / 08</span><h3 data-flow-title>Inventory</h3><p data-flow-description>The starting point for browsing, searching, filtering, and managing the skincare collection.</p></div><div class="phone-preview glacie-preview" role="region" aria-label="Glacié Inventory" tabindex="-1"><img data-flow-image src="/images/glacie-flow/main-page.png" alt="" width="450" height="920" /><div class="glacie-controls" data-glacie-controls></div></div></div></div></section>
-      <section class="case-section" id="glacie-prototype" data-case-section><h2>Try the prototype</h2><p>Explore the original Figma prototype, from adding a product to checking its use-by status and setting a reminder.</p><div class="prototype-embed"><iframe title="Glacié interactive prototype" src="https://embed.figma.com/proto/0BrPxFxAgsokbBU6qSUnPF/CH6-Inventory?node-id=51-3122&amp;viewport=-3945%2C-2615%2C0.43&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=51%3A3122&amp;page-id=0%3A1&amp;embed-host=share" loading="lazy" allowfullscreen></iframe></div><div class="prototype-links"><a href="https://github.com/deserasera/CH6-Inventory/tree/feature/inventory-revision" target="_blank" rel="noreferrer">View SwiftUI code on GitHub <span aria-hidden="true">↗</span></a></div></section>
+      <section class="case-section" id="glacie-flows" data-case-section><h2>User flow</h2><p>Tap the phone or select a step in the diagram to explore Glacié’s main flows.</p><div class="flow-explorer" data-flow-explorer><div class="flow-map" aria-label="Glacié user flow"><button class="flow-node flow-root is-active" type="button" data-flow-step="inventory">Inventory</button><div class="flow-branches"><div class="flow-branch flow-add"><button class="flow-node" type="button" data-flow-step="add">Add product</button><span class="flow-connector"></span><button class="flow-node" type="button" data-flow-step="photo">Add photo</button><span class="flow-connector"></span><button class="flow-node flow-wide" type="button" data-flow-step="details">Add product details</button><span class="flow-connector"></span><button class="flow-node" type="button" data-flow-step="save">Save product</button><span class="flow-loop-label">Return to Inventory</span></div><div class="flow-branch flow-find"><button class="flow-node" type="button" data-flow-step="find">Find a product</button><div class="flow-split"><button class="flow-node" type="button" data-flow-step="filter">Filter product</button><button class="flow-node" type="button" data-flow-step="search">Search by name</button></div><span class="flow-connector"></span><button class="flow-node" type="button" data-flow-step="details">Product details</button><div class="flow-split"><button class="flow-node" type="button" data-flow-step="edit">Edit product</button><button class="flow-node" type="button" data-flow-step="reminder">Set reminder</button></div><div class="flow-split flow-substeps"><button class="flow-node flow-wide" type="button" data-flow-step="edit-details">Edit product details</button><button class="flow-node flow-wide" type="button" data-flow-step="reminder-time">Choose reminder time</button></div><div class="flow-split flow-save"><button class="flow-node" type="button" data-flow-step="save-changes">Save changes</button></div></div><div class="flow-branch flow-play"><button class="flow-node" type="button" data-flow-step="playground">Playground</button><span class="flow-connector"></span><button class="flow-node flow-wide" type="button" data-flow-step="close">Close playground</button><span class="flow-connector"></span><button class="flow-node flow-wide" type="button" data-flow-step="return-inventory">Return to inventory</button></div></div></div><div class="flow-preview" data-flow-preview><div class="flow-preview-copy"><span class="story-index" data-flow-index></span><h3 data-flow-title>Inventory</h3><p data-flow-description>The starting point for browsing, searching, filtering, and managing the skincare collection.</p></div><div class="phone-preview glacie-preview" role="region" aria-label="Glacié Inventory" tabindex="-1"><img data-flow-image src="/images/glacie-flow/main-page.png" alt="" width="450" height="920" /><div class="glacie-controls" data-glacie-controls></div></div></div></div></section>
       <DesignComparison
         id="glacie-decisions"
         tone="glacie"
@@ -143,6 +143,17 @@ const title = isGlacie ? 'Glacié' : isEasyCart ? 'Easy Cart' : placeholderTitle
         <p><strong>What I still need to check.</strong> I designed the inventory to make products and expiry cues easy to spot. I’d like to see whether someone opening the app for the first time notices those cues and understands when a reminder will appear.</p>
         <p><strong>What I’d do next.</strong> I’d watch people add a product they own, find it again, and set a reminder. I’d use the places where they hesitate to decide what information to bring forward or simplify.</p>
       </section>
+      <section class="case-section" id="glacie-prototype" data-case-section aria-labelledby="glacie-prototype-title">
+        <h2 id="glacie-prototype-title">Try the prototype</h2>
+        <p>Explore the original Figma prototype, from adding a product to checking its use-by status and setting a reminder.</p>
+        <div class="prototype-embed">
+          <iframe title="Glacié interactive prototype" src={glaciePrototypeUrl} loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="prototype-links">
+          <a href={glaciePrototypeUrl.replace('https://embed.figma.com/proto/', 'https://www.figma.com/proto/')} target="_blank" rel="noreferrer">Open the prototype in Figma <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/deserasera/CH6-Inventory/tree/feature/inventory-revision" target="_blank" rel="noreferrer">View SwiftUI code on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
     </> : <>
       <ProjectHeading title={title} />
       <p>Case study coming soon.</p>
@@ -185,9 +196,8 @@ const title = isGlacie ? 'Glacié' : isEasyCart ? 'Easy Cart' : placeholderTitle
     border-block-end: 1px solid var(--line);
   }
 
-  :root .glacie-context-row h2 {
+  .glacie-context-row :is(h2, h3) {
     margin: 0;
-    font-size: var(--type-subheading);
   }
 
   .glacie-context-row p {
@@ -195,7 +205,7 @@ const title = isGlacie ? 'Glacié' : isEasyCart ? 'Easy Cart' : placeholderTitle
     max-width: 68ch;
   }
 
-  @media (max-width: 700px) {
+  @media (max-width: 760px) {
     .glacie-context-row {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -322,8 +332,8 @@ const title = isGlacie ? 'Glacié' : isEasyCart ? 'Easy Cart' : placeholderTitle
         ? 'Playground'
         : ['find', 'filter', 'search', 'details', 'edit', 'reminder', 'edit-details', 'reminder-time', 'save-changes', 'return-details'].includes(key)
           ? 'Find a product'
-          : key === 'inventory' ? 'Inventory page' : 'Add product';
-      flow.querySelector('[data-flow-index]').textContent = category;
+          : key === 'inventory' ? '' : 'Add product';
+      flow.querySelector('[data-flow-index]').textContent = category === item[0] ? '' : category;
       flow.querySelector('[data-flow-title]').textContent = item[0];
       flow.querySelector('[data-flow-description]').textContent = item[1];
       scheduleDraw();

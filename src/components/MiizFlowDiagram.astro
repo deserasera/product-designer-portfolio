@@ -92,7 +92,7 @@ const payload = JSON.stringify({ previews, actions: miizPreviewActions, loading:
 ---
 <section id="miiz-user-flow" class="miiz-flow" aria-labelledby="miiz-flow-title" data-miiz-diagram>
   <div class="mf-intro diagram-heading">
-    <h3 id="miiz-flow-title">Interactive walkthrough</h3>
+    <h3 class="case-subheading" id="miiz-flow-title">Interactive walkthrough</h3>
   </div>
   <div data-scroll-tabs="steps">
     <div data-scroll-tabs-stage>
@@ -318,11 +318,8 @@ const payload = JSON.stringify({ previews, actions: miizPreviewActions, loading:
     flex-wrap: wrap;
   }
 
-  :root .diagram-heading h3 {
+  .diagram-heading h3 {
     margin: 0;
-    font-size: var(--type-subheading);
-    line-height: var(--leading-heading);
-    letter-spacing: var(--tracking-heading);
   }
 
   .mf-intro.diagram-heading {

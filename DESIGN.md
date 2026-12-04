@@ -104,7 +104,7 @@ Glacié memakai navy dan biru es, MiiZ memakai burgundy dan rose lembut, Healder
 
 ## Typography
 
-Gunakan skala per peran dari [typography.css](src/styles/typography.css) dan [catatan tipografi](docs/typography.md). Angka di bawah adalah padanan pada ukuran dasar 16 px.
+Gunakan skala per peran dari [typography.css](src/styles/typography.css). Angka di bawah adalah padanan pada ukuran dasar 16 px.
 
 | Peran | Desktop | Mobile ≤700 px | Bobot |
 | --- | ---: | ---: | ---: |
@@ -118,7 +118,11 @@ Gunakan skala per peran dari [typography.css](src/styles/typography.css) dan [ca
 | Caption, label metadata, dan helper | 14 px | 14 px | 400 |
 | Label section yang dibutuhkan | 12 px | 12 px | 500 |
 
-Pakai system sans untuk judul, navigasi, dan paragraf. DM Mono dipakai untuk label section kecil yang punya fungsi. Fustat khusus komponen interaktif MiiZ. Skala display hero animasi di homepage menjadi pengecualian dari judul proyek. Nilai metadata juga bisa memakai 700, mengikuti komponen Project details.
+Pakai system sans untuk judul, navigasi, dan paragraf. DM Mono dipakai untuk label section kecil yang punya fungsi. Fustat khusus komponen interaktif MiiZ. Nilai metadata juga bisa memakai 700, mengikuti komponen Project details.
+
+Judul utama case study memakai H2 dengan skala section, termasuk semua tujuan utama di *On this page*. Heading yang menjelaskan bagian dari H2 memakai H3 dengan skala subjudul. Judul kartu fitur atau butir temuan memakai skala item, dengan level heading yang mengikuti struktur bagiannya. Tampilkan satu judul per topik. Label tab aktif sudah menamai panel yang dibukanya.
+
+Hero homepage dan judul Contact memakai skala display. Heading Work dan About memakai skala homepage yang sama. Judul proyek di Selected Work tampil satu tingkat lebih kecil dari heading Work.
 
 Line height heading 1.15, body dan intro 1.5, kontrol dan label 1.4. Tracking heading −0.02em. Gunakan 600 untuk penekanan yang benar-benar membantu pembaca memindai paragraf. Judul seperti *From fridge-door shelves to product cards* menjelaskan isi section dengan kalimat yang spesifik.
 
@@ -128,7 +132,7 @@ Line height heading 1.15, body dan intro 1.5, kontrol dan label 1.4. Tracking he
 - **Ritme.** Gunakan 8 px antara elemen terkait, 16–24 px antara item, dan 24–32 px atau lebih antara kelompok. Beri ruang lebih besar antar-section dibanding jarak di dalamnya. Potong ruang kosong di dalam komponen sebelum mengecilkan ukuran teks.
 - **Homepage.** Header yang mudah dipindai, hero, Selected Work, About, dan Contact. Selected Work memasangkan ringkasan dan hero image, dengan navigasi yang jelas saat panel dipasang sticky. Gunakan alur halaman biasa saat ruang viewport pendek atau saat reduced motion aktif.
 - **Case study.** Judul dan intro diikuti hero, lalu satu baris detail proyek di bawahnya. Pada layar kecil, detail proyek memakai dua kolom. Kelompokkan isi berikutnya berdasarkan konteks, kontribusi, bukti desain, dan refleksi.
-- **Adaptasi Glacié.** Pada Visual direction, navigasi berada di kiri saat cukup ruang dan di atas panel pada layar sempit. Components memanfaatkan dua atau tiga kolom ketika panel cukup lebar. Key features memakai grid ringkas; gambar bisa berdampingan dengan teks pada desktop lebar. Before / After menempatkan screenshot di kiri dan catatan di kanan, lalu bertumpuk pada lebar 740 px ke bawah.
+- **Adaptasi Glacié.** Pada Visual direction, navigasi berada di kiri saat cukup ruang dan di atas panel pada layar sempit. Components memanfaatkan dua atau tiga kolom ketika panel cukup lebar. Before / After menempatkan screenshot di kiri dan catatan di kanan, lalu bertumpuk pada lebar 740 px ke bawah.
 
 ## Elevation & Depth
 
@@ -154,11 +158,13 @@ Tombol kontak memakai outline tipis, radius pill, dan tinggi minimum 46 px. Isi 
 
 ### Screenshot dan media
 
-Gunakan aset asli dengan rasio utuh. Hero bisa memakai *cover* selama informasi penting masuk crop. Gunakan *contain* untuk ilustrasi atau screenshot yang harus terlihat lengkap. Crop Key features berfokus pada bagian UI yang sedang dibahas, menyatu dengan halaman tanpa kotak warna atau padding dekoratif tambahan. Gunakan satu frame perangkat untuk layar utuh. Aset yang sudah memiliki frame tampil langsung. Untuk screenshot polos, pasangkan frame yang sesuai dengan rasio dan ukuran layarnya.
+Gunakan aset asli dengan rasio utuh. Hero bisa memakai *cover* selama informasi penting masuk crop. Gunakan *contain* untuk ilustrasi atau screenshot yang harus terlihat lengkap. Crop Key features berfokus pada bagian UI yang sedang dibahas. Gunakan satu frame perangkat untuk layar utuh. Aset yang sudah memiliki frame tampil langsung. Untuk screenshot polos, pasangkan frame yang sesuai dengan rasio dan ukuran layarnya.
 
 ### Visual direction dan Key features
 
-Menu Visual direction memperlihatkan topik aktif dengan aksen kecil. Panel Typography mengandalkan jarak dan hierarchy tipe untuk memisahkan sampel. Batang Spacing tetap mewakili nilai ukuran aslinya. Susun spesimen komponen berdampingan ketika komposisi kanan masih tersedia. Di Key features, padankan satu heading dan satu paragraf dengan satu crop yang memperlihatkan buktinya.
+Menu Visual direction memperlihatkan topik aktif dengan aksen kecil. Panel Typography mengandalkan jarak dan hierarchy tipe untuk memisahkan sampel. Batang Spacing tetap mewakili nilai ukuran aslinya. Susun spesimen komponen berdampingan ketika komposisi kanan masih tersedia.
+
+Di carousel Key features, ratakan gambar dan caption ke tengah kartu bertumpuk. Kartu aktif tampil di depan. Titik di bawah kartu menunjukkan posisi dan bisa dipilih untuk membuka fitur, dengan swipe dan tombol panah keyboard sebagai navigasi tambahan. Gunakan perpindahan langsung jika pengunjung mengaktifkan *Reduce Motion*.
 
 ### Before / After dan preview interaktif
 
